@@ -1,6 +1,7 @@
 class Events::DrawExclusionsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_event
+  load_and_authorize_resource :event
+  load_and_authorize_resource :draw_exclusion, through: :event, only: :destroy
   before_action :ensure_not_drawn!
 
   def index
@@ -9,6 +10,8 @@ class Events::DrawExclusionsController < ApplicationController
   end
 
   def create
+    authorize! :update, @event
+
     from = @event.participants.find(params[:from_participant_id])
     to = @event.participants.find(params[:to_participant_id])
 
@@ -24,19 +27,11 @@ class Events::DrawExclusionsController < ApplicationController
   end
 
   def destroy
-    exclusion = @event.draw_exclusions.find(params[:id])
-    exclusion.destroy!
+    @draw_exclusion.destroy!
     redirect_to event_draw_exclusions_path(@event), notice: t(".destroyed")
   end
 
   private
-
-  def set_event
-    @event = current_user.events.find_by(id: params[:event_id])
-    return if @event.present?
-
-    redirect_to events_path, alert: t("events.not_found")
-  end
 
   def ensure_not_drawn!
     return unless @event.drawn?

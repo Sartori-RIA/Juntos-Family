@@ -11,6 +11,7 @@ gem "jbuilder"
 gem "tailwindcss-rails", "~> 4.4"
 gem "devise", "~> 5.0"
 gem "devise-argon2", "~> 2.0"
+gem "cancancan", "~> 3.6"
 
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 

@@ -1,11 +1,23 @@
 class ApplicationController < ActionController::Base
+  include CanCan::ControllerAdditions
+
   allow_browser versions: :modern
 
   stale_when_importmap_changes
 
+  check_authorization unless: :authorization_exempt?
+
+  rescue_from CanCan::AccessDenied do
+    redirect_to authorization_denied_redirect_path, alert: t("errors.authorization.denied")
+  end
+
   before_action :configure_permitted_parameters, if: :devise_controller?
 
   protected
+
+  def current_ability
+    @current_ability ||= Ability.new(current_user, participant: @participant)
+  end
 
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: %i[ name ])
@@ -18,5 +30,15 @@ class ApplicationController < ActionController::Base
 
   def after_sign_up_path_for(_resource)
     events_path
+  end
+
+  private
+
+  def authorization_exempt?
+    devise_controller? || (controller_name == "home" && action_name == "show")
+  end
+
+  def authorization_denied_redirect_path
+    user_signed_in? ? events_path : root_path
   end
 end

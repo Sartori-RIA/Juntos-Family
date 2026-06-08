@@ -11,7 +11,7 @@ Instruções para agentes de IA. **Documentação em português; código em ingl
 | I18n | `config/locales/<domínio>/<locale>.yml` (pt-BR, en, es) |
 | Formulários | **Simple Form** (`simple_form`) |
 | Uploads | **Active Storage** |
-| Autorização | **CanCanCan** — futuro, não MVP |
+| Autorização | **CanCanCan** — Organizer + Guest (token) |
 
 Detalhes: [`docs/guidelines/stack-preferences.md`](docs/guidelines/stack-preferences.md)
 

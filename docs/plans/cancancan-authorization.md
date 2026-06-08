@@ -2,7 +2,7 @@
 
 Plano para substituir checagens manuais (`current_user.events`) por **CanCanCan**, garantindo que convidados e participantes vejam apenas o que lhes cabe.
 
-> **Status:** planejado — não implementado.  
+> **Status:** Fases A–C implementadas (Organizer + Guest). Fase D (Invitee logado) pendente.  
 > **Depende de:** MVP funcional (fases 1–7).  
 > **Referência:** [ADR 0010](../adr/0010-cancancan-authorization.md)
 

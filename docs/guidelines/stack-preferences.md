@@ -38,10 +38,10 @@ Ver [i18n-structure.md](i18n-structure.md).
 
 ## Autorização — CanCanCan
 
-- **Gem:** `cancancan` — implementação planejada pós-MVP imediato
-- Plano: [cancancan-authorization.md](../plans/cancancan-authorization.md)
-- ADR: [0010](../adr/0010-cancancan-authorization.md)
-- Papéis: organizador, convidado (token), participante logado (futuro)
+- **Gem:** `cancancan` — `app/models/ability.rb`
+- Organizer: CRUD em eventos próprios e recursos aninhados
+- Guest: convite via token (`Ability.new(nil, participant:)`)
+- Invitee logado: pendente — [plano](../plans/cancancan-authorization.md), [ADR 0010](../adr/0010-cancancan-authorization.md)
 
 ## Referências
 

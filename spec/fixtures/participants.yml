@@ -12,3 +12,10 @@ guest:
   email: guest@example.com
   rsvp_status: 0
   invite_token: guest_invite_token_for_tests
+
+bruno_guest:
+  event: bruno_bbq
+  name: Amigo do Bruno
+  email: amigo@example.com
+  rsvp_status: 0
+  invite_token: bruno_guest_token_for_tests

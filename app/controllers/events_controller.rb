@@ -1,21 +1,19 @@
 class EventsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_event, only: %i[ show edit update destroy ]
-  before_action :ensure_event_present!, only: %i[ show edit update destroy ]
+  load_and_authorize_resource
 
   def index
-    @events = current_user.events.order(event_on: :asc)
+    @events = @events.order(event_on: :asc)
   end
 
   def show
   end
 
   def new
-    @event = current_user.events.build
   end
 
   def create
-    @event = current_user.events.build(event_params)
+    @event.user = current_user
 
     if @event.save
       redirect_to @event, notice: t(".created")
@@ -41,16 +39,6 @@ class EventsController < ApplicationController
   end
 
   private
-
-  def set_event
-    @event = current_user.events.find_by(id: params[:id])
-  end
-
-  def ensure_event_present!
-    return if @event.present?
-
-    redirect_to events_path, alert: t("events.not_found")
-  end
 
   def event_params
     params.require(:event).permit(:title, :description, :event_on, :cover)

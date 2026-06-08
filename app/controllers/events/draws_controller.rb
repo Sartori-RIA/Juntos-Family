@@ -1,8 +1,10 @@
 class Events::DrawsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_event
+  load_and_authorize_resource :event
 
   def create
+    authorize! :update, @event
+
     if @event.drawn?
       redirect_to event_path(@event), alert: t(".already_drawn")
       return
@@ -31,12 +33,5 @@ class Events::DrawsController < ApplicationController
         NotifyDrawJob.perform_later(participant.id)
       end
     end
-  end
-
-  def set_event
-    @event = current_user.events.find_by(id: params[:event_id])
-    return if @event.present?
-
-    redirect_to events_path, alert: t("events.not_found")
   end
 end

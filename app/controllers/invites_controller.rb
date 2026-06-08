@@ -2,6 +2,7 @@ class InvitesController < ApplicationController
   include InviteTokenScoped
 
   before_action :set_participant_from_token
+  before_action :authorize_guest_participant!, only: %i[ show update ]
 
   def show
     @item = WishlistItem.new
@@ -18,6 +19,14 @@ class InvitesController < ApplicationController
   end
 
   private
+
+  def authorize_guest_participant!
+    if action_name == "update"
+      authorize! :update, @participant
+    else
+      authorize! :read, @participant
+    end
+  end
 
   def load_invite_context
     @event = @participant.event

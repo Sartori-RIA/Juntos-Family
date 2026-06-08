@@ -3,6 +3,7 @@ class InviteWishlistItemsController < ApplicationController
 
   before_action :set_participant_from_token
   before_action :set_wishlist
+  before_action :authorize_wishlist!
 
   def create
     @item = WishlistItem.new(item_params.merge(wishlist: @wishlist))
@@ -19,11 +20,16 @@ class InviteWishlistItemsController < ApplicationController
 
   def destroy
     @item = @wishlist.items.find(params[:id])
+    authorize! :manage, @item
     @item.destroy!
     redirect_to invite_path(@participant.invite_token), notice: t("invites.wishlist.destroyed")
   end
 
   private
+
+  def authorize_wishlist!
+    authorize! :manage, @wishlist
+  end
 
   def set_wishlist
     @wishlist = @participant.wishlist || @participant.create_wishlist!

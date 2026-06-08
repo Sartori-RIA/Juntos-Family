@@ -3,3 +3,9 @@ natal:
   title: Amigo Secreto de Natal
   description: Troca de presentes da família
   event_on: 2026-12-20
+
+bruno_bbq:
+  user: bruno
+  title: Churrasco de Verão
+  description: Reunião de amigos
+  event_on: 2026-07-04
