@@ -1,0 +1,33 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/rails
+      - bundle:/usr/local/bundle
+      - rails_storage:/rails/storage
+      - rails_tmp:/rails/tmp
+    environment:
+      RAILS_ENV: development
+      MAILCATCHER: "1"
+      MAILCATCHER_HOST: mailcatcher
+      MAILCATCHER_PORT: 1025
+    depends_on:
+      - mailcatcher
+    stdin_open: true
+    tty: true
+
+  mailcatcher:
+    image: dockage/mailcatcher:0.8.2
+    ports:
+      - "1025:1025"
+      - "1080:1080"
+    restart: unless-stopped
+
+volumes:
+  bundle:
+  rails_storage:
+  rails_tmp:

@@ -32,7 +32,7 @@ Rails.application.configure do
   config.active_storage.service = :local
 
   # Don't care if the mailer can't send.
-  config.action_mailer.raise_delivery_errors = false
+  config.action_mailer.raise_delivery_errors = ENV["MAILCATCHER"] == "1"
 
   # Make template changes take effect immediately.
   config.action_mailer.perform_caching = false
@@ -50,6 +50,12 @@ Rails.application.configure do
       password: ENV["SMTP_PASSWORD"],
       authentication: ENV.fetch("SMTP_AUTHENTICATION", "plain").to_sym,
       enable_starttls_auto: ENV.fetch("SMTP_ENABLE_STARTTLS", "true") == "true"
+    }
+  elsif ENV["MAILCATCHER"] == "1"
+    config.action_mailer.delivery_method = :smtp
+    config.action_mailer.smtp_settings = {
+      address: ENV.fetch("MAILCATCHER_HOST", "localhost"),
+      port: ENV.fetch("MAILCATCHER_PORT", 1025).to_i
     }
   else
     config.action_mailer.delivery_method = :file

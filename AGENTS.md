@@ -9,6 +9,7 @@ Instruções para agentes de IA. **Documentação em português; código em ingl
 | Senhas | **Devise + devise-argon2** (padrão Ubuteco) |
 | Testes | **RSpec** (`spec/`) |
 | I18n | `config/locales/<domínio>/<locale>.yml` (pt-BR, en, es) |
+| Formulários | **Simple Form** (`simple_form`) |
 | Uploads | **Active Storage** |
 | Autorização | **CanCanCan** — futuro, não MVP |
 
@@ -39,12 +40,49 @@ Plataforma para eventos privados e amigo secreto — social, mobile-first.
 ```bash
 bundle exec rspec    # testes
 bin/ci               # pipeline local
-bin/dev              # servidor + tailwind
+bin/dev              # servidor + tailwind (local)
 ```
+
+### Docker (dev)
+
+Ambiente completo (Rails + MailCatcher) sem instalar Ruby localmente:
+
+```bash
+cp .env.example .env
+docker compose up --build
+# App: http://localhost:3000 — MailCatcher UI: http://localhost:1080
+```
+
+Comandos one-off (migrate, console, rspec):
+
+```bash
+docker compose run --rm web bin/rails db:migrate
+docker compose run --rm web bundle exec rspec
+```
+
+Volumes: código montado em `/rails`; gems em volume `bundle`.
+
+### Email (dev — local ou Docker)
+
+```bash
+docker compose up -d mailcatcher   # SMTP :1025, UI http://localhost:1080
+cp .env.example .env             # MAILCATCHER=1 (Foreman carrega via bin/dev)
+bin/dev
+```
+
+Sem MailCatcher, emails vão para `tmp/mail/` (delivery `:file`).
 
 ## Fase atual
 
-MVP gratuito — Fase 1 concluída; próximo: **Fase 2 (Eventos)**.
+MVP gratuito — Fases 1–7 concluídas. Pronto para deploy de validação.
+
+## Deploy (Kamal + Postgres)
+
+1. Ajuste `config/deploy.yml` (host, registry, `APP_HOST`)
+2. `.kamal/secrets`: `RAILS_MASTER_KEY`, `DB_PASSWORD`, `POSTGRES_PASSWORD` (mesmo valor)
+3. `bin/kamal accessory boot db` → `bin/kamal setup`
+
+Health check: `GET /up`. Logs de erro via `Rails.error` em produção.
 
 ## Modelo de domínio
 

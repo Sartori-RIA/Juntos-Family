@@ -1,0 +1,16 @@
+#!/bin/bash -e
+
+if [ -f ".env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  source .env
+  set +a
+fi
+
+bundle check || bundle install
+
+if [ "${1}" = "bin/dev" ] || [ "${1}" = "bin/rails" ]; then
+  bin/rails db:prepare
+fi
+
+exec "$@"
