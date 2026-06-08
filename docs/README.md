@@ -68,6 +68,7 @@
 | [**MVP Produto**](plans/mvp-product.md) | **Atual** — eventos, sorteio, wishlist, emails |
 | [Wishlist com afiliados](plans/wishlist-affiliate-mvp.md) | Pós-validação |
 | [Painel admin & analytics](plans/admin-analytics-dashboard.md) | Pós-validação — usuários, uso, países, acessos |
+| [Landing, Google Sign-In e Meet](plans/landing-google-meet.md) | Pós-validação — marketing, OAuth, eventos remotos |
 | [Notificações pós-sorteio](plans/post-draw-rsvp-wishlist-notifications.md) | Planejado |
 | [CanCanCan — autorização](plans/cancancan-authorization.md) | Parcial (Fase D pendente) |
 | [Backlog futuro](plans/future-enhancements.md) | Roadmap estendido |

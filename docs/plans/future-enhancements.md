@@ -67,6 +67,8 @@ Marketplaces além do Brasil:
 
 Cada marketplace = novo `LinkBuilder` + credenciais + testes.
 
+> **Landing page, login Google e Google Meet** — plano em [landing-google-meet.md](landing-google-meet.md). Aquisição e eventos remotos; escopo distinto de afiliados.
+
 ---
 
 ## Fase 6 — Analytics de receita
