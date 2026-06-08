@@ -1,0 +1,94 @@
+# Backlog — Melhorias futuras
+
+Features além do [MVP Produto](mvp-product.md). Ordem sugerida, não comprometida.
+
+> Base: [context/juntos-project-overview.md](../context/juntos-project-overview.md)
+
+## Fase 2 — Enriquecimento de wishlist
+
+### Product preview cards
+
+Exibir ao salvar ou ao renderizar:
+
+- Imagem do produto
+- Título
+- Preço estimado
+- Nome da loja
+
+**Considerações técnicas:**
+
+- Open Graph / oEmbed onde disponível
+- Job assíncrono para fetch (rate limits, timeouts)
+- Fallback graceful para link simples
+- Cache de metadados com TTL
+
+**ADR necessário:** sim — scraping vs API vs OG tags
+
+---
+
+## Fase 3 — Organização inteligente
+
+- Categorias por item
+- Níveis de prioridade
+- Marcação "most wanted"
+- Reordenação drag-and-drop
+
+**Impacto:** UX social (ajuda quem compra presente); sem impacto direto em afiliados.
+
+---
+
+## Fase 4 — Gift suggestions
+
+Usuário define:
+
+- Interesses
+- Hobbies
+- Orçamento
+
+Plataforma sugere produtos com links de afiliado.
+
+**Riscos de produto (ver guidelines):**
+
+- Alto risco de parecer "ad-driven" se mal executado
+- Requer ADR dedicado + experimento controlado
+- Consentimento explícito antes de mostrar sugestões
+
+---
+
+## Fase 5 — Expansão geográfica
+
+Marketplaces além do Brasil:
+
+- Amazon US/EU
+- AliExpress
+- Magalu, Americanas, etc.
+
+Cada marketplace = novo `LinkBuilder` + credenciais + testes.
+
+---
+
+## Fase 6 — Analytics de receita
+
+- Dashboard interno: cliques, conversões estimadas (se APIs permitirem)
+- Relatórios sazonais (Natal, Dia das Mães)
+- A/B de copy de transparência (cuidado com UX)
+
+---
+
+## Premium (paralelo ao roadmap de wishlist)
+
+Features de assinatura listadas em [ADR 0002](../adr/0002-hybrid-revenue-model.md) — roadmap separado, não bloqueia MVP de afiliados.
+
+---
+
+## Como promover item do backlog
+
+1. Validar com produto (continua alinhado à filosofia?)
+2. Escrever ADR se houver decisão arquitetural
+3. Estimar e fatiar em entregas incrementais
+4. Atualizar este documento (mover para plano ativo)
+
+## Referências
+
+- [Context](../context/affiliate-wishlist-monetization.md)
+- [Plano MVP](wishlist-affiliate-mvp.md)

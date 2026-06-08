@@ -1,0 +1,74 @@
+# Documentação — Juntos Family
+
+Índice central de contexto de produto, decisões de arquitetura, guidelines e planos de desenvolvimento.
+
+> **Idioma:** documentação para IA em **português**; código em **inglês** — [guidelines/language-conventions.md](guidelines/language-conventions.md)  
+> **Regra:** mudanças de código alinhadas aos ADRs e guidelines. Novas decisões significativas → ADR antes da implementação.  
+> **Entregas:** fases completas, commits curtos — [guidelines/git-workflow.md](guidelines/git-workflow.md)
+
+## Estrutura
+
+| Pasta | Propósito |
+|-------|-----------|
+| [`context/`](context/) | Contexto de negócio e produto (fonte de verdade do stakeholder) |
+| [`adr/`](adr/) | Architecture Decision Records — decisões registradas |
+| [`guidelines/`](guidelines/) | Princípios de UX, produto e transparência |
+| [`plans/`](plans/) | Planos de implementação e roadmap técnico |
+
+## Contexto
+
+| Documento | Descrição |
+|-----------|-----------|
+| [**Juntos — Project Overview**](context/juntos-project-overview.md) | Visão geral, MVP, stack, métricas, posicionamento |
+| [Affiliate Wishlist Monetization](context/affiliate-wishlist-monetization.md) | Monetização via afiliados (pós-validação) |
+
+## ADRs
+
+### Produto & arquitetura
+
+| ADR | Título | Status |
+|-----|--------|--------|
+| [0005](adr/0005-rails-monolith-architecture.md) | Arquitetura Rails monolith | Aceito |
+| [0006](adr/0006-mvp-product-scope.md) | Escopo do MVP de produto | Aceito |
+| [0007](adr/0007-free-during-validation.md) | Gratuito durante fase de validação | Aceito |
+| [0008](adr/0008-wishlist-open-url-policy.md) | Wishlist: qualquer loja + validação de segurança | Aceito |
+
+### Monetização (pós-validação)
+
+| ADR | Título | Status |
+|-----|--------|--------|
+| [0001](adr/0001-affiliate-monetization-strategy.md) | Monetização via afiliados em wishlists | Aceito |
+| [0002](adr/0002-hybrid-revenue-model.md) | Modelo híbrido de receita | Aceito |
+| [0003](adr/0003-wishlist-mvp-scope.md) | Escopo técnico wishlist + afiliados | Aceito |
+| [0004](adr/0004-brazil-marketplace-priority.md) | Prioridade afiliados Brasil (não whitelist URL) | Aceito |
+
+## Guidelines
+
+### Produto & UX
+
+- [Filosofia de produto](guidelines/product-philosophy.md)
+- [Princípios de UX](guidelines/ux-principles.md)
+- [UX de monetização](guidelines/monetization-ux.md)
+- [Transparência de afiliados](guidelines/affiliate-transparency.md)
+
+### Engenharia & processo
+
+- [Convenções de idioma](guidelines/language-conventions.md) — docs PT, código EN
+- [Git workflow](guidelines/git-workflow.md) — commits curtos, entregas completas
+- [Ruby & Rails standards](guidelines/ruby-rails-standards.md) — Rails Guide, RuboCop, Brakeman, bundler-audit
+- [Segurança de URLs na wishlist](guidelines/wishlist-url-security.md)
+
+## Planos
+
+| Plano | Fase |
+|-------|------|
+| [**MVP Produto**](plans/mvp-product.md) | **Atual** — eventos, sorteio, wishlist, emails |
+| [Wishlist com afiliados](plans/wishlist-affiliate-mvp.md) | Pós-validação |
+| [Backlog futuro](plans/future-enhancements.md) | Roadmap estendido |
+
+## Como contribuir com documentação
+
+1. **Novo contexto de negócio** → `docs/context/`
+2. **Decisão arquitetural ou de produto** → novo ADR em `docs/adr/`
+3. **Princípio ou regra de UX** → `docs/guidelines/`
+4. **Plano de implementação** → `docs/plans/`
