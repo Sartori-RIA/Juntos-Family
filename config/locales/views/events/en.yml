@@ -1,9 +1,4 @@
 en:
-  date:
-    formats:
-      short: "%b %d, %Y"
-      long: "%B %d, %Y"
-
   events:
     status:
       drawn: Drawn

@@ -10,7 +10,7 @@ Decisões de bibliotecas e padrões adotados no Juntos Family.
 - Pepper opcional: `ENV["ARGON2_SECRET_KEY"]`
 - Rotas: `devise_for :users`
 - Views: `app/views/devise/` (customizadas)
-- I18n: `config/locales/views/devise/`
+- I18n: `config/locales/views/devise/` (UI customizada; mensagens padrão via `devise-i18n`)
 
 Ver [ADR 0009](../adr/0009-devise-argon2-authentication.md).
 
@@ -22,6 +22,9 @@ Ver [ADR 0009](../adr/0009-devise-argon2-authentication.md).
 - Comando: `bundle exec rspec`
 
 ## I18n — arquivos por domínio e locale
+
+- **Gems:** `rails-i18n` (datas, números, erros AR), `devise-i18n` (mensagens Devise)
+- Copy customizado do app: `config/locales/` por domínio (ver abaixo)
 
 Ver [i18n-structure.md](i18n-structure.md).
 

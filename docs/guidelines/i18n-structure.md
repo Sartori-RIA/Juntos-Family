@@ -62,6 +62,8 @@ pt-BR:
 
 Configurado em `config/application.rb` (`default_locale`, `available_locales`).
 
+Traduções padrão Rails e Devise vêm das gems **`rails-i18n`** e **`devise-i18n`**. O projeto mantém YAML próprio só para copy específico do Juntos (views, mailers de domínio, etc.).
+
 ## Onde colocar novas strings
 
 | Tipo | Pasta |

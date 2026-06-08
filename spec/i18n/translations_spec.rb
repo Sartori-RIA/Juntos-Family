@@ -22,6 +22,8 @@ RSpec.describe "I18n translations" do
     activerecord.attributes.wishlist_item.url
     errors.authorization.denied
     errors.form_header.one
+    date.month_names
+    date.formats.long
   ].freeze
 
   critical_keys.each do |key|

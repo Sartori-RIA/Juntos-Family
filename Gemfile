@@ -3,6 +3,7 @@ source "https://rubygems.org"
 gem "rails", "~> 8.1.3"
 gem "propshaft"
 gem "sqlite3", ">= 2.1"
+gem "pg", "~> 1.5"
 gem "puma", ">= 5.0"
 gem "importmap-rails"
 gem "turbo-rails"
@@ -11,7 +12,9 @@ gem "jbuilder"
 gem "tailwindcss-rails", "~> 4.4"
 gem "devise", "~> 5.0"
 gem "devise-argon2", "~> 2.0"
+gem "devise-i18n", "~> 1.15"
 gem "cancancan", "~> 3.6"
+gem "rails-i18n", "~> 8.1"
 
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
@@ -24,10 +27,6 @@ gem "kamal", require: false
 gem "thruster", require: false
 gem "image_processing", "~> 1.2"
 
-group :production do
-  gem "pg", "~> 1.5"
-end
-
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "bundler-audit", require: false
@@ -39,6 +38,7 @@ end
 group :development do
   gem "foreman"
   gem "web-console"
+  gem "bullet"
 end
 
 group :test do
