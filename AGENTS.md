@@ -8,7 +8,8 @@ Instruções para agentes de IA. **Documentação em português; código em ingl
 |------|---------|
 | Senhas | **Devise + devise-argon2** (padrão Ubuteco) |
 | Testes | **RSpec** (`spec/`) |
-| I18n | `config/locales/<domínio>/<locale>.yml` (pt-BR, en, es) |
+| N+1 (dev) | **Bullet** |
+- I18n: `config/locales/<domínio>/<locale>.yml` (pt-BR, en, es) + `rails-i18n`, `devise-i18n`
 | Formulários | **Simple Form** (`simple_form`) |
 | Uploads | **Active Storage** |
 | Autorização | **CanCanCan** — Organizer + Guest (token) |

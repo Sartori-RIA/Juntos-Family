@@ -3,10 +3,14 @@ class EventsController < ApplicationController
   load_and_authorize_resource
 
   def index
-    @events = @events.order(event_on: :asc)
+    @events = @events.includes(:draw, :participants).order(event_on: :asc)
   end
 
   def show
+    ActiveRecord::Associations::Preloader.new(
+      records: [ @event ],
+      associations: [ :participants, :draw, { cover_attachment: :blob } ]
+    ).call
   end
 
   def new

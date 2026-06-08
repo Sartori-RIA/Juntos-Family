@@ -15,11 +15,19 @@ class Event < ApplicationRecord
   end
 
   def drawable_participants
-    participants.where.not(rsvp_status: :declined)
+    if participants.loaded?
+      participants.reject(&:declined?)
+    else
+      participants.where.not(rsvp_status: :declined)
+    end
   end
 
   def pending_rsvps_count
-    participants.pending.count
+    if participants.loaded?
+      participants.count(&:pending?)
+    else
+      participants.pending.count
+    end
   end
 
   def ready_to_draw?
