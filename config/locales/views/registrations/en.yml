@@ -1,0 +1,9 @@
+en:
+  registrations:
+    sign_up: Sign up
+    new:
+      title: Sign up
+      subtitle: It takes less than a minute.
+      have_account: Already have an account?
+    create:
+      created: Account created successfully. Welcome!

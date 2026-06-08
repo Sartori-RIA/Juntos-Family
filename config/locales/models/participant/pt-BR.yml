@@ -1,0 +1,9 @@
+pt-BR:
+  activerecord:
+    models:
+      participant: Participante
+    attributes:
+      participant:
+        name: Nome
+        email: E-mail
+        rsvp_status: Confirmação

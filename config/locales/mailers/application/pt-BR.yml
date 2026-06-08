@@ -1,0 +1,4 @@
+pt-BR:
+  mailers:
+    application:
+      from: Juntos <noreply@juntos.app>

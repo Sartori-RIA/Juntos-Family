@@ -1,0 +1,10 @@
+pt-BR:
+  activerecord:
+    models:
+      event: Evento
+    attributes:
+      event:
+        title: Título
+        description: Descrição
+        event_on: Data
+        cover: Capa

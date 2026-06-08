@@ -1,0 +1,11 @@
+<% if flash.any? %>
+  <div class="mx-auto max-w-lg space-y-2 px-4 pt-4 sm:max-w-xl">
+    <% flash.each do |type, message| %>
+      <% next if message.blank? %>
+
+      <div class="rounded-lg border px-4 py-3 text-sm <%= flash_classes(type) %>" role="alert">
+        <%= message %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

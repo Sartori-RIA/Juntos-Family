@@ -1,0 +1,9 @@
+ana:
+  name: Ana Silva
+  email: ana@example.com
+  password_digest: <%= Argon2::Password.create("password123") %>
+
+bruno:
+  name: Bruno Costa
+  email: bruno@example.com
+  password_digest: <%= Argon2::Password.create("password123") %>

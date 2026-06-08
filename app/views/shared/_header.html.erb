@@ -1,0 +1,17 @@
+<header class="border-b border-stone-200 bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-lg items-center justify-between px-4 py-4 sm:max-w-xl">
+    <%= link_to root_path, class: "text-lg font-semibold tracking-tight text-stone-900" do %>
+      <%= t("app.name") %>
+    <% end %>
+
+    <nav class="flex items-center gap-3 text-sm">
+      <% if logged_in? %>
+        <span class="hidden text-stone-600 sm:inline"><%= current_user.name %></span>
+        <%= button_to t("sessions.sign_out"), session_path, method: :delete, class: "rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" %>
+      <% else %>
+        <%= link_to t("sessions.sign_in"), new_session_path, class: "rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" %>
+        <%= link_to t("registrations.sign_up"), new_registration_path, class: "rounded-lg bg-amber-500 px-3 py-1.5 font-medium text-white hover:bg-amber-600" %>
+      <% end %>
+    </nav>
+  </div>
+</header>

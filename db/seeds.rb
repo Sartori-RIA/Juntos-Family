@@ -1,9 +1,16 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# frozen_string_literal: true
+
+password = "password123"
+
+ana = User.find_or_create_by!(email: "ana@example.com") do |user|
+  user.name = "Ana Silva"
+  user.password = password
+  user.password_confirmation = password
+end
+
+Event.find_or_create_by!(user: ana, title: "Amigo Secreto de Natal") do |event|
+  event.description = "Troca de presentes da família"
+  event.event_on = Date.new(2026, 12, 20)
+end
+
+puts "Seeds loaded: demo user ana@example.com / #{password}"

@@ -1,0 +1,8 @@
+pt-BR:
+  home:
+    show:
+      title: Início
+      heading: Celebre com quem importa
+      description: Organize amigo secreto e eventos privados com simplicidade — mobile, acolhedor e sem complicação.
+      welcome: "Olá, %{name}!"
+      next_step: Em breve você poderá criar e gerenciar eventos aqui.

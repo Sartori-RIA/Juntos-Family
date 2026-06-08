@@ -1,0 +1,10 @@
+en:
+  activerecord:
+    models:
+      event: Event
+    attributes:
+      event:
+        title: Title
+        description: Description
+        event_on: Date
+        cover: Cover image

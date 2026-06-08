@@ -1,0 +1,5 @@
+en:
+  errors:
+    form_header:
+      one: Please fix the error below
+      other: Please fix the %{count} errors below

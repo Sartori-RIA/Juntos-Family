@@ -1,0 +1,5 @@
+pt-BR:
+  errors:
+    form_header:
+      one: Corrija o erro abaixo
+      other: Corrija os %{count} erros abaixo

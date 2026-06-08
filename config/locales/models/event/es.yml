@@ -1,0 +1,10 @@
+es:
+  activerecord:
+    models:
+      event: Evento
+    attributes:
+      event:
+        title: Título
+        description: Descripción
+        event_on: Fecha
+        cover: Imagen de portada

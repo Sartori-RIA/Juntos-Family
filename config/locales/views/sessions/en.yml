@@ -1,0 +1,14 @@
+en:
+  sessions:
+    sign_in: Sign in
+    sign_out: Sign out
+    login_required: Please sign in to continue.
+    new:
+      title: Sign in
+      subtitle: Access your account to continue.
+      no_account: Don't have an account?
+    create:
+      signed_in: Signed in successfully.
+      invalid_credentials: Invalid email or password.
+    destroy:
+      signed_out: You have signed out.

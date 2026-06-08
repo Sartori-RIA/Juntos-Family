@@ -1,0 +1,8 @@
+en:
+  home:
+    show:
+      title: Home
+      heading: Celebrate with the people who matter
+      description: Organize Secret Santa and private events with simplicity — mobile-first, welcoming, and hassle-free.
+      welcome: "Hello, %{name}!"
+      next_step: You'll soon be able to create and manage events here.

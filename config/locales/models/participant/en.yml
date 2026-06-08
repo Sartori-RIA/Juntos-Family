@@ -1,0 +1,9 @@
+en:
+  activerecord:
+    models:
+      participant: Participant
+    attributes:
+      participant:
+        name: Name
+        email: Email
+        rsvp_status: RSVP status
