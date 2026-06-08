@@ -3,3 +3,5 @@ es:
     form_header:
       one: Corrija el error a continuación
       other: Corrija los %{count} errores a continuación
+    authorization:
+      denied: No tienes permiso para realizar esta acción.

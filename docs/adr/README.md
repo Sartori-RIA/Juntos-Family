@@ -28,6 +28,7 @@ Cada ADR segue a estrutura:
 | [0007](0007-free-during-validation.md) | Gratuito durante fase de validação | Aceito |
 | [0008](0008-wishlist-open-url-policy.md) | Wishlist: qualquer loja + segurança | Aceito |
 | [0009](0009-devise-argon2-authentication.md) | Devise + devise-argon2 | Aceito |
+| [0010](0010-cancancan-authorization.md) | Autorização CanCanCan | Aceito (planejado) |
 
 ### Monetização (pós-validação)
 

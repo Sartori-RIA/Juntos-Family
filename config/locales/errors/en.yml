@@ -3,3 +3,5 @@ en:
     form_header:
       one: Please fix the error below
       other: Please fix the %{count} errors below
+    authorization:
+      denied: You are not allowed to perform this action.

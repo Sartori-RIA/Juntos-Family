@@ -29,10 +29,19 @@ Ver [i18n-structure.md](i18n-structure.md).
 
 - Capas de evento e demais arquivos via **Active Storage**
 
-## Autorização — CanCanCan (futuro)
+## Formulários — Simple Form
 
-- **Gem:** `cancancan` — **não** no escopo do MVP inicial
-- Planejado para organizador vs participante
+- **Gem:** `simple_form`
+- Config: `config/initializers/simple_form.rb` (`SimpleFormJuntos` — classes Tailwind)
+- Preferir `simple_form_for` / `simple_form_with` em views
+- I18n: `config/locales/simple_form.{pt-BR,en,es}.yml`
+
+## Autorização — CanCanCan
+
+- **Gem:** `cancancan` — implementação planejada pós-MVP imediato
+- Plano: [cancancan-authorization.md](../plans/cancancan-authorization.md)
+- ADR: [0010](../adr/0010-cancancan-authorization.md)
+- Papéis: organizador, convidado (token), participante logado (futuro)
 
 ## Referências
 
