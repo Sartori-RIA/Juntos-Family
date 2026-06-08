@@ -59,9 +59,12 @@ Comandos one-off (migrate, console, rspec):
 ```bash
 docker compose run --rm web bin/rails db:migrate
 docker compose run --rm web bundle exec rspec
+docker compose run --rm web bin/rails console
 ```
 
-Volumes: código montado em `/rails`; gems em volume `bundle`.
+Volumes: código em `/rails`; gems em `bundle`; dados Postgres em `postgres_data`.
+
+Local sem Docker continua com **SQLite** (`storage/*.sqlite3`).
 
 ### Email (dev — local ou Docker)
 
