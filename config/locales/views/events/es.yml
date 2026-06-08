@@ -1,0 +1,35 @@
+es:
+  date:
+    formats:
+      short: "%d/%m/%Y"
+      long: "%d de %B de %Y"
+
+  events:
+    not_found: Evento no encontrado.
+    index:
+      title: Mis eventos
+      subtitle: Organiza y sigue tus celebraciones.
+      new: Nuevo evento
+      empty: Aún no has creado ningún evento.
+      create_first: Crear primer evento
+    show:
+      edit: Editar
+      destroy: Eliminar
+      confirm_destroy: ¿Seguro que deseas eliminar este evento?
+    new:
+      title: Nuevo evento
+      subtitle: Completa los datos básicos. Solo toma unos minutos.
+      submit: Crear evento
+    edit:
+      title: "Editar %{title}"
+      subtitle: Actualiza la información del evento.
+      submit: Guardar cambios
+    form:
+      current_cover: La imagen de portada actual se reemplazará si subes otra.
+      cancel: Cancelar
+    create:
+      created: Evento creado con éxito.
+    update:
+      updated: Evento actualizado con éxito.
+    destroy:
+      destroyed: Evento eliminado.

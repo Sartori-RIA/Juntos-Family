@@ -40,10 +40,10 @@ Lançar versão funcional rapidamente para validar demanda, compartilhamento, UX
 
 ## Fase 2 — Eventos
 
-- [ ] CRUD evento (organizador)
-- [ ] Formulário enxuto: título, descrição, data, capa
-- [ ] Dashboard "meus eventos"
-- [ ] Políticas de autorização (só organizador edita)
+- [x] CRUD evento (organizador)
+- [x] Formulário enxuto: título, descrição, data, capa
+- [x] Dashboard "meus eventos"
+- [x] Políticas de autorização (só organizador edita)
 
 ---
 
