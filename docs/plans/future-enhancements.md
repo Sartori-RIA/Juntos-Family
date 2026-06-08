@@ -6,6 +6,8 @@ Features além do [MVP Produto](mvp-product.md). Ordem sugerida, não comprometi
 
 ## Fase 2 — Enriquecimento de wishlist
 
+Ver também [post-draw-rsvp-wishlist-notifications.md](post-draw-rsvp-wishlist-notifications.md) — e-mails ao atualizar wishlist e fluxo de desistência pós-sorteio.
+
 ### Product preview cards
 
 Exibir ao salvar ou ao renderizar:
