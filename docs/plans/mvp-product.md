@@ -26,21 +26,15 @@ Lançar versão funcional rapidamente para validar demanda, compartilhamento, UX
 ### Infra & app base
 
 - [x] Rails 8 app inicializado
-- [ ] TailwindCSS configurado
-- [ ] Layout base mobile-first (header, flash, navegação mínima)
-- [ ] Autenticação leve (considerar magic link / OAuth futuro; email+senha ou só convite no MVP)
-- [ ] Active Storage para capa de evento
-- [ ] Solid Queue + mailer (Resend/Postmark/SES)
+- [x] TailwindCSS configurado
+- [x] Layout base mobile-first (header, flash, navegação mínima)
+- [x] Autenticação leve (email + senha, sessão)
+- [x] Active Storage para capa de evento
+- [x] Mailer configurado (SMTP via ENV ou file em dev); Solid Queue em produção
 
 ### Modelos core
 
-```
-User          # organizador e/ou participante autenticado
-Event         # title, description, date, cover
-Participant   # event_id, user_id (nullable), name, email, rsvp_status
-```
-
-**Entregáveis:** migrations, models, associações, factories/fixtures básicos.
+- [x] `User`, `Event`, `Participant` — migrations, models, associações, fixtures, testes
 
 ---
 

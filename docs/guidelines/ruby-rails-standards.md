@@ -31,7 +31,7 @@ Convenções de código Ruby/Rails para o Juntos Family. Complementa [language-c
 - **Strong Parameters** em controllers — nunca `params` cru em mass assignment
 - Scopes e métodos de query nomeados no model; evitar SQL raw sem bind
 - Validations no model; custom validators em `app/validators/` se crescer
-- I18n para strings de UI e erros ao usuário (`config/locales/pt-BR.yml`)
+- I18n para strings de UI e erros ao usuário — [i18n-structure.md](i18n-structure.md)
 
 ### Active Record
 
@@ -40,12 +40,29 @@ Convenções de código Ruby/Rails para o Juntos Family. Complementa [language-c
 - Migrations reversíveis quando possível; uma preocupação por migration
 - Índices em FKs e colunas de busca frequente
 
-### Testing (Minitest)
+### Testing (RSpec)
 
-- Seguir [Testing Rails Applications](https://guides.rubyonrails.org/testing.html)
-- Testes em `test/` espelhando estrutura de `app/`
-- Services e validators com testes unitários; controllers/integration para fluxos
-- Fixtures ou factories consistentes com o projeto
+- Framework: **RSpec** (`rspec-rails`) — não Minitest
+- Specs em `spec/` (`models`, `requests`, `services`)
+- Fixtures em `spec/fixtures/`
+- Comando: `bundle exec rspec`
+- Request specs para fluxos HTTP; model specs para domínio
+
+### Autenticação
+
+- **Argon2** via concern `AuthenticatableWithArgon2` — não `has_secure_password` / bcrypt
+
+### I18n
+
+- Arquivos em `config/locales/<domínio>/<locale>.yml` — ver [i18n-structure.md](i18n-structure.md)
+
+### Uploads
+
+- **Active Storage** para arquivos (capas, anexos)
+
+### Autorização (futuro)
+
+- **CanCanCan** planejado pós-MVP — ver [stack-preferences.md](stack-preferences.md)
 
 ### Segurança (Guides + projeto)
 

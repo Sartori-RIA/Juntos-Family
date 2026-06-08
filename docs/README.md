@@ -56,6 +56,8 @@
 - [Convenções de idioma](guidelines/language-conventions.md) — docs PT, código EN
 - [Git workflow](guidelines/git-workflow.md) — commits curtos, entregas completas
 - [Ruby & Rails standards](guidelines/ruby-rails-standards.md) — Rails Guide, RuboCop, Brakeman, bundler-audit
+- [Stack preferences](guidelines/stack-preferences.md) — Argon2, RSpec, Active Storage
+- [Estrutura I18n](guidelines/i18n-structure.md)
 - [Segurança de URLs na wishlist](guidelines/wishlist-url-security.md)
 
 ## Planos

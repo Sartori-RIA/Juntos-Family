@@ -37,7 +37,7 @@ Todo código executável e identificadores em **inglês**:
 | I18n keys | `wishlist.url_invalid` (valores traduzidos em `config/locales/`) |
 | Comentários no código | inglês, breves, só quando necessário |
 | Mensagens de commit | inglês, curtas — ver [git-workflow.md](git-workflow.md) |
-| Testes | descrições em inglês (`test "rejects javascript scheme"`) |
+| Testes | RSpec em `spec/` — descrições em inglês |
 | Estilo Ruby | RuboCop Rails Omakase — ver [ruby-rails-standards.md](ruby-rails-standards.md) |
 
 ## Interface do usuário
@@ -50,7 +50,7 @@ Copy visível ao usuário final: **português** (locale primário `pt-BR`). Chav
 - [ ] Model, service, spec novo → nomes e comentários em inglês
 - [ ] Mensagem ao usuário na UI → `pt-BR` via I18n
 - [ ] Commit message → inglês, imperativo, curto
-- [ ] `bin/rubocop` / `bin/ci` limpos antes de PR
+- [ ] `bundle exec rspec` / `bin/ci` limpos antes de PR
 
 ## Referências
 
