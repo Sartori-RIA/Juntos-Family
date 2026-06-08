@@ -28,4 +28,16 @@ RSpec.describe "Invites", type: :request do
       expect(participant.reload.confirmed?).to be(true)
     end
   end
+
+  describe "GET /invites/:token for a drawn event" do
+    it "shows assignment context" do
+      event = create(:event, :drawn)
+      giver = event.participants.find_by(email: "alice@example.com")
+
+      get invite_path(giver.invite_token)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(event.title)
+    end
+  end
 end

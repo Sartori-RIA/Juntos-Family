@@ -16,10 +16,12 @@ Ver [ADR 0009](../adr/0009-devise-argon2-authentication.md).
 
 ## Testes — RSpec
 
-- **Gem:** `rspec-rails`
-- Specs em `spec/` (models, requests, services)
-- Fixtures em `spec/fixtures/`
-- Comando: `bundle exec rspec`
+- **Gems:** `rspec-rails`, `factory_bot_rails`, `shoulda-matchers`, `simplecov`, `fuubar`
+- Specs em `spec/` (models, requests, services, jobs, mailers, helpers)
+- Factories em `spec/factories/`; fixtures legadas em `spec/fixtures/`
+- Cobertura mínima: **80%** linhas (`spec/simplecov_setup.rb`)
+- Comando: `bundle exec rspec` (formatter Fuubar)
+- Relatório: `coverage/index.html` após a suíte
 
 ## I18n — arquivos por domínio e locale
 

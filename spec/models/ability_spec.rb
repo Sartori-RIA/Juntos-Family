@@ -7,6 +7,13 @@ RSpec.describe Ability do
   let(:user) { nil }
   let(:guest) { nil }
 
+  describe "anonymous" do
+    it "grants no permissions" do
+      expect(ability).not_to be_able_to(:read, events(:natal))
+      expect(ability).not_to be_able_to(:create, Event.new)
+    end
+  end
+
   describe "organizer" do
     let(:user) { users(:ana) }
     let(:own_event) { events(:natal) }

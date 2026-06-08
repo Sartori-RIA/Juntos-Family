@@ -7,9 +7,10 @@ Instruções para agentes de IA. **Documentação em português; código em ingl
 | Área | Escolha |
 |------|---------|
 | Senhas | **Devise + devise-argon2** (padrão Ubuteco) |
-| Testes | **RSpec** (`spec/`) |
+| Testes | **RSpec** + Factory Bot, Shoulda, Fuubar (`spec/`) |
+| Cobertura | **SimpleCov** (mín. 80% linhas) |
 | N+1 (dev) | **Bullet** |
-- I18n: `config/locales/<domínio>/<locale>.yml` (pt-BR, en, es) + `rails-i18n`, `devise-i18n`
+| I18n | `config/locales/<domínio>/<locale>.yml` (pt-BR, en, es) + `rails-i18n`, `devise-i18n` |
 | Formulários | **Simple Form** (`simple_form`) |
 | Uploads | **Active Storage** |
 | Autorização | **CanCanCan** — Organizer + Guest (token) |
@@ -39,7 +40,7 @@ Plataforma para eventos privados e amigo secreto — social, mobile-first.
 ## Comandos
 
 ```bash
-bundle exec rspec    # testes
+bundle exec rspec    # testes (SimpleCov → coverage/index.html)
 bin/ci               # pipeline local
 bin/dev              # servidor + tailwind (local)
 ```
