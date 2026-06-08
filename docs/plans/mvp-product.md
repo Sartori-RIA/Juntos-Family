@@ -49,11 +49,11 @@ Lançar versão funcional rapidamente para validar demanda, compartilhamento, UX
 
 ## Fase 3 — Participantes & convites
 
-- [ ] Adicionar participante (nome, email)
-- [ ] Link compartilhável de convite (token único)
-- [ ] Email de convite (mailer + job)
-- [ ] Fluxo RSVP (confirmar / recusar / talvez)
-- [ ] Lista de participantes com status
+- [x] Adicionar participante (nome, email)
+- [x] Link compartilhável de convite (token único)
+- [x] Email de convite (mailer + job)
+- [x] Fluxo RSVP (confirmar / recusar / talvez)
+- [x] Lista de participantes com status
 
 **Growth loop:** cada convite = potencial novo usuário.
 
@@ -69,13 +69,13 @@ app/services/draw/
   exclusion_rules.rb        # self, couples, custom
 ```
 
-- [ ] Model `Draw` + `DrawAssignment` (giver → receiver, encrypted ou access-controlled)
-- [ ] Regras: não sortear a si mesmo
-- [ ] Regras: casais (par de participant_ids excluídos mutuamente)
-- [ ] Exclusões customizadas por participante
-- [ ] UI: organizador dispara sorteio quando RSVPs ok
-- [ ] UI: participante vê apenas seu sorteado (anonimato)
-- [ ] Email notify pós-sorteio
+- [x] Model `Draw` + `DrawAssignment` (giver → receiver, encrypted ou access-controlled)
+- [x] Regras: não sortear a si mesmo
+- [x] Regras: casais (par de participant_ids excluídos mutuamente)
+- [x] Exclusões customizadas por participante
+- [x] UI: organizador dispara sorteio quando RSVPs ok
+- [x] UI: participante vê apenas seu sorteado (anonimato)
+- [x] Email notify pós-sorteio
 
 **Edge cases:** número ímpar de participantes OK; impossibilidade de sorteio válido → erro claro.
 
@@ -83,12 +83,12 @@ app/services/draw/
 
 ## Fase 5 — Wishlists
 
-- [ ] `Wishlist` belongs_to `Participant`
-- [ ] `WishlistItem`: url, price_min, price_max, notes
-- [ ] `Wishlist::UrlSafetyValidator` — qualquer loja HTTPS segura ([guideline](../guidelines/wishlist-url-security.md), [ADR 0008](../adr/0008-wishlist-open-url-policy.md))
-- [ ] UI: participante edita sua lista
-- [ ] UI: quem sorteou X vê wishlist de X (após sorteio, dentro do evento)
-- [ ] Links com `rel="noopener noreferrer nofollow"`; sem redirect proxy
+- [x] `Wishlist` belongs_to `Participant`
+- [x] `WishlistItem`: url, price_min, price_max, notes
+- [x] `Wishlists::UrlSafetyValidator` — qualquer loja HTTPS segura ([guideline](../guidelines/wishlist-url-security.md), [ADR 0008](../adr/0008-wishlist-open-url-policy.md))
+- [x] UI: participante edita sua lista
+- [x] UI: quem sorteou X vê wishlist de X (após sorteio, dentro do evento)
+- [x] Links com `rel="noopener noreferrer nofollow"`; sem redirect proxy
 
 **Nota:** URLs armazenadas como originais — sem afiliados nesta fase. Afiliado só em ML/Shopee/Amazon BR depois.
 
@@ -98,19 +98,19 @@ Plano de afiliados (fase posterior): [wishlist-affiliate-mvp.md](wishlist-affili
 
 ## Fase 6 — Comunicação
 
-- [ ] Mailers: convite, RSVP reminder, sorteio realizado, lembrete de evento
-- [ ] Jobs agendados (Solid Queue / recurring.yml)
-- [ ] Notificações in-app básicas (flash ou badge simples)
+- [x] Mailers: convite, RSVP reminder, sorteio realizado, lembrete de evento
+- [x] Jobs agendados (Solid Queue / recurring.yml)
+- [x] Notificações in-app básicas (flash ou badge simples)
 
 ---
 
 ## Fase 7 — Polish & launch
 
-- [ ] Revisão UX mobile em fluxos críticos
-- [ ] Empty states e error states humanos
-- [ ] SEO mínimo / meta tags
-- [ ] Deploy Kamal + Postgres produção
-- [ ] Monitoramento básico (health check, error reporting)
+- [x] Revisão UX mobile em fluxos críticos
+- [x] Empty states e error states humanos
+- [x] SEO mínimo / meta tags
+- [x] Deploy Kamal + Postgres produção
+- [x] Monitoramento básico (health check, error reporting)
 
 ---
 
