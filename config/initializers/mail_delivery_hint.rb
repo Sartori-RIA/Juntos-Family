@@ -1,6 +1,6 @@
 if Rails.env.development?
   Rails.application.config.after_initialize do
-    next unless ActionMailer::Base.delivery_method == :file
+    next unless ENV["MAILCATCHER"] == "1"
 
     host = ENV.fetch("MAILCATCHER_HOST", "localhost")
     port = ENV.fetch("MAILCATCHER_PORT", 1025).to_i
@@ -8,13 +8,12 @@ if Rails.env.development?
     begin
       socket = TCPSocket.new(host, port)
       socket.close
-
+    rescue Errno::ECONNREFUSED, Errno::EHOSTUNREACH, IOError, SocketError => e
       Rails.logger.warn(
-        "[mail] MailCatcher is running on #{host}:#{port} but MAILCATCHER=1 is not set. " \
-        "Emails are saved to tmp/mail/. Copy .env.example to .env and restart the server."
+        "[mail] MAILCATCHER=1 but nothing is listening on #{host}:#{port} (#{e.class}). " \
+        "Run: docker compose up -d mailcatcher. " \
+        "Docker web uses MAILCATCHER_HOST=mailcatcher; local bin/dev uses localhost."
       )
-    rescue Errno::ECONNREFUSED, Errno::EHOSTUNREACH, IOError
-      # MailCatcher not running — file delivery is the expected fallback.
     end
   end
 end

@@ -46,12 +46,12 @@ bin/dev              # servidor + tailwind (local)
 
 ### Docker (dev)
 
-Ambiente completo (Rails + MailCatcher) sem instalar Ruby localmente:
+Ambiente completo (Rails + **PostgreSQL** + MailCatcher) sem instalar Ruby localmente:
 
 ```bash
 cp .env.example .env
 docker compose up --build
-# App: http://localhost:3000 — MailCatcher UI: http://localhost:1080
+# App: http://localhost:3000 — MailCatcher: http://localhost:1080 — Postgres: localhost:5432
 ```
 
 Comandos one-off (migrate, console, rspec):
@@ -72,6 +72,8 @@ bin/dev
 ```
 
 Sem MailCatcher, emails vão para `tmp/mail/` (delivery `:file`).
+
+Com `MAILCATCHER=1`, jobs rodam **inline** (envio imediato no clique). Reinicie `bin/dev` após mudar `.env`.
 
 ## Fase atual
 

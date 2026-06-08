@@ -1,4 +1,7 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
+
+# shellcheck disable=SC1091
+source "$(dirname "$0")/load-dotenv"
 
 if ! gem list foreman -i --silent; then
   echo "Installing foreman..."

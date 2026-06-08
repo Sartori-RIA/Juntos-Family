@@ -55,14 +55,17 @@ Rails.application.configure do
     config.action_mailer.delivery_method = :smtp
     config.action_mailer.smtp_settings = {
       address: ENV.fetch("MAILCATCHER_HOST", "localhost"),
-      port: ENV.fetch("MAILCATCHER_PORT", 1025).to_i
+      port: ENV.fetch("MAILCATCHER_PORT", 1025).to_i,
+      enable_starttls_auto: false,
+      open_timeout: 5,
+      read_timeout: 5
     }
   else
     config.action_mailer.delivery_method = :file
     config.action_mailer.file_settings = { location: Rails.root.join("tmp/mail") }
   end
 
-  config.active_job.queue_adapter = :async
+  config.active_job.queue_adapter = ENV["MAILCATCHER"] == "1" ? :inline : :async
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log

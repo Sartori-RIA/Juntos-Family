@@ -12,13 +12,39 @@ services:
       - rails_tmp:/rails/tmp
     environment:
       RAILS_ENV: development
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USERNAME: juntos
+      DB_PASSWORD: juntos
+      DB_NAME: juntos_family_development
+      DB_NAME_TEST: juntos_family_test
       MAILCATCHER: "1"
       MAILCATCHER_HOST: mailcatcher
       MAILCATCHER_PORT: 1025
     depends_on:
-      - mailcatcher
+      db:
+        condition: service_healthy
+      mailcatcher:
+        condition: service_started
     stdin_open: true
     tty: true
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: juntos
+      POSTGRES_PASSWORD: juntos
+      POSTGRES_DB: juntos_family_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U juntos -d juntos_family_development"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
 
   mailcatcher:
     image: dockage/mailcatcher:0.8.2
@@ -29,5 +55,6 @@ services:
 
 volumes:
   bundle:
+  postgres_data:
   rails_storage:
   rails_tmp:

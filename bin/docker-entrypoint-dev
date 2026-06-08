@@ -1,15 +1,14 @@
 #!/bin/bash -e
 
-if [ -f ".env" ]; then
-  set -a
-  # shellcheck disable=SC1091
-  source .env
-  set +a
-fi
+# shellcheck disable=SC1091
+source "$(dirname "$0")/load-dotenv"
 
 bundle check || bundle install
 
-if [ "${1}" = "bin/dev" ] || [ "${1}" = "bin/rails" ]; then
+if [ -n "${DB_HOST}" ]; then
+  bin/rails db:prepare
+  RAILS_ENV=test bin/rails db:prepare
+elif [ "${1}" = "bin/dev" ] || [ "${1}" = "bin/rails" ]; then
   bin/rails db:prepare
 fi
 

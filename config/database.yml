@@ -1,5 +1,5 @@
-# SQLite for local development and test.
-# Production primary database uses PostgreSQL (see production.primary below).
+# SQLite for local development and test (default).
+# PostgreSQL when DB_HOST is set (Docker Compose — see docker-compose.yml).
 #
 default: &default
   adapter: sqlite3
@@ -7,12 +7,34 @@ default: &default
   timeout: 5000
 
 development:
+<% if ENV["DB_HOST"] %>
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV["DB_HOST"] %>
+  port: <%= ENV.fetch("DB_PORT", 5432) %>
+  username: <%= ENV.fetch("DB_USERNAME", "juntos") %>
+  password: <%= ENV["DB_PASSWORD"] %>
+  database: <%= ENV.fetch("DB_NAME", "juntos_family_development") %>
+<% else %>
   <<: *default
   database: storage/development.sqlite3
+<% end %>
 
 test:
+<% if ENV["DB_HOST"] %>
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV["DB_HOST"] %>
+  port: <%= ENV.fetch("DB_PORT", 5432) %>
+  username: <%= ENV.fetch("DB_USERNAME", "juntos") %>
+  password: <%= ENV["DB_PASSWORD"] %>
+  database: <%= ENV.fetch("DB_NAME_TEST", "juntos_family_test") %>
+<% else %>
   <<: *default
   database: storage/test.sqlite3
+<% end %>
 
 production:
   primary:
