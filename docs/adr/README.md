@@ -27,6 +27,7 @@ Cada ADR segue a estrutura:
 | [0006](0006-mvp-product-scope.md) | Escopo do MVP de produto | Aceito |
 | [0007](0007-free-during-validation.md) | Gratuito durante fase de validação | Aceito |
 | [0008](0008-wishlist-open-url-policy.md) | Wishlist: qualquer loja + segurança | Aceito |
+| [0009](0009-devise-argon2-authentication.md) | Devise + devise-argon2 | Aceito |
 
 ### Monetização (pós-validação)
 

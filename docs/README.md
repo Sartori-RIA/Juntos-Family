@@ -32,6 +32,7 @@
 | [0006](adr/0006-mvp-product-scope.md) | Escopo do MVP de produto | Aceito |
 | [0007](adr/0007-free-during-validation.md) | Gratuito durante fase de validação | Aceito |
 | [0008](adr/0008-wishlist-open-url-policy.md) | Wishlist: qualquer loja + validação de segurança | Aceito |
+| [0009](adr/0009-devise-argon2-authentication.md) | Devise + devise-argon2 | Aceito |
 
 ### Monetização (pós-validação)
 

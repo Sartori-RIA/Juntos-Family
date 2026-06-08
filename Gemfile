@@ -8,8 +8,9 @@ gem "importmap-rails"
 gem "turbo-rails"
 gem "stimulus-rails"
 gem "jbuilder"
-gem "argon2", "~> 2.3"
 gem "tailwindcss-rails", "~> 4.4"
+gem "devise", "~> 5.0"
+gem "devise-argon2", "~> 2.0"
 
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 

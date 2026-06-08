@@ -1,0 +1,16 @@
+<% if controller_name == "sessions" %>
+  <p class="text-center text-sm text-stone-600">
+    <%= t("devise.shared.no_account") %>
+    <%= link_to t("devise.shared.sign_up"), new_registration_path(resource_name), class: "font-medium text-amber-700 hover:text-amber-800" %>
+  </p>
+  <% if devise_mapping.recoverable? %>
+    <p class="text-center text-sm">
+      <%= link_to t("devise.shared.forgot_password"), new_password_path(resource_name), class: "font-medium text-amber-700 hover:text-amber-800" %>
+    </p>
+  <% end %>
+<% elsif controller_name == "registrations" %>
+  <p class="text-center text-sm text-stone-600">
+    <%= t("devise.shared.have_account") %>
+    <%= link_to t("devise.shared.sign_in"), new_session_path(resource_name), class: "font-medium text-amber-700 hover:text-amber-800" %>
+  </p>
+<% end %>

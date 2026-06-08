@@ -6,7 +6,7 @@ Instruções para agentes de IA. **Documentação em português; código em ingl
 
 | Área | Escolha |
 |------|---------|
-| Senhas | **Argon2** (`AuthenticatableWithArgon2`) |
+| Senhas | **Devise + devise-argon2** (padrão Ubuteco) |
 | Testes | **RSpec** (`spec/`) |
 | I18n | `config/locales/<domínio>/<locale>.yml` (pt-BR, en, es) |
 | Uploads | **Active Storage** |

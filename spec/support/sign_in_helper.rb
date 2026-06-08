@@ -1,9 +1,11 @@
 module SignInHelper
   def sign_in_as(user, password: "password123")
-    post session_path, params: { email: user.email, password: password }
+    post user_session_path, params: { user: { email: user.email, password: password } }
   end
 end
 
 RSpec.configure do |config|
   config.include SignInHelper, type: :request
+
+  config.include Devise::Test::IntegrationHelpers, type: :request
 end

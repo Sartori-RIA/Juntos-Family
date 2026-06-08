@@ -1,0 +1,36 @@
+es:
+  devise:
+    shared:
+      sign_in: Entrar
+      sign_up: Crear cuenta
+      sign_out: Salir
+      no_account: ¿Aún no tienes cuenta?
+      have_account: ¿Ya tienes cuenta?
+      forgot_password: ¿Olvidaste tu contraseña?
+    failure:
+      unauthenticated: Inicia sesión para continuar.
+      invalid: Correo o contraseña inválidos.
+      not_found_in_database: Correo o contraseña inválidos.
+    sessions:
+      signed_in: Sesión iniciada correctamente.
+      signed_out: Has cerrado sesión.
+      new:
+        title: Entrar
+        subtitle: Accede a tu cuenta para continuar.
+        submit: Entrar
+      remember_me: Recordarme
+    registrations:
+      signed_up: Cuenta creada con éxito. ¡Bienvenido/a!
+      new:
+        title: Crear cuenta
+        subtitle: Toma menos de un minuto.
+        submit: Crear cuenta
+        password_hint:
+          one: Mínimo %{count} carácter
+          other: Mínimo %{count} caracteres
+    passwords:
+      new:
+        title: Recuperar contraseña
+        subtitle: Enviaremos instrucciones a tu correo.
+        submit: Enviar instrucciones
+      send_instructions: Recibirás instrucciones en breve.

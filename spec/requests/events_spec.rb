@@ -8,7 +8,7 @@ RSpec.describe "Events", type: :request do
   describe "GET /events" do
     it "redirects guests to sign in" do
       get events_path
-      expect(response).to redirect_to(new_session_path)
+      expect(response).to redirect_to(new_user_session_path)
     end
 
     it "lists the current user's events" do

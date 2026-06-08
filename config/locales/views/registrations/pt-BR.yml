@@ -1,9 +1,0 @@
-pt-BR:
-  registrations:
-    sign_up: Criar conta
-    new:
-      title: Criar conta
-      subtitle: Leva menos de um minuto.
-      have_account: Já tem conta?
-    create:
-      created: Conta criada com sucesso. Bem-vindo(a)!

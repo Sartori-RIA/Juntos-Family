@@ -1,0 +1,36 @@
+en:
+  devise:
+    shared:
+      sign_in: Sign in
+      sign_up: Sign up
+      sign_out: Sign out
+      no_account: Don't have an account?
+      have_account: Already have an account?
+      forgot_password: Forgot your password?
+    failure:
+      unauthenticated: You need to sign in or sign up before continuing.
+      invalid: Invalid email or password.
+      not_found_in_database: Invalid email or password.
+    sessions:
+      signed_in: Signed in successfully.
+      signed_out: Signed out successfully.
+      new:
+        title: Sign in
+        subtitle: Access your account to continue.
+        submit: Sign in
+      remember_me: Remember me
+    registrations:
+      signed_up: Welcome! You have signed up successfully.
+      new:
+        title: Sign up
+        subtitle: It takes less than a minute.
+        submit: Sign up
+        password_hint:
+          one: "%{count} character minimum"
+          other: "%{count} characters minimum"
+    passwords:
+      new:
+        title: Reset password
+        subtitle: We'll send instructions to your email.
+        submit: Send instructions
+      send_instructions: You will receive password reset instructions shortly.
