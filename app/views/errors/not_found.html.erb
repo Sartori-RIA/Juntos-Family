@@ -1,0 +1,28 @@
+<% content_for :title, t("errors.pages.not_found.title") %>
+
+<section class="w-full space-y-8 text-center">
+  <div class="relative mx-auto w-fit">
+    <div class="flex h-24 w-24 items-center justify-center rounded-3xl border border-amber-200 bg-white shadow-sm">
+      <span class="text-3xl font-bold tracking-tight text-amber-600"><%= t("errors.pages.not_found.code") %></span>
+    </div>
+    <div class="absolute -right-2 -top-2 flex h-10 w-10 items-center justify-center rounded-full bg-amber-500 text-lg shadow-md" aria-hidden="true">
+      🎁
+    </div>
+  </div>
+
+  <div class="space-y-3">
+    <p class="text-sm font-medium uppercase tracking-wide text-amber-700"><%= t("app.name") %></p>
+    <h1 class="text-2xl font-semibold text-stone-900 sm:text-3xl"><%= t("errors.pages.not_found.title") %></h1>
+    <p class="mx-auto max-w-sm text-base leading-relaxed text-stone-600"><%= t("errors.pages.not_found.description") %></p>
+    <p class="mx-auto max-w-sm text-sm text-stone-500"><%= t("errors.pages.not_found.hint") %></p>
+  </div>
+
+  <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
+    <%= link_to error_primary_label("not_found"), error_primary_path,
+          class: "inline-flex min-h-11 items-center justify-center rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-amber-600" %>
+    <% unless user_signed_in? %>
+      <%= link_to t("devise.shared.sign_in"), new_user_session_path,
+            class: "inline-flex min-h-11 items-center justify-center rounded-xl border border-stone-300 bg-white px-5 py-2.5 text-sm font-medium text-stone-800 hover:bg-stone-50" %>
+    <% end %>
+  </div>
+</section>

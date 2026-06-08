@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale.to_s.downcase %>">
+  <head>
+    <title><%= content_for?(:title) ? yield(:title) : t("app.name") %></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <%= csrf_meta_tags %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+  </head>
+  <body class="min-h-dvh bg-gradient-to-b from-amber-50/80 via-stone-50 to-stone-100 text-stone-900 antialiased">
+    <main class="mx-auto flex min-h-dvh w-full max-w-lg items-center justify-center px-6 py-12 sm:max-w-xl">
+      <%= yield %>
+    </main>
+  </body>
+</html>

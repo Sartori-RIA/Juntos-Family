@@ -1,0 +1,18 @@
+pt-BR:
+  errors:
+    pages:
+      not_found:
+        code: "404"
+        title: Página não encontrada
+        description: Não encontramos o que você procurava.
+        hint: O evento pode ter sido removido ou o endereço está incorreto.
+        back: Voltar ao início
+        back_events: Meus eventos
+      unprocessable_entity:
+        title: Não foi possível processar
+        description: A ação foi rejeitada. Tente novamente ou volte à página anterior.
+        back: Voltar ao início
+      internal_server_error:
+        title: Algo deu errado
+        description: Ocorreu um erro inesperado. Nossa equipe já foi avisada.
+        back: Voltar ao início

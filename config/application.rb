@@ -20,6 +20,8 @@ module JuntosFamily
     config.i18n.available_locales = [ :"pt-BR", :en, :es ]
     config.time_zone = "America/Sao_Paulo"
 
+    config.exceptions_app = routes
+
     config.generators do |g|
       g.test_framework :rspec
     end

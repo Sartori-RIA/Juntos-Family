@@ -1,0 +1,18 @@
+en:
+  errors:
+    pages:
+      not_found:
+        code: "404"
+        title: Page not found
+        description: We couldn't find what you're looking for.
+        hint: The event may have been removed or the address is incorrect.
+        back: Back to home
+        back_events: My events
+      unprocessable_entity:
+        title: Unable to process
+        description: The action was rejected. Try again or go back to the previous page.
+        back: Back to home
+      internal_server_error:
+        title: Something went wrong
+        description: An unexpected error occurred. We have been notified.
+        back: Back to home

@@ -32,6 +32,15 @@ RSpec.describe "Events", type: :request do
       get event_path(event)
       expect(response).to redirect_to(events_path)
     end
+
+    it "renders a friendly 404 for a missing event" do
+      sign_in_as user
+      get event_path(999_999)
+
+      expect(response).to have_http_status(:not_found)
+      expect(response.body).to include(I18n.t("errors.pages.not_found.title"))
+      expect(response.body).to include(I18n.t("errors.pages.not_found.code"))
+    end
   end
 
   describe "POST /events" do

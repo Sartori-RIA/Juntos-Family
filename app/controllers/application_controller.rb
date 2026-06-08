@@ -11,6 +11,8 @@ class ApplicationController < ActionController::Base
     redirect_to authorization_denied_redirect_path, alert: t("errors.authorization.denied")
   end
 
+  rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
+
   before_action :configure_permitted_parameters, if: :devise_controller?
 
   protected
@@ -35,10 +37,14 @@ class ApplicationController < ActionController::Base
   private
 
   def authorization_exempt?
-    devise_controller? || (controller_name == "home" && action_name == "show")
+    devise_controller? || controller_name.in?(%w[home errors])
   end
 
   def authorization_denied_redirect_path
     user_signed_in? ? events_path : root_path
+  end
+
+  def render_not_found
+    render "errors/not_found", status: :not_found, layout: "error"
   end
 end
