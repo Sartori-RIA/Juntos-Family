@@ -21,7 +21,7 @@ RSpec.describe "Devise registrations", type: :request do
         }
       }.to change(User, :count).by(1)
 
-      expect(response).to redirect_to(root_path)
+      expect(response).to redirect_to(events_path)
     end
 
     it "rejects invalid data" do

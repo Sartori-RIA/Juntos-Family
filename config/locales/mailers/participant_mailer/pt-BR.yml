@@ -1,0 +1,22 @@
+pt-BR:
+  participant_mailer:
+    invitation:
+      subject: "Convite: %{event}"
+      heading: "Você foi convidado para %{event}"
+      body: "Confirme sua presença e monte sua wishlist pelo link abaixo."
+      cta: Ver convite
+    draw_notification:
+      subject: "Sorteio realizado: %{event}"
+      heading: "O sorteio de %{event} foi realizado!"
+      body: "Acesse seu link pessoal para ver quem você sorteou."
+      cta: Ver meu sorteado
+    rsvp_reminder:
+      subject: "Lembrete de RSVP: %{event}"
+      heading: "Ainda não confirmou presença em %{event}?"
+      body: "Responda pelo link abaixo. O evento será em %{date}."
+      cta: Responder convite
+    event_reminder:
+      subject: "Lembrete: %{event} se aproxima"
+      heading: "Faltam poucos dias para %{event}"
+      body: "O evento será em %{date}. Confira os detalhes no seu convite."
+      cta: Ver convite

@@ -1,0 +1,8 @@
+es:
+  simple_form:
+    "yes": Sí
+    "no": "No"
+    required:
+      text: obligatorio
+      mark: "*"
+      html: '<abbr title="obligatorio">*</abbr>'

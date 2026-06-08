@@ -1,31 +1,17 @@
-<%= form_with model: event, class: "space-y-4 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm" do |form| %>
-  <%= render "shared/form_errors", object: event %>
+<%= simple_form_for event, html: { class: page_section } do |f| %>
+  <%= f.error_notification %>
 
-  <div>
-    <%= form.label :title %>
-    <%= form.text_field :title, required: true, autofocus: true %>
-  </div>
-
-  <div>
-    <%= form.label :description %>
-    <%= form.text_area :description, rows: 3 %>
-  </div>
-
-  <div>
-    <%= form.label :event_on %>
-    <%= form.date_field :event_on, required: true %>
-  </div>
-
-  <div>
-    <%= form.label :cover %>
-    <%= form.file_field :cover, accept: "image/*", class: "block w-full text-sm text-stone-600 file:mr-3 file:rounded-lg file:border-0 file:bg-amber-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-amber-800 hover:file:bg-amber-100" %>
-    <% if event.cover.attached? %>
-      <p class="mt-2 text-xs text-stone-500"><%= t(".current_cover") %></p>
-    <% end %>
-  </div>
+  <%= f.input :title, required: true, autofocus: true %>
+  <%= f.input :description, as: :text, input_html: { rows: 3 } %>
+  <%= f.input :event_on, as: :date, html5: true, required: true %>
+  <%= f.input :cover, as: :file, input_html: { accept: "image/*", class: SimpleFormJuntos::FILE } %>
+  <% if event.cover.attached? %>
+    <p class="text-xs text-stone-500"><%= t(".current_cover") %></p>
+  <% end %>
 
   <div class="flex gap-3 pt-2">
-    <%= form.submit submit_label, class: "flex-1 cursor-pointer rounded-xl bg-amber-500 px-4 py-3 font-medium text-white hover:bg-amber-600" %>
-    <%= link_to t(".cancel"), event.persisted? ? event_path(event) : events_path, class: "inline-flex items-center justify-center rounded-xl border border-stone-300 px-4 py-3 text-sm font-medium text-stone-800 hover:bg-stone-50" %>
+    <%= f.button :submit, submit_label, class: "flex-1 #{SimpleFormJuntos::BTN_PRIMARY}" %>
+    <%= link_to t(".cancel"), event.persisted? ? event_path(event) : events_path,
+          class: "inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-stone-300 px-4 py-3 text-sm font-medium text-stone-800 hover:bg-stone-50" %>
   </div>
 <% end %>

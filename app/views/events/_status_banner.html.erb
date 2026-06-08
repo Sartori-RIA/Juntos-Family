@@ -1,0 +1,13 @@
+<% status = event.organizer_status %>
+<% return if status == :drawn %>
+
+<div class="rounded-2xl border px-5 py-4 text-sm <%= event_status_classes(status) %>" role="status">
+  <% case status %>
+  <% when :needs_participants %>
+    <p><%= t(".needs_participants") %></p>
+  <% when :pending_rsvps %>
+    <p><%= t(".pending_rsvps", count: event.pending_rsvps_count) %></p>
+  <% when :ready_to_draw %>
+    <p><%= t(".ready_to_draw") %></p>
+  <% end %>
+</div>

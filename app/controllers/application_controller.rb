@@ -3,8 +3,6 @@ class ApplicationController < ActionController::Base
 
   stale_when_importmap_changes
 
-  default_form_builder JuntosFormBuilder
-
   before_action :configure_permitted_parameters, if: :devise_controller?
 
   protected
@@ -15,10 +13,10 @@ class ApplicationController < ActionController::Base
   end
 
   def after_sign_in_path_for(_resource)
-    root_path
+    events_path
   end
 
   def after_sign_up_path_for(_resource)
-    root_path
+    events_path
   end
 end

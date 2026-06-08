@@ -16,4 +16,17 @@ RSpec.describe Event, type: :model do
     event = events(:natal)
     expect { event.destroy! }.to change(Participant, :count).by(-event.participants.count)
   end
+
+  describe "#organizer_status" do
+    let(:event) { events(:natal) }
+
+    it "returns pending_rsvps when invites are unanswered" do
+      expect(event.organizer_status).to eq(:pending_rsvps)
+    end
+
+    it "returns ready_to_draw when everyone responded" do
+      event.participants.update_all(rsvp_status: :confirmed)
+      expect(event.organizer_status).to eq(:ready_to_draw)
+    end
+  end
 end

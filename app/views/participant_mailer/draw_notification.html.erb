@@ -1,0 +1,7 @@
+<h1><%= t(".heading", event: @event.title) %></h1>
+
+<p><%= t(".body") %></p>
+
+<p>
+  <%= link_to t(".cta"), invite_url(@participant.invite_token) %>
+</p>

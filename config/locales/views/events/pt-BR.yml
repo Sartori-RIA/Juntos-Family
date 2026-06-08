@@ -5,17 +5,43 @@ pt-BR:
       long: "%d de %B de %Y"
 
   events:
+    status:
+      drawn: Sorteado
+      ready_to_draw: Pronto para sortear
+      pending_rsvps: RSVPs pendentes
+      needs_participants: Faltam participantes
     not_found: Evento não encontrado.
     index:
       title: Meus eventos
       subtitle: Organize e acompanhe suas celebrações.
       new: Novo evento
       empty: Você ainda não criou nenhum evento.
+      empty_hint: Crie o primeiro em poucos minutos — título, data e convites.
       create_first: Criar primeiro evento
     show:
       edit: Editar
       destroy: Excluir
       confirm_destroy: Tem certeza que deseja excluir este evento?
+      meta_description: "Organize %{title} com convites, wishlists e amigo secreto no Juntos."
+      participants_title: Participantes
+      add_participant: Adicionar
+      participants_empty: Nenhum participante ainda.
+      send_invite: Enviar convite
+      remove: Remover
+      confirm_remove: Remover este participante?
+      draw_title: Amigo secreto
+      draw_hint: Quando os RSVPs estiverem ok, dispare o sorteio.
+      manage_exclusions: Exclusões
+      run_draw: Sortear
+      confirm_draw: Confirmar sorteio? Esta ação não pode ser desfeita.
+      draw_unavailable: Adicione participantes e aguarde RSVPs para sortear.
+      draw_completed: Sorteio concluído. Participantes foram notificados por e-mail.
+    status_banner:
+      needs_participants: Adicione pelo menos 2 participantes elegíveis para habilitar o sorteio.
+      pending_rsvps:
+        one: "1 convite ainda aguarda resposta."
+        other: "%{count} convites ainda aguardam resposta."
+      ready_to_draw: Todos responderam — você já pode sortear.
     new:
       title: Novo evento
       subtitle: Preencha os dados básicos. Leva poucos minutos.
@@ -33,3 +59,43 @@ pt-BR:
       updated: Evento atualizado com sucesso.
     destroy:
       destroyed: Evento excluído.
+    participants:
+      new:
+        title: Novo participante
+        subtitle: "Convide alguém para %{event}."
+        submit: Adicionar
+      edit:
+        title: Editar participante
+        subtitle: "Atualize os dados de %{name}."
+        submit: Salvar
+      create:
+        created: Participante adicionado.
+      update:
+        updated: Participante atualizado.
+      destroy:
+        destroyed: Participante removido.
+      send_invite:
+        invite_queued: Convite enfileirado para envio.
+    draws:
+      create:
+        created: Sorteio realizado com sucesso!
+        already_drawn: Este evento já foi sorteado.
+        errors:
+          not_enough_participants: São necessários pelo menos 2 participantes elegíveis.
+          impossible: Não foi possível sortear com as exclusões atuais. Ajuste as regras e tente novamente.
+    draw_exclusions:
+      index:
+        title: Exclusões do sorteio
+        subtitle: "Defina quem não pode sortear quem em %{event}."
+        from: De
+        to: Para
+        couple_hint: Marcar como casal (exclusão mútua)
+        submit: Adicionar exclusão
+        remove: Remover
+        empty: Nenhuma exclusão configurada.
+        back: Voltar ao evento
+        already_drawn: O sorteio já foi realizado.
+      create:
+        created: Exclusão adicionada.
+      destroy:
+        destroyed: Exclusão removida.

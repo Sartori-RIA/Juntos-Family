@@ -1,0 +1,5 @@
+<%= t(".heading", event: @event.title) %>
+
+<%= t(".body", date: l(@event.event_on, format: :long)) %>
+
+<%= invite_url(@participant.invite_token) %>

@@ -11,7 +11,7 @@ RSpec.describe "Devise sessions", type: :request do
   describe "POST /users/sign_in" do
     it "signs in with valid credentials" do
       post user_session_path, params: { user: { email: users(:ana).email, password: "password123" } }
-      expect(response).to redirect_to(root_path)
+      expect(response).to redirect_to(events_path)
       follow_redirect!
       expect(response.body).to include(users(:ana).name)
     end

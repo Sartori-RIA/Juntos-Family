@@ -16,8 +16,13 @@ RSpec.describe Participant, type: :model do
     expect(participant).not_to be_valid
   end
 
-  it "normalizes email" do
-    participant = Participant.create!(event: events(:natal), name: "Maria", email: "  MARIA@Example.COM ")
-    expect(participant.email).to eq("maria@example.com")
+  it "generates invite token on create" do
+    participant = Participant.create!(event: events(:natal), name: "Maria", email: "maria@example.com")
+    expect(participant.invite_token).to be_present
+  end
+
+  it "creates a wishlist on create" do
+    participant = Participant.create!(event: events(:natal), name: "Pedro", email: "pedro@example.com")
+    expect(participant.wishlist).to be_present
   end
 end

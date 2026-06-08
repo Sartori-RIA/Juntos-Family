@@ -1,0 +1,10 @@
+<% content_for :title, t(".title") %>
+
+<section class="space-y-4">
+  <header class="space-y-1">
+    <h1 class="text-2xl font-semibold text-stone-900"><%= t(".title") %></h1>
+    <p class="text-sm text-stone-600"><%= t(".subtitle", name: @participant.name) %></p>
+  </header>
+
+  <%= render "form", participant: @participant, submit_label: t(".submit") %>
+</section>

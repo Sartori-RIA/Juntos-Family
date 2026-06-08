@@ -1,0 +1,22 @@
+pt-BR:
+  invites:
+    not_found: Convite não encontrado ou expirado.
+    show:
+      invited_by: "Olá, %{name}!"
+      rsvp_title: Confirme sua presença
+      rsvp_hint: Escolha uma opção abaixo para avisar o organizador.
+      rsvp_submit: Enviar resposta
+      assignment_title: Seu amigo secreto
+      assignment_hint: "Você sorteou %{name}. Veja a wishlist abaixo para ideias de presente."
+      no_wishlist_items: Ainda não há itens na wishlist.
+    update:
+      updated: Resposta registrada com sucesso.
+    wishlist:
+      title: Sua wishlist
+      hint: Adicione links de lojas com ideias de presente.
+      empty: Nenhum item ainda.
+      add_item: Adicionar item
+      remove_item: Remover
+      price_range: "Faixa: %{min} – %{max}"
+      created: Item adicionado.
+      destroyed: Item removido.

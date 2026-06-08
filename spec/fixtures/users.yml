@@ -1,9 +1,9 @@
 ana:
   name: Ana Silva
   email: ana@example.com
-  encrypted_password: <%= Argon2::Password.create("password123") %>
+  encrypted_password: "$argon2id$v=19$m=65536,t=3,p=4$uPnVu3hzbjsbxFHMtqPJ1g$pQjzg4AHl1clw93TFefsYzoybGFOtwMqnDp4ruZYqFM"
 
 bruno:
   name: Bruno Costa
   email: bruno@example.com
-  encrypted_password: <%= Argon2::Password.create("password123") %>
+  encrypted_password: "$argon2id$v=19$m=65536,t=3,p=4$uPnVu3hzbjsbxFHMtqPJ1g$pQjzg4AHl1clw93TFefsYzoybGFOtwMqnDp4ruZYqFM"

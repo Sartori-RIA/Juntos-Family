@@ -4,9 +4,11 @@ ana_participant:
   name: Ana Silva
   email: ana@example.com
   rsvp_status: 1
+  invite_token: ana_invite_token_for_tests
 
 guest:
   event: natal
   name: Convidado
   email: guest@example.com
   rsvp_status: 0
+  invite_token: guest_invite_token_for_tests

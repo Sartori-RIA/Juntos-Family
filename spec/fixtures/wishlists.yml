@@ -1,0 +1,5 @@
+ana_wishlist:
+  participant: ana_participant
+
+guest_wishlist:
+  participant: guest

@@ -1,0 +1,22 @@
+en:
+  invites:
+    not_found: Invitation not found or expired.
+    show:
+      invited_by: "Hi, %{name}!"
+      rsvp_title: RSVP
+      rsvp_hint: Let the organizer know if you can make it.
+      rsvp_submit: Submit response
+      assignment_title: Your Secret Santa match
+      assignment_hint: "You drew %{name}. Check their wishlist below for gift ideas."
+      no_wishlist_items: No wishlist items yet.
+    update:
+      updated: Response saved.
+    wishlist:
+      title: Your wishlist
+      hint: Add store links with gift ideas.
+      empty: No items yet.
+      add_item: Add item
+      remove_item: Remove
+      price_range: "Range: %{min} – %{max}"
+      created: Item added.
+      destroyed: Item removed.

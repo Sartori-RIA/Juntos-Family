@@ -1,0 +1,45 @@
+require "rails_helper"
+
+RSpec.describe "Events::Participants", type: :request do
+  let(:user) { users(:ana) }
+  let(:other_user) { users(:bruno) }
+  let(:event) { events(:natal) }
+
+  describe "POST /events/:event_id/participants" do
+    it "creates a participant for the organizer" do
+      sign_in_as user
+
+      expect {
+        post event_participants_path(event), params: {
+          participant: { name: "Maria", email: "maria@example.com" }
+        }
+      }.to change(Participant, :count).by(1)
+
+      expect(response).to redirect_to(event_path(event))
+      expect(Participant.last.invite_token).to be_present
+    end
+
+    it "does not create for another user's event" do
+      sign_in_as other_user
+
+      post event_participants_path(event), params: {
+        participant: { name: "Hack", email: "hack@example.com" }
+      }
+
+      expect(response).to redirect_to(events_path)
+    end
+  end
+
+  describe "POST /events/:event_id/participants/:id/send_invite" do
+    it "enqueues an invitation email" do
+      sign_in_as user
+      participant = participants(:guest)
+
+      expect {
+        post send_invite_event_participant_path(event, participant)
+      }.to have_enqueued_job(SendInvitationJob).with(participant.id)
+
+      expect(response).to redirect_to(event_path(event))
+    end
+  end
+end

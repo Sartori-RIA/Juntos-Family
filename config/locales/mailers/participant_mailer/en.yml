@@ -1,0 +1,22 @@
+en:
+  participant_mailer:
+    invitation:
+      subject: "Invitation: %{event}"
+      heading: "You're invited to %{event}"
+      body: "RSVP and build your wishlist using the link below."
+      cta: View invitation
+    draw_notification:
+      subject: "Draw completed: %{event}"
+      heading: "The draw for %{event} is done!"
+      body: "Use your personal link to see who you drew."
+      cta: View my match
+    rsvp_reminder:
+      subject: "RSVP reminder: %{event}"
+      heading: "Haven't RSVP'd to %{event} yet?"
+      body: "Respond using the link below. The event is on %{date}."
+      cta: Respond to invitation
+    event_reminder:
+      subject: "Reminder: %{event} is coming up"
+      heading: "A few days until %{event}"
+      body: "The event is on %{date}. Check details on your invitation."
+      cta: View invitation

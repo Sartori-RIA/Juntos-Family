@@ -1,0 +1,22 @@
+es:
+  participant_mailer:
+    invitation:
+      subject: "Invitación: %{event}"
+      heading: "Fuiste invitado a %{event}"
+      body: "Confirma tu asistencia y arma tu wishlist con el enlace abajo."
+      cta: Ver invitación
+    draw_notification:
+      subject: "Sorteo realizado: %{event}"
+      heading: "¡El sorteo de %{event} ya está listo!"
+      body: "Usa tu enlace personal para ver a quién te tocó."
+      cta: Ver mi sorteado
+    rsvp_reminder:
+      subject: "Recordatorio RSVP: %{event}"
+      heading: "¿Aún no confirmaste en %{event}?"
+      body: "Responde con el enlace abajo. El evento es el %{date}."
+      cta: Responder invitación
+    event_reminder:
+      subject: "Recordatorio: se acerca %{event}"
+      heading: "Faltan pocos días para %{event}"
+      body: "El evento es el %{date}. Revisa los detalles en tu invitación."
+      cta: Ver invitación

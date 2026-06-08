@@ -5,17 +5,43 @@ en:
       long: "%B %d, %Y"
 
   events:
+    status:
+      drawn: Drawn
+      ready_to_draw: Ready to draw
+      pending_rsvps: Pending RSVPs
+      needs_participants: Needs participants
     not_found: Event not found.
     index:
       title: My events
       subtitle: Organize and track your celebrations.
       new: New event
       empty: You have not created any events yet.
+      empty_hint: Create your first one in minutes — title, date, and invites.
       create_first: Create your first event
     show:
       edit: Edit
       destroy: Delete
       confirm_destroy: Are you sure you want to delete this event?
+      meta_description: "Organize %{title} with invites, wishlists, and Secret Santa on Juntos."
+      participants_title: Participants
+      add_participant: Add
+      participants_empty: No participants yet.
+      send_invite: Send invite
+      remove: Remove
+      confirm_remove: Remove this participant?
+      draw_title: Secret Santa
+      draw_hint: When RSVPs look good, run the draw.
+      manage_exclusions: Exclusions
+      run_draw: Run draw
+      confirm_draw: Confirm draw? This cannot be undone.
+      draw_unavailable: Add participants and wait for RSVPs before drawing.
+      draw_completed: Draw completed. Participants were notified by email.
+    status_banner:
+      needs_participants: Add at least 2 eligible participants to enable the draw.
+      pending_rsvps:
+        one: "1 invite is still waiting for a response."
+        other: "%{count} invites are still waiting for a response."
+      ready_to_draw: Everyone responded — you can run the draw now.
     new:
       title: New event
       subtitle: Fill in the basics. It only takes a few minutes.
@@ -33,3 +59,43 @@ en:
       updated: Event updated successfully.
     destroy:
       destroyed: Event deleted.
+    participants:
+      new:
+        title: New participant
+        subtitle: "Invite someone to %{event}."
+        submit: Add
+      edit:
+        title: Edit participant
+        subtitle: "Update details for %{name}."
+        submit: Save
+      create:
+        created: Participant added.
+      update:
+        updated: Participant updated.
+      destroy:
+        destroyed: Participant removed.
+      send_invite:
+        invite_queued: Invitation queued for delivery.
+    draws:
+      create:
+        created: Draw completed successfully!
+        already_drawn: This event was already drawn.
+        errors:
+          not_enough_participants: At least 2 eligible participants are required.
+          impossible: Could not draw with current exclusions. Adjust rules and try again.
+    draw_exclusions:
+      index:
+        title: Draw exclusions
+        subtitle: "Set who cannot draw whom in %{event}."
+        from: From
+        to: To
+        couple_hint: Mark as couple (mutual exclusion)
+        submit: Add exclusion
+        remove: Remove
+        empty: No exclusions configured.
+        back: Back to event
+        already_drawn: The draw has already been completed.
+      create:
+        created: Exclusion added.
+      destroy:
+        destroyed: Exclusion removed.

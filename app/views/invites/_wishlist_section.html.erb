@@ -1,0 +1,27 @@
+<section class="<%= page_section %>">
+  <h2 class="text-lg font-semibold text-stone-900"><%= t("invites.wishlist.title") %></h2>
+  <p class="mt-2 text-sm text-stone-600"><%= t("invites.wishlist.hint") %></p>
+
+  <% if wishlist.items.any? %>
+    <div class="mt-4">
+      <%= render "invites/wishlist_items", items: wishlist.items, readonly: false, participant: participant %>
+    </div>
+  <% else %>
+    <p class="mt-3 text-sm text-stone-500"><%= t("invites.wishlist.empty") %></p>
+  <% end %>
+
+  <%= simple_form_for (local_assigns[:item] || WishlistItem.new),
+        url: invite_wishlist_items_path(participant.invite_token),
+        html: { class: "mt-5 space-y-4 border-t border-stone-100 pt-5" } do |f| %>
+    <%= f.error_notification %>
+
+    <%= f.input :url, as: :url, required: true, placeholder: "https://" %>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <%= f.input :price_min, input_html: { step: 0.01, min: 0 } %>
+      <%= f.input :price_max, input_html: { step: 0.01, min: 0 } %>
+    </div>
+    <%= f.input :notes, as: :text, input_html: { rows: 2 } %>
+
+    <%= f.button :submit, t("invites.wishlist.add_item") %>
+  <% end %>
+</section>

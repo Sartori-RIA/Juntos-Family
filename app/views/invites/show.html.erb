@@ -1,0 +1,49 @@
+<% content_for :title, @event.title %>
+
+<section class="space-y-6">
+  <header class="space-y-2">
+    <p class="text-sm font-medium text-amber-700"><%= t(".invited_by", name: @participant.name) %></p>
+    <h1 class="text-2xl font-semibold text-stone-900"><%= @event.title %></h1>
+    <time datetime="<%= @event.event_on.iso8601 %>" class="block text-sm text-stone-500">
+      <%= l(@event.event_on, format: :long) %>
+    </time>
+    <% if @event.description.present? %>
+      <p class="text-stone-700 leading-relaxed"><%= simple_format @event.description %></p>
+    <% end %>
+  </header>
+
+  <section class="<%= page_section %>">
+    <h2 class="text-lg font-semibold text-stone-900"><%= t(".rsvp_title") %></h2>
+    <p class="mt-2 text-sm text-stone-600"><%= t(".rsvp_hint") %></p>
+
+    <%= simple_form_for @participant, url: invite_update_path(@participant.invite_token), method: :patch,
+          html: { class: "mt-5 space-y-4" } do |f| %>
+      <%= f.input :rsvp_status,
+            as: :radio_buttons,
+            collection: Participant.rsvp_statuses.keys.map { |status|
+              [ t("models.participant.rsvp_status.#{status}"), status ]
+            },
+            label: false,
+            collection_wrapper_tag: :div,
+            collection_wrapper_class: "grid gap-3 sm:grid-cols-2",
+            item_wrapper_tag: :div,
+            item_wrapper_class: "flex items-center gap-2 rounded-xl border border-stone-200 px-4 py-3 hover:bg-stone-50",
+            item_label_class: "text-sm text-stone-800 mb-0" %>
+      <%= f.button :submit, t(".rsvp_submit") %>
+    <% end %>
+  </section>
+
+  <%= render "invites/wishlist_section", participant: @participant, wishlist: @wishlist, item: @item %>
+
+  <% if @event.drawn? && @receiver.present? %>
+    <section class="rounded-2xl border border-amber-200 bg-amber-50 p-6">
+      <h2 class="text-lg font-semibold text-stone-900"><%= t(".assignment_title") %></h2>
+      <p class="mt-1 text-sm text-stone-700"><%= t(".assignment_hint", name: @receiver.name) %></p>
+      <% if @receiver_wishlist&.items&.any? %>
+      <%= render "invites/wishlist_items", items: @receiver_wishlist.items, readonly: true %>
+      <% else %>
+        <p class="mt-3 text-sm text-stone-600"><%= t(".no_wishlist_items") %></p>
+      <% end %>
+    </section>
+  <% end %>
+</section>

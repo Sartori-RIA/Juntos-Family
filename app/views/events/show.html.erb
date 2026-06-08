@@ -1,4 +1,5 @@
 <% content_for :title, @event.title %>
+<% content_for :meta_description, @event.description.presence || t("events.show.meta_description", title: @event.title) %>
 
 <section class="space-y-6">
   <header class="space-y-3">
@@ -6,13 +7,14 @@
       <%= image_tag @event.cover.variant(resize_to_limit: [ 800, 400 ]), class: "w-full rounded-2xl object-cover", alt: "" %>
     <% end %>
 
-    <div class="flex items-start justify-between gap-4">
-      <div>
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div class="min-w-0 flex-1">
         <h1 class="text-2xl font-semibold text-stone-900"><%= @event.title %></h1>
         <time datetime="<%= @event.event_on.iso8601 %>" class="mt-1 block text-sm text-stone-500">
           <%= l(@event.event_on, format: :long) %>
         </time>
       </div>
+      <%= event_status_badge(@event) %>
     </div>
 
     <% if @event.description.present? %>
@@ -20,8 +22,60 @@
     <% end %>
   </header>
 
+  <%= render "status_banner", event: @event %>
+
+  <section class="<%= page_section %> space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h2 class="text-lg font-semibold text-stone-900"><%= t(".participants_title") %></h2>
+      <%= link_to t(".add_participant"), new_event_participant_path(@event), class: "inline-flex min-h-11 items-center rounded-lg bg-amber-500 px-3 py-2 text-sm font-medium text-white hover:bg-amber-600" %>
+    </div>
+
+    <% if @event.participants.any? %>
+      <ul class="divide-y divide-stone-100">
+        <% @event.participants.order(:name).each do |participant| %>
+          <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+            <div class="min-w-0">
+              <p class="font-medium text-stone-900"><%= participant.name %></p>
+              <p class="truncate text-sm text-stone-500"><%= participant.email %></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <%= rsvp_status_badge(participant) %>
+              <%= link_to t(".edit"), edit_event_participant_path(@event, participant), class: "inline-flex min-h-11 items-center px-2 text-sm text-amber-700 hover:underline" %>
+              <%= button_to t(".send_invite"), send_invite_event_participant_path(@event, participant), method: :post, class: "inline-flex min-h-11 cursor-pointer items-center px-2 text-sm text-stone-600 hover:underline" %>
+              <%= button_to t(".remove"), event_participant_path(@event, participant), method: :delete, form: { data: { turbo_confirm: t(".confirm_remove") } }, class: "inline-flex min-h-11 cursor-pointer items-center px-2 text-sm text-red-600 hover:underline" %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="rounded-xl border border-dashed border-stone-200 bg-stone-50 px-5 py-8 text-center">
+        <p class="text-sm text-stone-600"><%= t(".participants_empty") %></p>
+        <%= link_to t(".add_participant"), new_event_participant_path(@event), class: "mt-3 inline-flex min-h-11 items-center rounded-xl bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" %>
+      </div>
+    <% end %>
+  </section>
+
+  <% unless @event.drawn? %>
+    <section class="<%= page_section %> space-y-3">
+      <h2 class="text-lg font-semibold text-stone-900"><%= t(".draw_title") %></h2>
+      <p class="text-sm text-stone-600"><%= t(".draw_hint") %></p>
+      <div class="flex flex-wrap gap-3">
+        <%= link_to t(".manage_exclusions"), event_draw_exclusions_path(@event), class: "inline-flex min-h-11 items-center rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50" %>
+        <% if @event.ready_to_draw? %>
+          <%= button_to t(".run_draw"), event_draw_path(@event), method: :post, form: { data: { turbo_confirm: t(".confirm_draw") } }, class: "inline-flex min-h-11 cursor-pointer items-center rounded-xl bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" %>
+        <% else %>
+          <span class="inline-flex min-h-11 items-center rounded-xl border border-stone-200 bg-stone-50 px-4 py-2 text-sm text-stone-500"><%= t(".draw_unavailable") %></span>
+        <% end %>
+      </div>
+    </section>
+  <% else %>
+    <p class="rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-800" role="status">
+      <%= t(".draw_completed") %>
+    </p>
+  <% end %>
+
   <div class="flex flex-wrap gap-3">
-    <%= link_to t(".edit"), edit_event_path(@event), class: "rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50" %>
-    <%= button_to t(".destroy"), event_path(@event), method: :delete, form: { data: { turbo_confirm: t(".confirm_destroy") } }, class: "cursor-pointer rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-800 hover:bg-red-100" %>
+    <%= link_to t(".edit"), edit_event_path(@event), class: "inline-flex min-h-11 items-center rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50" %>
+    <%= button_to t(".destroy"), event_path(@event), method: :delete, form: { data: { turbo_confirm: t(".confirm_destroy") } }, class: "inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-800 hover:bg-red-100" %>
   </div>
 </section>

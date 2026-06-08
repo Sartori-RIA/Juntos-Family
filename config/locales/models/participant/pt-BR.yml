@@ -2,8 +2,37 @@ pt-BR:
   activerecord:
     models:
       participant: Participante
+      wishlist_item: Item da wishlist
     attributes:
       participant:
         name: Nome
         email: E-mail
         rsvp_status: Confirmação
+      wishlist_item:
+        url: Link
+        price_min: Preço mínimo
+        price_max: Preço máximo
+        notes: Observações
+    errors:
+      models:
+        draw_exclusion:
+          attributes:
+            base:
+              invalid_participants: Participantes devem pertencer ao mesmo evento.
+              self_exclusion: Um participante não pode ser excluído de si mesmo.
+        wishlist_item:
+          attributes:
+            url:
+              invalid: Link inválido. Use um endereço de loja começando com https://
+              too_long: Link muito longo.
+              blocked_scheme: Este tipo de link não é permitido.
+              blocked_host: Este endereço não é permitido.
+              blocked_extension: Links para arquivos executáveis não são permitidos.
+
+  models:
+    participant:
+      rsvp_status:
+        pending: Pendente
+        confirmed: Confirmado
+        declined: Recusou
+        maybe: Talvez

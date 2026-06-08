@@ -1,0 +1,55 @@
+<% content_for :title, t(".title") %>
+
+<section class="space-y-6">
+  <header class="space-y-2">
+    <h1 class="text-2xl font-semibold text-stone-900"><%= t(".title") %></h1>
+    <p class="text-sm text-stone-600"><%= t(".subtitle", event: @event.title) %></p>
+  </header>
+
+  <%= simple_form_for :draw_exclusion, url: event_draw_exclusions_path(@event), method: :post,
+        html: { class: page_section } do |f| %>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <%= f.input :from_participant_id,
+            collection: @participants,
+            label_method: :name,
+            value_method: :id,
+            label: t(".from"),
+            required: true,
+            input_html: { name: "from_participant_id" } %>
+      <%= f.input :to_participant_id,
+            collection: @participants,
+            label_method: :name,
+            value_method: :id,
+            label: t(".to"),
+            required: true,
+            input_html: { name: "to_participant_id" } %>
+    </div>
+
+    <label class="flex items-center gap-2 text-sm text-stone-700">
+      <%= check_box_tag :couple, "1", false, class: SimpleFormJuntos::CHECKBOX %>
+      <%= t(".couple_hint") %>
+    </label>
+
+    <%= f.button :submit, t(".submit") %>
+  <% end %>
+
+  <% if @exclusions.any? %>
+    <ul class="divide-y divide-stone-100 <%= page_section %>">
+      <% @exclusions.each do |exclusion| %>
+        <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+          <span class="text-sm text-stone-800">
+            <%= exclusion.from_participant.name %> → <%= exclusion.to_participant.name %>
+          </span>
+          <%= button_to t(".remove"), event_draw_exclusion_path(@event, exclusion), method: :delete,
+                class: "inline-flex min-h-11 cursor-pointer items-center px-2 text-sm text-red-600 hover:underline" %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="<%= page_section %> text-center">
+      <p class="text-sm text-stone-600"><%= t(".empty") %></p>
+    </div>
+  <% end %>
+
+  <%= link_to t(".back"), event_path(@event), class: "inline-flex min-h-11 items-center text-sm text-amber-700 hover:underline" %>
+</section>
