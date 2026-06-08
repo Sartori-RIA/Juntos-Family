@@ -34,6 +34,9 @@ class Events::ParticipantsController < ApplicationController
     authorize! :update, @participant
     SendInvitationJob.perform_later(@participant.id)
     redirect_to event_path(@event), notice: t(".invite_queued")
+  rescue Errno::ECONNREFUSED, Errno::EHOSTUNREACH, Net::OpenTimeout, Net::ReadTimeout, SocketError => e
+    Rails.logger.error("[mail] send_invite failed (#{ENV.fetch('MAILCATCHER_HOST', 'localhost')}:#{ENV.fetch('MAILCATCHER_PORT', 1025)}): #{e.class}: #{e.message}")
+    redirect_to event_path(@event), alert: t(".invite_failed")
   end
 
   private

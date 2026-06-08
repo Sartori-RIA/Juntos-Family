@@ -1,9 +1,4 @@
 pt-BR:
-  date:
-    formats:
-      short: "%d/%m/%Y"
-      long: "%d de %B de %Y"
-
   events:
     status:
       drawn: Sorteado
@@ -75,11 +70,13 @@ pt-BR:
       destroy:
         destroyed: Participante removido.
       send_invite:
-        invite_queued: Convite enfileirado para envio.
+        invite_queued: Convite enviado.
+        invite_failed: "Não foi possível enviar o e-mail. Confira se o MailCatcher está rodando (docker compose up -d mailcatcher) e reinicie o servidor."
     draws:
       create:
         created: Sorteio realizado com sucesso!
         already_drawn: Este evento já foi sorteado.
+        notify_failed: "Sorteio concluído, mas não foi possível enviar os e-mails. Confira se o MailCatcher está rodando (docker compose up -d mailcatcher) e reinicie o servidor."
         errors:
           not_enough_participants: São necessários pelo menos 2 participantes elegíveis.
           impossible: Não foi possível sortear com as exclusões atuais. Ajuste as regras e tente novamente.

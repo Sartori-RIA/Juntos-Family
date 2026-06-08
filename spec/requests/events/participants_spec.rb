@@ -31,6 +31,8 @@ RSpec.describe "Events::Participants", type: :request do
   end
 
   describe "POST /events/:event_id/participants/:id/send_invite" do
+    include ActiveJob::TestHelper
+
     it "enqueues an invitation email" do
       sign_in_as user
       participant = participants(:guest)
@@ -40,6 +42,20 @@ RSpec.describe "Events::Participants", type: :request do
       }.to have_enqueued_job(SendInvitationJob).with(participant.id)
 
       expect(response).to redirect_to(event_path(event))
+    end
+
+    it "delivers the invitation email" do
+      sign_in_as user
+      participant = participants(:guest)
+      ActionMailer::Base.deliveries.clear
+
+      perform_enqueued_jobs do
+        post send_invite_event_participant_path(event, participant)
+      end
+
+      expect(response).to redirect_to(event_path(event))
+      expect(ActionMailer::Base.deliveries.size).to eq(1)
+      expect(ActionMailer::Base.deliveries.last.to).to eq([ participant.email ])
     end
   end
 end

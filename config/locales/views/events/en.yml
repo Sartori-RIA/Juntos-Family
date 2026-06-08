@@ -70,11 +70,13 @@ en:
       destroy:
         destroyed: Participant removed.
       send_invite:
-        invite_queued: Invitation queued for delivery.
+        invite_queued: Invitation sent.
+        invite_failed: Could not send the email. Check MailCatcher and restart the server.
     draws:
       create:
         created: Draw completed successfully!
         already_drawn: This event was already drawn.
+        notify_failed: Draw completed, but emails could not be sent. Check MailCatcher and restart the server.
         errors:
           not_enough_participants: At least 2 eligible participants are required.
           impossible: Could not draw with current exclusions. Adjust rules and try again.

@@ -1,9 +1,4 @@
 es:
-  date:
-    formats:
-      short: "%d/%m/%Y"
-      long: "%d de %B de %Y"
-
   events:
     status:
       drawn: Sorteado
@@ -75,11 +70,13 @@ es:
       destroy:
         destroyed: Participante eliminado.
       send_invite:
-        invite_queued: Invitación en cola para envío.
+        invite_queued: Invitación enviada.
+        invite_failed: No se pudo enviar el correo. Verifica MailCatcher y reinicia el servidor.
     draws:
       create:
         created: ¡Sorteo realizado con éxito!
         already_drawn: Este evento ya fue sorteado.
+        notify_failed: Sorteo concluido, pero no se pudieron enviar los correos. Verifica MailCatcher y reinicia el servidor.
         errors:
           not_enough_participants: Se necesitan al menos 2 participantes elegibles.
           impossible: No se pudo sortear con las exclusiones actuales. Ajusta las reglas e intenta de nuevo.
