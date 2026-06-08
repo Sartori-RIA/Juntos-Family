@@ -75,6 +75,8 @@ Cada marketplace = novo `LinkBuilder` + credenciais + testes.
 - Relatórios sazonais (Natal, Dia das Mães)
 - A/B de copy de transparência (cuidado com UX)
 
+> **Painel admin de plataforma** (usuários, ativos, países, acessos) — plano separado em [admin-analytics-dashboard.md](admin-analytics-dashboard.md). Escopo distinto: operação/produto vs. receita de afiliados.
+
 ---
 
 ## Premium (paralelo ao roadmap de wishlist)
