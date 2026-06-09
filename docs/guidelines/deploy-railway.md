@@ -138,7 +138,7 @@ Ver [ADR 0011](../adr/0011-google-oauth-sign-in.md).
 ## 5. Deploy
 
 1. Push na branch conectada ao Railway
-2. `railway.toml` `startCommand` roda `./bin/prepare-production-databases` **antes** do server — o Railway ignora o `ENTRYPOINT` do Dockerfile e o `preDeployCommand` roda em container efêmero (mudanças no SQLite do volume não persistem)
+2. `railway.toml` `startCommand` usa `/bin/bash -ec '...'` (Railway executa em exec form, sem shell — `&&` precisa de wrapper) para rodar `./bin/prepare-production-databases` antes do server
 3. Health check: `GET /up` (configurado em `railway.toml`)
 
 ## 6. Pós-deploy
