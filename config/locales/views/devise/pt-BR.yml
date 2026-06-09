@@ -34,6 +34,15 @@ pt-BR:
         password_hint:
           one: Mínimo de %{count} caractere
           other: Mínimo de %{count} caracteres
+      edit:
+        title: Minha conta
+        oauth_hint: Você entrou com Google. Defina uma senha abaixo se quiser também entrar com e-mail.
+        email_readonly: O e-mail vem da sua conta Google.
+        set_password: Definir senha
+        password_blank_hint: Deixe em branco para não alterar.
+        current_password_hint: Precisamos da senha atual para confirmar alterações.
+        submit: Salvar alterações
+        back: Voltar aos eventos
     passwords:
       new:
         title: Recuperar senha

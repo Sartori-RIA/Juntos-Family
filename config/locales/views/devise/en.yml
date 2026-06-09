@@ -34,6 +34,15 @@ en:
         password_hint:
           one: "%{count} character minimum"
           other: "%{count} characters minimum"
+      edit:
+        title: My account
+        oauth_hint: You signed in with Google. Set a password below if you also want email sign-in.
+        email_readonly: Email comes from your Google account.
+        set_password: Set password
+        password_blank_hint: Leave blank to keep unchanged.
+        current_password_hint: We need your current password to confirm changes.
+        submit: Save changes
+        back: Back to events
     passwords:
       new:
         title: Reset password

@@ -14,6 +14,7 @@ Instruções para agentes de IA. **Documentação em português; código em ingl
 | Formulários | **Simple Form** (`simple_form`) |
 | Uploads | **Active Storage** |
 | Autorização | **CanCanCan** — Organizer + Guest (token) + Invitee (logado) |
+| Login social | **Google OAuth** — `omniauth-google-oauth2`, `user_identities` ([ADR 0011](docs/adr/0011-google-oauth-sign-in.md)) |
 | Rate limit | **Rack::Attack** — login, convites, wishlist |
 | Error monitoring | **Sentry** (`sentry-ruby`, `sentry-rails`) — produção com `SENTRY_DSN` |
 
@@ -81,6 +82,16 @@ Sem MailCatcher, emails vão para `tmp/mail/` (delivery `:file`).
 
 Com `MAILCATCHER=1`, jobs rodam **inline** (envio imediato no clique). Reinicie `bin/dev` após mudar `.env`.
 
+### Google Sign-In (opcional)
+
+```bash
+# .env — habilita botões "Continuar com Google"
+GOOGLE_OAUTH_CLIENT_ID=...
+GOOGLE_OAUTH_CLIENT_SECRET=...
+```
+
+Redirect URI (dev): `http://localhost:3000/users/auth/google_oauth2/callback` — ver [ADR 0011](docs/adr/0011-google-oauth-sign-in.md).
+
 ## Fase atual
 
 MVP gratuito — Fases 1–7 **completo**. CanCanCan (Fase E) **em progresso**. Pronto para deploy de validação.
@@ -90,7 +101,7 @@ Planos e status: [`docs/plans/README.md`](docs/plans/README.md)
 ## Deploy (Kamal + Postgres)
 
 1. Ajuste `config/deploy.yml` (host, registry, `APP_HOST`)
-2. `.kamal/secrets`: `RAILS_MASTER_KEY`, `DB_PASSWORD`, `POSTGRES_PASSWORD` (mesmo valor), `SENTRY_DSN`
+2. `.kamal/secrets`: `RAILS_MASTER_KEY`, `DB_PASSWORD`, `POSTGRES_PASSWORD` (mesmo valor), `SENTRY_DSN`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`
 3. `bin/kamal accessory boot db` → `bin/kamal setup`
 
 Health check: `GET /up`. Erros em produção: **Sentry** (`SENTRY_DSN`) + logs via `Rails.error`.

@@ -8,6 +8,16 @@ Features além do [MVP Produto](mvp-product.md). Ordem sugerida, não comprometi
 
 > Base: [context/juntos-project-overview.md](../context/juntos-project-overview.md)
 
+## Google Meet automático (Calendar API)
+
+Criação de link Meet via Google Calendar para organizadores com conta Google vinculada — **Fase 3b** do [plano landing](landing-google-meet.md).
+
+- Escopos Calendar + refresh token
+- ADR dedicado (retenção, revogação, quota)
+- Fallback para link manual (já entregue na Fase 3a)
+
+---
+
 ## Fase 2 — Enriquecimento de wishlist
 
 Ver também [post-draw-rsvp-wishlist-notifications.md](post-draw-rsvp-wishlist-notifications.md) — e-mails ao atualizar wishlist e fluxo de desistência pós-sorteio.

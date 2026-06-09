@@ -22,6 +22,9 @@ class User < ApplicationRecord
   validates :name, presence: true
 
   def password_required?
+    return false if oauth_only? && password.blank? && password_confirmation.blank?
+    return true if password.present? || password_confirmation.present?
+
     user_identities.none? && super
   end
 

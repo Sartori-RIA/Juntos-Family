@@ -33,6 +33,8 @@
 | [0007](adr/0007-free-during-validation.md) | Gratuito durante fase de validação | Aceito |
 | [0008](adr/0008-wishlist-open-url-policy.md) | Wishlist: qualquer loja + validação de segurança | Aceito |
 | [0009](adr/0009-devise-argon2-authentication.md) | Devise + devise-argon2 | Aceito |
+| [0010](adr/0010-cancancan-authorization.md) | Autorização CanCanCan | Aceito |
+| [0011](adr/0011-google-oauth-sign-in.md) | Login com Google (OAuth 2.0) | Aceito |
 
 ### Monetização (pós-validação)
 
@@ -70,7 +72,7 @@
 | [**MVP Produto**](plans/mvp-product.md) | completo | eventos, sorteio, wishlist, emails |
 | [CanCanCan — autorização](plans/cancancan-authorization.md) | em progresso | Fase E — hardening |
 | [Notificações pós-sorteio](plans/post-draw-rsvp-wishlist-notifications.md) | aguardando | pós-MVP |
-| [Landing, Google Sign-In e Meet](plans/landing-google-meet.md) | em progresso | Fase 1 — landing pública |
+| [Landing, Google Sign-In e Meet](plans/landing-google-meet.md) | completo | landing, OAuth, Meet manual |
 | [Painel admin & analytics](plans/admin-analytics-dashboard.md) | aguardando | pós-validação |
 | [Wishlist com afiliados](plans/wishlist-affiliate-mvp.md) | aguardando | pós-validação |
 | [Backlog futuro](plans/future-enhancements.md) | aguardando | roadmap estendido |

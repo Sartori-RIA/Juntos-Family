@@ -1,15 +1,15 @@
 # Plano — Landing page, Google Sign-In e Google Meet
 
-**Status:** em progresso  
+**Status:** completo  
 **Prioridade:** P2  
-**Depende de:** [MVP Produto](./mvp-product.md), deploy de validação  
-**Branch:** `feature/landing-google-meet`  
-**Progresso:** Fase 1 (landing) completa; Fase 2 (Google) e Fase 3a (Meet manual) entregues; Fase 3b aguardando
+**Depende de:** [MVP Produto](./mvp-product.md)  
+**Branch:** `feature/landing-google-meet` _(merge pendente)_  
+**Progresso:** Fases 1, 2 e 3a entregues. Fase 3b (Calendar API) movida para [backlog futuro](future-enhancements.md).
 
 Expansão de aquisição (marketing público), login social e suporte a eventos remotos com videoconferência.
 
-> **Relacionado:** [juntos-project-overview.md](../context/juntos-project-overview.md), [ux-principles.md](../guidelines/ux-principles.md), [ADR 0009](../adr/0009-devise-argon2-authentication.md)  
-> **ADRs necessários:** landing pública vs. app autenticado; OAuth Google (escopos, dados); integração Calendar/Meet (antes da Fase 3 Meet automático)
+> **Relacionado:** [juntos-project-overview.md](../context/juntos-project-overview.md), [ux-principles.md](../guidelines/ux-principles.md), [ADR 0009](../adr/0009-devise-argon2-authentication.md), [ADR 0011](../adr/0011-google-oauth-sign-in.md)  
+> **ADRs:** [0011](../adr/0011-google-oauth-sign-in.md) (OAuth) — Calendar/Meet automático exige ADR futuro (Fase 3b)
 
 ---
 
@@ -25,14 +25,24 @@ Alinhado ao posicionamento: *“Together, even when apart.”* e ao público sec
 
 ---
 
-## Estado atual (MVP)
+## Estado atual (entregue)
 
-| Área | Hoje | Gap |
-|------|------|-----|
-| Página inicial | `HomeController#show` — hero simples + CTAs cadastro/login | Sem seções de produto, prova social, FAQ, SEO rico |
-| Autenticação | Devise email/senha + Argon2 ([ADR 0009](../adr/0009-devise-argon2-authentication.md)) | Sem OmniAuth; ADR já cita base para OAuth |
-| Evento remoto | Só data + descrição | Sem link de reunião; convite não leva ao Meet |
-| i18n | pt-BR, en, es | Landing precisa copy dedicada nos 3 locales |
+| Área | Implementação |
+|------|---------------|
+| Página inicial | `LandingController` — landing marketing; logado → `events_path` |
+| Autenticação | Devise + Argon2 + **Google OAuth** (`user_identities`) |
+| Evento remoto | `remote` + `meeting_url` manual (Meet, Zoom, Teams) |
+| i18n | Landing, Devise, eventos — pt-BR, en, es |
+
+---
+
+## Estado anterior (MVP — superado)
+
+| Área | Antes | Gap (resolvido) |
+|------|-------|-----------------|
+| Página inicial | `HomeController#show` — hero simples | Landing completa com SEO |
+| Autenticação | Só email/senha | Google Sign-In + vinculação |
+| Evento remoto | Só data + descrição | Link de videoconferência |
 
 ---
 
@@ -128,7 +138,7 @@ app/helpers/landing_helper.rb
 
 ## Fase 2 — Autenticação com Google
 
-**Status da fase:** completo (vinculação com senha; definir senha opcional em configurações — backlog)
+**Status da fase:** completo
 
 ### Objetivo
 
@@ -164,9 +174,11 @@ Recomendação: **`user_identities`** — suporta múltiplos providers no futuro
 
 ### UI
 
-- Botão “Continuar com Google” em `devise/sessions/new` e `devise/registrations/new`
-- Estilo oficial Google (guidelines de marca); ícone + texto
-- Mobile: botão full-width, altura touch ≥ 44px
+- [x] Botão “Continuar com Google” em `devise/sessions/new` e `devise/registrations/new`
+- [x] Botão na landing (hero, CTA, header) e header do app
+- [x] Estilo Google (logo SVG + texto); touch ≥ 44px
+- [x] Tela de vinculação (`GoogleAccountLinksController`) com senha
+- [x] Conta só Google: definir senha em `/users/edit` (Minha conta)
 
 ### Configuração
 
@@ -178,9 +190,10 @@ GOOGLE_OAUTH_CLIENT_SECRET=
 
 Google Cloud Console:
 
-- OAuth consent screen (app name, logo, privacy policy URL)
-- Authorized redirect URIs: `https://APP_HOST/users/auth/google_oauth2/callback`
-- Escopos Fase 2: **`openid`, `email`, `profile`** apenas — **sem** Calendar ainda
+- OAuth consent screen (app name, logo, privacy policy URL quando houver)
+- **Redirect URIs:** `http://localhost:3000/users/auth/google_oauth2/callback` (dev) + `https://APP_HOST/users/auth/google_oauth2/callback` (prod)
+- **JavaScript origins:** `http://localhost:3000` + `https://APP_HOST`
+- Escopos Fase 2: **`openid`, `email`, `profile`** apenas — **sem** Calendar
 
 ### Segurança
 
@@ -221,6 +234,12 @@ Organizador marca evento como remoto e participantes acessam a videoconferência
 #   meeting_url:string, null: true
 ```
 
+- [x] `Events::MeetingUrlValidator` (Meet, Zoom, Teams)
+- [x] Formulário de evento + badge/exibição em `events/show` e `invites/show`
+- [x] Botão “Entrar na videoconferência”
+- [x] E-mails de convite e pós-sorteio
+- [x] Specs do validador
+
 | Regra | Detalhe |
 |-------|---------|
 | `remote` true | Exibe campo meeting; recomendado validar host `meet.google.com` (e opcionalmente `zoom.us`, `teams.microsoft.com`) |
@@ -233,6 +252,8 @@ Copy (pt-BR): *“Encontro online”* / *“Entrar no Google Meet”*
 Validador: `Events::MeetingUrlValidator` — HTTPS, host allowlist, sem javascript/data URLs (mesmo espírito da [wishlist-url-security.md](../guidelines/wishlist-url-security.md)).
 
 ### Fase 3b — Criar link Meet via Google (automático)
+
+**Status da fase:** aguardando — movida para [future-enhancements.md](future-enhancements.md) (Meet via Calendar API)
 
 Para organizadores que **entraram com Google** e autorizaram Calendar.
 
