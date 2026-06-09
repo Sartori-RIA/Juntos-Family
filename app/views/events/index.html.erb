@@ -6,7 +6,12 @@
       <h1 class="text-2xl font-semibold text-stone-900"><%= t(".title") %></h1>
       <p class="mt-1 text-sm text-stone-600"><%= t(".subtitle") %></p>
     </div>
-    <%= link_to t(".new"), new_event_path, class: "inline-flex min-h-11 shrink-0 items-center rounded-xl bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" %>
+    <% if can?(:create, Event) %>
+      <%= link_to new_event_path, class: "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" do %>
+        <%= fa_icon "plus" %>
+        <%= t(".new") %>
+      <% end %>
+    <% end %>
   </header>
 
   <% if @events.any? %>
@@ -36,7 +41,10 @@
     <div class="rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center">
       <p class="text-stone-600"><%= t(".empty") %></p>
       <p class="mt-2 text-sm text-stone-500"><%= t(".empty_hint") %></p>
-      <%= link_to t(".create_first"), new_event_path, class: "mt-4 inline-flex min-h-11 items-center rounded-xl bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" %>
+      <%= link_to new_event_path, class: "mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" do %>
+        <%= fa_icon "plus" %>
+        <%= t(".create_first") %>
+      <% end %>
     </div>
   <% end %>
 </section>

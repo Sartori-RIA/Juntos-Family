@@ -5,3 +5,5 @@ es:
       other: Corrija los %{count} errores a continuación
     authorization:
       denied: No tienes permiso para realizar esta acción.
+    rate_limit:
+      exceeded: Demasiados intentos. Espera un momento e inténtalo de nuevo.

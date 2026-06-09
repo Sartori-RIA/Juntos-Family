@@ -5,3 +5,5 @@ en:
       other: Please fix the %{count} errors below
     authorization:
       denied: You are not allowed to perform this action.
+    rate_limit:
+      exceeded: Too many attempts. Please wait a moment and try again.

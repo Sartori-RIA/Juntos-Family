@@ -18,6 +18,12 @@ class Participant < ApplicationRecord
   before_validation :ensure_invite_token, on: :create
   after_create :create_wishlist!
 
+  scope :for_user, ->(user) { where(user_id: user.id).or(where(email: user.email)) }
+
+  def self.link_orphaned_to_user!(user)
+    where(email: user.email, user_id: nil).update_all(user_id: user.id, updated_at: Time.current)
+  end
+
   def invite_url
     Rails.application.routes.url_helpers.invite_url(invite_token, host: default_url_host)
   end

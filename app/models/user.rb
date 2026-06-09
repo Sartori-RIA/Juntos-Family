@@ -11,6 +11,10 @@ class User < ApplicationRecord
   has_many :events, dependent: :destroy
   has_many :participants, dependent: :nullify
 
+  def invite_participations
+    Participant.for_user(self)
+  end
+
   normalizes :email, with: ->(email) { email.strip.downcase }
 
   validates :name, presence: true

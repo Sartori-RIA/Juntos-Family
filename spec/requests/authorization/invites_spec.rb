@@ -22,4 +22,15 @@ RSpec.describe "Authorization for invites", type: :request do
     get invite_path(participant.invite_token)
     expect(response.body).not_to include(other.email)
   end
+
+  it "allows a signed-in user to RSVP via invite token" do
+    user = users(:bruno)
+    participant.update!(email: user.email)
+    sign_in_as user
+
+    get invite_path(participant.invite_token)
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(participant.event.title)
+  end
 end

@@ -41,12 +41,33 @@ Ver [i18n-structure.md](i18n-structure.md).
 - Preferir `simple_form_for` / `simple_form_with` em views
 - I18n: `config/locales/simple_form.{pt-BR,en,es}.yml`
 
+## Ícones — Font Awesome 6 Free
+
+- Assets self-hosted: `app/assets/vendor/fontawesome/` (Propshaft: `fontawesome/css/*.min.css`, `fontawesome/webfonts/`)
+- Helper: `IconHelper#fa_icon`, `#icon_with_label`
+- Layout: carregar **depois** do Tailwind — `fontawesome/css/fontawesome.min` + `fontawesome/css/solid.min`
+- Apenas ícones **solid** (bundle mínimo); não usar `all.min.css` (conflita com utilitários Tailwind como `.sr-only`)
+
 ## Autorização — CanCanCan
 
 - **Gem:** `cancancan` — `app/models/ability.rb`
 - Organizer: CRUD em eventos próprios e recursos aninhados
-- Guest: convite via token (`Ability.new(nil, participant:)`)
-- Invitee logado: pendente — [plano](../plans/cancancan-authorization.md), [ADR 0010](../adr/0010-cancancan-authorization.md)
+- Guest: convite via token (`Ability.new(user, participant:)` — guest + user quando logado)
+- Invitee logado: `/my/invites`, vínculo por e-mail — [plano](../plans/cancancan-authorization.md), [ADR 0010](../adr/0010-cancancan-authorization.md)
+
+## Rate limiting — Rack::Attack
+
+- **Gem:** `rack-attack` — `config/initializers/rack_attack.rb`
+- Throttles: login, cadastro, reset de senha, convites, wishlist
+- Desligado em `test`; cache via `Rails.cache` (Solid Cache em produção)
+
+## Error monitoring — Sentry
+
+- **Gems:** `sentry-ruby`, `sentry-rails` — `config/initializers/sentry.rb`
+- Ativo só em **production** com `SENTRY_DSN` (secret Kamal)
+- Performance tracing opcional: `SENTRY_TRACES_SAMPLE_RATE` (padrão `0`)
+- Release opcional: `SENTRY_RELEASE` (ex.: git SHA no deploy)
+- Contexto de usuário: `id` apenas (sem PII); params filtrados via `filter_parameters`
 
 ## Referências
 

@@ -37,10 +37,11 @@ Documentação completa: [`docs/README.md`](docs/README.md) · Visão de produto
 | Backend | Rails 8.1 (monolith) |
 | Auth | Devise + devise-argon2 |
 | Autorização | CanCanCan (Organizer + Guest por token) |
-| UI | Tailwind CSS, Hotwire (Turbo + Stimulus) |
+| UI | Tailwind CSS, Hotwire (Turbo + Stimulus), Font Awesome 6 |
 | Forms | Simple Form |
 | Uploads | Active Storage |
 | Jobs | Solid Queue |
+| Observabilidade | Sentry (produção) |
 | i18n | rails-i18n, devise-i18n (pt-BR, en, es) |
 | Testes | RSpec, Factory Bot, Shoulda Matchers, Fuubar, SimpleCov |
 | Deploy | Kamal + PostgreSQL |
@@ -148,10 +149,10 @@ O `bin/load-dotenv` preserva variáveis do Compose (ex.: `MAILCATCHER_HOST=mailc
 ## Deploy (Kamal)
 
 1. Ajuste [`config/deploy.yml`](config/deploy.yml) (host, registry, `APP_HOST`)
-2. `.kamal/secrets`: `RAILS_MASTER_KEY`, `DB_PASSWORD`, `POSTGRES_PASSWORD`
+2. `.kamal/secrets`: `RAILS_MASTER_KEY`, `DB_PASSWORD`, `POSTGRES_PASSWORD`, `SENTRY_DSN`
 3. `bin/kamal accessory boot db` → `bin/kamal setup`
 
-Health check: `GET /up`
+Health check: `GET /up` · Erros: [Sentry](https://sentry.io) com `SENTRY_DSN`
 
 ---
 

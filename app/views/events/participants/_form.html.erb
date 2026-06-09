@@ -6,7 +6,10 @@
 
   <div class="flex gap-3 pt-2">
     <%= f.button :submit, submit_label, class: "flex-1 #{SimpleFormJuntos::BTN_PRIMARY}" %>
-    <%= link_to t("events.form.cancel"), event_path(participant.event),
-          class: "inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-stone-300 px-4 py-3 text-sm font-medium text-stone-800 hover:bg-stone-50" %>
+    <%= link_to event_path(participant.event),
+          class: "inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-stone-300 px-4 py-3 text-sm font-medium text-stone-800 hover:bg-stone-50" do %>
+      <%= fa_icon "xmark" %>
+      <%= t("events.form.cancel") %>
+    <% end %>
   </div>
 <% end %>

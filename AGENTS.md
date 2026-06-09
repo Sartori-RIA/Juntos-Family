@@ -13,7 +13,9 @@ Instruções para agentes de IA. **Documentação em português; código em ingl
 | I18n | `config/locales/<domínio>/<locale>.yml` (pt-BR, en, es) + `rails-i18n`, `devise-i18n` |
 | Formulários | **Simple Form** (`simple_form`) |
 | Uploads | **Active Storage** |
-| Autorização | **CanCanCan** — Organizer + Guest (token) |
+| Autorização | **CanCanCan** — Organizer + Guest (token) + Invitee (logado) |
+| Rate limit | **Rack::Attack** — login, convites, wishlist |
+| Error monitoring | **Sentry** (`sentry-ruby`, `sentry-rails`) — produção com `SENTRY_DSN` |
 
 Detalhes: [`docs/guidelines/stack-preferences.md`](docs/guidelines/stack-preferences.md)
 
@@ -86,10 +88,10 @@ MVP gratuito — Fases 1–7 concluídas. Pronto para deploy de validação.
 ## Deploy (Kamal + Postgres)
 
 1. Ajuste `config/deploy.yml` (host, registry, `APP_HOST`)
-2. `.kamal/secrets`: `RAILS_MASTER_KEY`, `DB_PASSWORD`, `POSTGRES_PASSWORD` (mesmo valor)
+2. `.kamal/secrets`: `RAILS_MASTER_KEY`, `DB_PASSWORD`, `POSTGRES_PASSWORD` (mesmo valor), `SENTRY_DSN`
 3. `bin/kamal accessory boot db` → `bin/kamal setup`
 
-Health check: `GET /up`. Logs de erro via `Rails.error` em produção.
+Health check: `GET /up`. Erros em produção: **Sentry** (`SENTRY_DSN`) + logs via `Rails.error`.
 
 ## Modelo de domínio
 

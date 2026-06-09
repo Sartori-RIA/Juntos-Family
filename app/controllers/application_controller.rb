@@ -14,6 +14,7 @@ class ApplicationController < ActionController::Base
   rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
 
   before_action :configure_permitted_parameters, if: :devise_controller?
+  before_action :set_sentry_user_context, if: :sentry_reporting_enabled?
 
   protected
 
@@ -26,12 +27,12 @@ class ApplicationController < ActionController::Base
     devise_parameter_sanitizer.permit(:account_update, keys: %i[ name ])
   end
 
-  def after_sign_in_path_for(_resource)
-    events_path
+  def after_sign_in_path_for(resource)
+    sign_in_landing_path(resource)
   end
 
-  def after_sign_up_path_for(_resource)
-    events_path
+  def after_sign_up_path_for(resource)
+    sign_in_landing_path(resource)
   end
 
   private
@@ -42,6 +43,21 @@ class ApplicationController < ActionController::Base
 
   def authorization_denied_redirect_path
     user_signed_in? ? events_path : root_path
+  end
+
+  def sign_in_landing_path(user)
+    return events_path if user.events.exists?
+    return my_invites_path if user.invite_participations.exists?
+
+    events_path
+  end
+
+  def sentry_reporting_enabled?
+    Rails.env.production? && ENV["SENTRY_DSN"].present?
+  end
+
+  def set_sentry_user_context
+    Sentry.set_user(user_signed_in? ? { id: current_user.id } : {})
   end
 
   def render_not_found

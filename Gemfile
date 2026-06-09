@@ -14,6 +14,9 @@ gem "devise", "~> 5.0"
 gem "devise-argon2", "~> 2.0"
 gem "devise-i18n", "~> 1.15"
 gem "cancancan", "~> 3.6"
+gem "rack-attack", "~> 6.7"
+gem "sentry-ruby", "~> 6.6"
+gem "sentry-rails", "~> 6.6"
 gem "rails-i18n", "~> 8.1"
 
 gem "tzinfo-data", platforms: %i[ windows jruby ]

@@ -1,9 +1,11 @@
 class EventsController < ApplicationController
   before_action :authenticate_user!
-  load_and_authorize_resource
+  load_and_authorize_resource except: :index
 
   def index
-    @events = @events.includes(:draw, :participants).order(event_on: :asc)
+    authorize! :read, Event
+
+    @events = current_user.events.includes(:draw, :participants).order(event_on: :asc)
   end
 
   def show

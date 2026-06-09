@@ -52,4 +52,26 @@ RSpec.describe Participant, type: :model do
       expect(participants(:guest)).to be_rsvp_responded
     end
   end
+
+  describe ".for_user" do
+    it "returns participations linked by user id or email" do
+      user = users(:bruno)
+      linked = participants(:guest)
+      linked.update!(email: user.email, user_id: nil)
+
+      expect(described_class.for_user(user)).to include(linked)
+    end
+  end
+
+  describe ".link_orphaned_to_user!" do
+    it "assigns user_id to participants with a matching email" do
+      user = users(:bruno)
+      participant = participants(:guest)
+      participant.update!(email: user.email, user_id: nil)
+
+      described_class.link_orphaned_to_user!(user)
+
+      expect(participant.reload.user_id).to eq(user.id)
+    end
+  end
 end

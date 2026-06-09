@@ -40,8 +40,11 @@
           <span class="text-sm text-stone-800">
             <%= exclusion.from_participant.name %> → <%= exclusion.to_participant.name %>
           </span>
-          <%= button_to t(".remove"), event_draw_exclusion_path(@event, exclusion), method: :delete,
-                class: "inline-flex min-h-11 cursor-pointer items-center px-2 text-sm text-red-600 hover:underline" %>
+          <%= button_to event_draw_exclusion_path(@event, exclusion), method: :delete,
+                class: "inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-2 text-sm text-red-600 hover:underline" do %>
+            <%= fa_icon "trash" %>
+            <%= t(".remove") %>
+          <% end %>
         </li>
       <% end %>
     </ul>
@@ -51,5 +54,8 @@
     </div>
   <% end %>
 
-  <%= link_to t(".back"), event_path(@event), class: "inline-flex min-h-11 items-center text-sm text-amber-700 hover:underline" %>
+  <%= link_to event_path(@event), class: "inline-flex min-h-11 items-center gap-2 text-sm text-amber-700 hover:underline" do %>
+    <%= fa_icon "arrow-left" %>
+    <%= t(".back") %>
+  <% end %>
 </section>

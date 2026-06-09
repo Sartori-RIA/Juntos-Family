@@ -21,8 +21,11 @@
     <%= link_to error_primary_label("not_found"), error_primary_path,
           class: "inline-flex min-h-11 items-center justify-center rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-amber-600" %>
     <% unless user_signed_in? %>
-      <%= link_to t("devise.shared.sign_in"), new_user_session_path,
-            class: "inline-flex min-h-11 items-center justify-center rounded-xl border border-stone-300 bg-white px-5 py-2.5 text-sm font-medium text-stone-800 hover:bg-stone-50" %>
+      <%= link_to new_user_session_path,
+            class: "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-2.5 text-sm font-medium text-stone-800 hover:bg-stone-50" do %>
+        <%= fa_icon "right-to-bracket" %>
+        <%= t("devise.shared.sign_in") %>
+      <% end %>
     <% end %>
   </div>
 </section>

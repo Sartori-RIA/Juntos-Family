@@ -1,0 +1,8 @@
+pt-BR:
+  my_invites:
+    index:
+      title: Meus convites
+      subtitle: Eventos em que você participa como convidado.
+      participating_as: Participando como %{name}
+      empty: Nenhum convite encontrado.
+      empty_hint: Quando alguém te convidar com o mesmo e-mail da sua conta, o convite aparecerá aqui.

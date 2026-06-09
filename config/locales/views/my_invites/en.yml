@@ -1,0 +1,8 @@
+en:
+  my_invites:
+    index:
+      title: My invites
+      subtitle: Events where you participate as a guest.
+      participating_as: Participating as %{name}
+      empty: No invites found.
+      empty_hint: When someone invites you using the same email as your account, the invite will show up here.

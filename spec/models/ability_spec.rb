@@ -61,4 +61,41 @@ RSpec.describe Ability do
       expect(ability).to be_able_to(:manage, item)
     end
   end
+
+  describe "logged-in invitee opening invite link" do
+    let(:user) { users(:bruno) }
+    let(:guest) { participants(:guest) }
+
+    before do
+      guest.update!(email: user.email)
+    end
+
+    it "keeps guest token permissions alongside organizer permissions" do
+      expect(ability).to be_able_to(:read, guest)
+      expect(ability).to be_able_to(:update, guest)
+      expect(ability).to be_able_to(:create, Event.new)
+    end
+  end
+
+  describe "invitee" do
+    let(:user) { users(:bruno) }
+    let(:guest) { participants(:guest) }
+
+    before do
+      guest.update!(user: user)
+    end
+
+    it "reads linked events without managing them" do
+      expect(ability).to be_able_to(:read, guest.event)
+      expect(ability).not_to be_able_to(:manage, guest.event)
+    end
+
+    it "updates own participant record" do
+      expect(ability).to be_able_to(:update, guest)
+    end
+
+    it "can open the my invites dashboard" do
+      expect(ability).to be_able_to(:read, :my_invites)
+    end
+  end
 end

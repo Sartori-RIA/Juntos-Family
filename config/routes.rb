@@ -9,6 +9,8 @@ Rails.application.routes.draw do
 
   root "home#show"
 
+  get "my/invites", to: "my_invites#index", as: :my_invites
+
   resources :events do
     resources :participants, module: :events, except: [ :show ] do
       member do

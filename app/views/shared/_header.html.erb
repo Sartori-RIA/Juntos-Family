@@ -6,12 +6,32 @@
 
     <nav class="flex items-center gap-3 text-sm">
       <% if user_signed_in? %>
-        <%= link_to t("events.index.title"), events_path, class: "rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" %>
-        <span class="hidden text-stone-600 sm:inline"><%= current_user.name %></span>
-        <%= button_to t("devise.shared.sign_out"), destroy_user_session_path, method: :delete, class: "rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" %>
+        <% if current_user.invite_participations.any? %>
+          <%= link_to my_invites_path, class: "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>
+            <%= fa_icon "envelope-open-text" %>
+            <span class="hidden sm:inline"><%= t("my_invites.index.title") %></span>
+          <% end %>
+        <% end %>
+        <% if current_user.events.any? %>
+          <%= link_to events_path, class: "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>
+            <%= fa_icon "calendar-days" %>
+            <span class="hidden sm:inline"><%= t("events.index.title") %></span>
+          <% end %>
+        <% end %>
+        <span class="hidden text-stone-600 md:inline"><%= current_user.name %></span>
+        <%= button_to destroy_user_session_path, method: :delete, class: "inline-flex cursor-pointer items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>
+          <%= fa_icon "right-from-bracket" %>
+          <span class="hidden sm:inline"><%= t("devise.shared.sign_out") %></span>
+        <% end %>
       <% else %>
-        <%= link_to t("devise.shared.sign_in"), new_user_session_path, class: "rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" %>
-        <%= link_to t("devise.shared.sign_up"), new_user_registration_path, class: "rounded-lg bg-amber-500 px-3 py-1.5 font-medium text-white hover:bg-amber-600" %>
+        <%= link_to new_user_session_path, class: "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>
+          <%= fa_icon "right-to-bracket" %>
+          <%= t("devise.shared.sign_in") %>
+        <% end %>
+        <%= link_to new_user_registration_path, class: "inline-flex items-center gap-2 rounded-lg bg-amber-500 px-3 py-1.5 font-medium text-white hover:bg-amber-600" do %>
+          <%= fa_icon "user-plus" %>
+          <%= t("devise.shared.sign_up") %>
+        <% end %>
       <% end %>
     </nav>
   </div>

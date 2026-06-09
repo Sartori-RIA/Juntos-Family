@@ -2,11 +2,14 @@
   <% items.each do |item| %>
     <li class="flex flex-wrap items-start justify-between gap-3 py-3">
       <div class="min-w-0 flex-1">
-        <%= link_to item.url, item.url,
+        <%= link_to item.url,
               target: "_blank",
               rel: "noopener noreferrer nofollow",
               referrerpolicy: "no-referrer",
-              class: "break-all text-sm font-medium text-amber-800 hover:underline" %>
+              class: "inline-flex items-start gap-1.5 break-all text-sm font-medium text-amber-800 hover:underline" do %>
+          <%= fa_icon "arrow-up-right-from-square", size: :xs, class: "mt-0.5 shrink-0" %>
+          <span><%= item.url %></span>
+        <% end %>
         <% if item.price_min.present? || item.price_max.present? %>
           <p class="mt-1 text-xs text-stone-500">
             <%= t("invites.wishlist.price_range",
@@ -19,10 +22,12 @@
         <% end %>
       </div>
       <% unless readonly %>
-        <%= button_to t("invites.wishlist.remove_item"),
-              invite_wishlist_item_path(participant.invite_token, item),
+        <%= button_to invite_wishlist_item_path(participant.invite_token, item),
               method: :delete,
-              class: "cursor-pointer text-sm text-red-600 hover:underline" %>
+              class: "inline-flex cursor-pointer items-center gap-1.5 text-sm text-red-600 hover:underline" do %>
+          <%= fa_icon "trash" %>
+          <%= t("invites.wishlist.remove_item") %>
+        <% end %>
       <% end %>
     </li>
   <% end %>

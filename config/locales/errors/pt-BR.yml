@@ -5,3 +5,5 @@ pt-BR:
       other: Corrija os %{count} erros abaixo
     authorization:
       denied: Você não tem permissão para esta ação.
+    rate_limit:
+      exceeded: Muitas tentativas. Aguarde um momento e tente novamente.
