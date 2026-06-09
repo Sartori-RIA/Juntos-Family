@@ -2,25 +2,29 @@
 
 module Juntos
   module MailDelivery
-    RESEND_SMTP = {
-      address: "smtp.resend.com",
-      port: 587,
-      user_name: "resend",
-      authentication: :plain,
-      enable_starttls_auto: true
-    }.freeze
-
     module_function
 
-    def smtp_settings
-      return explicit_smtp_settings if ENV["SMTP_ADDRESS"].present?
-      return resend_smtp_settings if ENV["RESEND_API_KEY"].present?
+    def configured?
+      delivery_method.present?
+    end
+
+    def delivery_method
+      return :smtp if ENV["SMTP_ADDRESS"].present?
+      return :resend if ENV["RESEND_API_KEY"].present?
 
       nil
     end
 
-    def resend_smtp_settings
-      RESEND_SMTP.merge(password: ENV.fetch("RESEND_API_KEY"))
+    def configure!(config)
+      case delivery_method
+      when :smtp
+        config.action_mailer.delivery_method = :smtp
+        config.action_mailer.smtp_settings = explicit_smtp_settings
+      when :resend
+        require "resend"
+        Resend.api_key = ENV.fetch("RESEND_API_KEY")
+        config.action_mailer.delivery_method = :resend
+      end
     end
 
     def explicit_smtp_settings

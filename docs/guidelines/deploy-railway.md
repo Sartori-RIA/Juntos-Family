@@ -94,7 +94,7 @@ Use **uma** das duas opções com valor válido. Se ambas estiverem erradas ou a
 
 ### E-mail transacional (Resend)
 
-Convites e notificações de sorteio usam [Resend](https://resend.com) via SMTP.
+Convites e notificações usam [Resend](https://resend.com) via **API HTTPS** (não SMTP — Railway bloqueia porta 587 em planos Free/Hobby).
 
 **1. Resend — domínio e API key**
 
@@ -109,7 +109,7 @@ Convites e notificações de sorteio usam [Resend](https://resend.com) via SMTP.
 | `RESEND_API_KEY` | API key do Resend (`re_...`) |
 | `MAIL_FROM` | Remetente — ex.: `Juntos <juntos.family.app@gmail.com>` |
 
-O app usa `MAIL_FROM` ou o default i18n (`juntos.family.app@gmail.com`). Com `RESEND_API_KEY`, o SMTP (`smtp.resend.com:587`) é configurado automaticamente (`lib/juntos/mail_delivery.rb`). No **Resend**, verifique esse endereço em *Emails* → *Add* (conta Gmail) ou use domínio `juntos-family.com` quando estiver pronto.
+O app usa `MAIL_FROM` ou o default i18n (`juntos.family.app@gmail.com`). Com `RESEND_API_KEY`, o delivery method `:resend` é configurado automaticamente (`lib/juntos/mail_delivery.rb`). No **Resend**, verifique esse endereço em *Emails* → *Add* (conta Gmail) ou use domínio `juntos-family.com` quando estiver pronto.
 
 **Alternativa:** SMTP genérico via `SMTP_ADDRESS`, `SMTP_USERNAME`, `SMTP_PASSWORD` (tem prioridade sobre Resend).
 
@@ -159,7 +159,7 @@ Acesse `/admin`.
 | Boot falha com encryption | Faltam `ACTIVE_RECORD_ENCRYPTION_*` |
 | `key must be 16 bytes` / health check falha | `RAILS_MASTER_KEY` incorreto ou ausente — ver seção acima; ou defina `SECRET_KEY_BASE` |
 | `Blocked host` | Defina `APP_HOST` ou use domínio `*.up.railway.app` |
-| E-mails não saem | `RESEND_API_KEY` + `MAIL_FROM` com domínio verificado no Resend |
+| E-mails não saem | `RESEND_API_KEY` + `MAIL_FROM` verificado no Resend; Railway Hobby bloqueia SMTP — use API (`:resend`), não `smtp.resend.com` |
 | Jobs perdidos após redeploy | Volume em `/rails/storage` ausente |
 | `Could not find table 'solid_queue_recurring_tasks'` | SQLite de fila incompleto ou ausente no volume — confirme volume em `/rails/storage` e que `startCommand` inclui `prepare-production-databases`; se persistir, apague `storage/production_queue.sqlite3` e redeploy |
 | App sobe nos logs mas `/up` timeout | Thruster escuta :80, não `$PORT` — use `./bin/rails server` no `startCommand`; não force `PORT=3000` |
