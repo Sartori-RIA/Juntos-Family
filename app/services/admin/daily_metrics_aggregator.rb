@@ -1,7 +1,5 @@
 module Admin
   class DailyMetricsAggregator
-    EVENT_COUNT_KEYS = PlatformEvent.distinct.pluck(:name).freeze
-
     def self.call(day = Date.yesterday)
       new(day).call
     end
