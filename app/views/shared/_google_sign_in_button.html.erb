@@ -1,0 +1,12 @@
+<% if google_oauth_enabled? %>
+  <%= button_to user_google_oauth2_omniauth_authorize_path,
+        method: :post,
+        data: { turbo: false },
+        class: google_sign_in_button_class(variant: local_assigns.fetch(:variant, :default)),
+        aria: { label: t("devise.shared.continue_with_google") } do %>
+    <%= render "shared/google_logo" %>
+    <% unless local_assigns.fetch(:icon_only, false) %>
+      <span><%= t("devise.shared.continue_with_google") %></span>
+    <% end %>
+  <% end %>
+<% end %>

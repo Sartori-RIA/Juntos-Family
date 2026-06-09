@@ -28,5 +28,15 @@ RSpec.describe "Landing", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(I18n.t("landing.show.hero.headline", locale: :en))
     end
+
+    it "shows Google sign-in when OAuth is configured" do
+      allow(ENV).to receive(:[]).and_call_original
+      allow(ENV).to receive(:[]).with("GOOGLE_OAUTH_CLIENT_ID").and_return("test-client-id")
+      allow(ENV).to receive(:[]).with("GOOGLE_OAUTH_CLIENT_SECRET").and_return("test-client-secret")
+
+      get root_path
+
+      expect(response.body).to include(I18n.t("devise.shared.continue_with_google"))
+    end
   end
 end

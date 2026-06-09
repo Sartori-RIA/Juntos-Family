@@ -1,0 +1,18 @@
+<% if google_oauth_enabled? %>
+  <div class="<%= local_assigns.fetch(:wrapper_class, "space-y-3") %>">
+    <% if local_assigns.fetch(:show_divider, true) %>
+      <div class="relative">
+        <div aria-hidden="true" class="absolute inset-0 flex items-center">
+          <div class="w-full border-t <%= local_assigns.fetch(:divider_class, "border-stone-200") %>"></div>
+        </div>
+        <div class="relative flex justify-center text-xs uppercase tracking-wide">
+          <span class="<%= local_assigns.fetch(:divider_label_class, "bg-white px-3 text-stone-500") %>"><%= t("devise.shared.or") %></span>
+        </div>
+      </div>
+    <% end %>
+
+    <%= render "shared/google_sign_in_button",
+          variant: local_assigns.fetch(:variant, :default),
+          icon_only: local_assigns.fetch(:icon_only, false) %>
+  </div>
+<% end %>

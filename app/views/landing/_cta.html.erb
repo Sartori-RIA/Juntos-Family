@@ -7,5 +7,12 @@
       <%= fa_icon "user-plus" %>
       <%= t("landing.show.cta.button") %>
     <% end %>
+
+    <div class="mx-auto mt-5 max-w-sm">
+      <%= render "shared/google_sign_in_options",
+            variant: :on_amber,
+            divider_class: "border-white/40",
+            divider_label_class: "bg-amber-500 px-3 text-amber-100" %>
+    </div>
   </div>
 </section>

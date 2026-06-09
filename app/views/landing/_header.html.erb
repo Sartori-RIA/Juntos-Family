@@ -5,6 +5,7 @@
     <% end %>
 
     <nav class="flex items-center gap-2 text-sm sm:gap-3">
+      <%= render "shared/google_sign_in_button", variant: :compact, icon_only: true %>
       <%= link_to new_user_session_path, class: "inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 font-medium text-stone-700 hover:bg-stone-100" do %>
         <%= fa_icon "right-to-bracket" %>
         <span class="hidden sm:inline"><%= t("devise.shared.sign_in") %></span>
