@@ -10,10 +10,13 @@ en:
         cover: Cover image
         remote: Remote event
         meeting_url: Video meeting link
+        create_google_meet: Use Google Meet
     errors:
       models:
         event:
           attributes:
+            create_google_meet:
+              calendar_not_authorized: requires Google Calendar authorized in My account
             meeting_url:
               invalid: must be a valid HTTPS URL
               too_long: is too long

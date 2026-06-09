@@ -48,8 +48,8 @@ docs/plans/
 | Nº | Plano | Status |
 |----|-------|--------|
 | 01 | [MVP Produto](./01-mvp-product.md) | completo |
-| 02 | [CanCanCan](./02-cancancan-authorization/README.md) | em progresso |
-| ↳ 02e | [Hardening](./02-cancancan-authorization/02e-authorization-hardening.md) | em progresso |
+| 02 | [CanCanCan](./02-cancancan-authorization/README.md) | completo |
+| ↳ 02e | [Hardening](./02-cancancan-authorization/02e-authorization-hardening.md) | completo |
 | 03 | [Landing + Google + Meet manual](./03-landing-google-meet.md) | completo |
 
 ### 04 — Vinculação Google
@@ -66,11 +66,11 @@ docs/plans/
 
 | Nº | Sub-plano | Status |
 |----|-----------|--------|
-| 05 | [Épico](./05-google-meet-calendar-api/README.md) | aguardando |
-| 05a | [ADR + tokens](./05-google-meet-calendar-api/05a-calendar-tokens-adr.md) | aguardando |
-| 05b | [OAuth Calendar](./05-google-meet-calendar-api/05b-calendar-oauth.md) | aguardando |
-| 05c | [Criar Meet](./05-google-meet-calendar-api/05c-meet-create-on-event.md) | aguardando |
-| 05d | [Ciclo de vida](./05-google-meet-calendar-api/05d-meet-calendar-lifecycle.md) | aguardando |
+| 05 | [Épico](./05-google-meet-calendar-api/README.md) | completo |
+| 05a | [ADR + tokens](./05-google-meet-calendar-api/05a-calendar-tokens-adr.md) | completo |
+| 05b | [OAuth Calendar](./05-google-meet-calendar-api/05b-calendar-oauth.md) | completo |
+| 05c | [Criar Meet](./05-google-meet-calendar-api/05c-meet-create-on-event.md) | completo |
+| 05d | [Ciclo de vida](./05-google-meet-calendar-api/05d-meet-calendar-lifecycle.md) | completo |
 
 ### 06 — Pós-sorteio
 
@@ -107,14 +107,13 @@ docs/plans/
 | Nº | Prioridade | Depende de |
 |----|------------|------------|
 | 02e | P1 | 02 A–D |
-| 04 | P2 | 03 |
-| 05 | P2 | 03, 04 |
+| 05 | P2 | 03, 04 _(completo)_ |
 | 06 | P2 | 01 |
 | 07 | P0 | 01, deploy |
 | 08 | P3 | 01, validação |
 | 09 | P1 | 01 (Fase 5) |
 
-**Próximo produto:** 09a → 09b · 05 (Meet Calendar)
+**Próximo produto:** 09a → 09b
 
 **Operacional (fora de plano):** deploy Kamal — [AGENTS.md](../../AGENTS.md#deploy-kamal--postgres)
 

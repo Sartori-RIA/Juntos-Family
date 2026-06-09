@@ -2,6 +2,7 @@ en:
   participant_mailer:
     shared:
       meeting_label: "Online meeting:"
+      meeting_auto_created: "Room created automatically by Google:"
     invitation:
       subject: "Invitation: %{event}"
       heading: "You're invited to %{event}"

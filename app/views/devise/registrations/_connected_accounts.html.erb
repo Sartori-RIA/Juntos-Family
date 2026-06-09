@@ -27,6 +27,35 @@
           <% end %>
         <% end %>
       </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3">
+        <div>
+          <p class="text-sm font-medium text-stone-900"><%= t("devise.registrations.edit.connected_accounts.calendar_title") %></p>
+          <p class="text-xs text-stone-500"><%= t("devise.registrations.edit.connected_accounts.calendar_hint") %></p>
+        </div>
+
+        <% if resource.google_calendar_authorized? %>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-800">
+              <%= fa_icon "circle-check", size: :xs %>
+              <%= t("devise.registrations.edit.connected_accounts.calendar_authorized") %>
+            </span>
+            <%= button_to google_calendar_authorization_path,
+                  method: :delete,
+                  class: "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-100",
+                  form: { data: { turbo_confirm: t("devise.registrations.edit.connected_accounts.calendar_revoke_confirm") } } do %>
+              <%= fa_icon "link-slash" %>
+              <%= t("devise.registrations.edit.connected_accounts.calendar_revoke") %>
+            <% end %>
+          </div>
+        <% else %>
+          <%= button_to user_google_calendar_omniauth_authorize_path,
+                class: "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-100" do %>
+            <%= fa_icon "calendar-plus" %>
+            <%= t("devise.registrations.edit.connected_accounts.calendar_authorize") %>
+          <% end %>
+        <% end %>
+      </div>
     <% else %>
       <div class="space-y-3">
         <p class="text-sm text-stone-600"><%= t("devise.registrations.edit.connected_accounts.not_linked") %></p>

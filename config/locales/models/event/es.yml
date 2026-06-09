@@ -10,10 +10,13 @@ es:
         cover: Imagen de portada
         remote: Evento remoto
         meeting_url: Enlace de videoconferencia
+        create_google_meet: Usar Google Meet
     errors:
       models:
         event:
           attributes:
+            create_google_meet:
+              calendar_not_authorized: requiere Google Calendar autorizado en Mi cuenta
             meeting_url:
               invalid: debe ser una URL HTTPS válida
               too_long: es demasiado larga

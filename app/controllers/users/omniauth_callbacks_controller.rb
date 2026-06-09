@@ -2,7 +2,7 @@ module Users
   class OmniauthCallbacksController < Devise::OmniauthCallbacksController
     include GoogleOauthLinkSession
 
-    skip_before_action :verify_authenticity_token, only: :google_oauth2
+    skip_before_action :verify_authenticity_token, only: %i[google_oauth2 google_calendar]
 
     def google_oauth2
       if user_signed_in?
@@ -29,6 +29,24 @@ module Users
 
       Rails.logger.info("[google_oauth] failure error_key=#{result.error_key}")
       redirect_to new_user_session_path, alert: t("devise.omniauth_callbacks.#{result.error_key}")
+    end
+
+    def google_calendar
+      unless user_signed_in?
+        redirect_to new_user_session_path, alert: t("devise.omniauth_callbacks.failure")
+        return
+      end
+
+      result = Users::GoogleCalendarAuthorizer.call(user: current_user, auth: request.env["omniauth.auth"])
+
+      if result.success?
+        redirect_to edit_user_registration_path, notice: t("devise.registrations.edit.calendar_authorized")
+        return
+      end
+
+      Rails.logger.info("[google_calendar] authorize_failed user_id=#{current_user.id} error_key=#{result.error_key}")
+      redirect_to edit_user_registration_path,
+                  alert: t("devise.registrations.edit.calendar_errors.#{result.error_key}")
     end
 
     def failure

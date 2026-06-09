@@ -2,14 +2,14 @@
 
 **Nº:** 02  
 **Arquivo:** `02-cancancan-authorization/README.md`  
-**Status:** em progresso  
+**Status:** completo  
 **Prioridade:** P1  
 **Depende de:** [01 — MVP Produto](../01-mvp-product.md)  
-**Branch:** `feature/cancancan-authorization` _(Fases A–D em `main`; Fase E em andamento)_
+**Branch:** `feature/cancancan-authorization` _(Fases A–D em `main`; Fase E completa)_
 
 Plano para substituir checagens manuais (`current_user.events`) por **CanCanCan**, garantindo que convidados e participantes vejam apenas o que lhes cabe.
 
-> **Progresso:** Fases A–D entregues (Organizer + Guest + Invitee logado). Fase E (hardening contínuo) parcial — `can?` nas views de evento.  
+> **Progresso:** Fases A–E entregues (Organizer + Guest + Invitee logado + hardening).  
 > **Referência:** [ADR 0010](../../adr/0010-cancancan-authorization.md)
 
 ---

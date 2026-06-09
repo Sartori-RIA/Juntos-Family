@@ -16,6 +16,7 @@ class UserGoogleIdentitiesController < ApplicationController
       return
     end
 
+    current_user.google_calendar_credential&.destroy!
     identity.destroy!
     redirect_to edit_user_registration_path, notice: t(".unlinked")
   end

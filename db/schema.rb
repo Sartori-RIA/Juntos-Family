@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_09_143800) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_09_160000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -123,15 +123,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_09_143800) do
   end
 
   create_table "events", force: :cascade do |t|
+    t.boolean "create_google_meet", default: false, null: false
     t.datetime "created_at", null: false
     t.text "description"
     t.date "event_on"
+    t.string "google_calendar_event_id"
+    t.boolean "meet_auto_created", default: false, null: false
     t.string "meeting_url"
     t.boolean "remote", default: false, null: false
     t.string "title", null: false
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.index ["user_id"], name: "index_events_on_user_id"
+  end
+
+  create_table "google_calendar_credentials", force: :cascade do |t|
+    t.text "access_token", null: false
+    t.datetime "created_at", null: false
+    t.datetime "expires_at"
+    t.text "refresh_token"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["user_id"], name: "index_google_calendar_credentials_on_user_id", unique: true
   end
 
   create_table "participants", force: :cascade do |t|
@@ -171,7 +184,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_09_143800) do
     t.string "provider", null: false
     t.string "uid", null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
+    t.integer "user_id", null: false
     t.index ["provider", "uid"], name: "index_user_identities_on_provider_and_uid", unique: true
     t.index ["user_id", "provider"], name: "index_user_identities_on_user_id_and_provider", unique: true
     t.index ["user_id"], name: "index_user_identities_on_user_id"
@@ -222,6 +235,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_09_143800) do
   add_foreign_key "draw_exclusions", "participants", column: "to_participant_id"
   add_foreign_key "draws", "events"
   add_foreign_key "events", "users"
+  add_foreign_key "google_calendar_credentials", "users"
   add_foreign_key "participants", "events"
   add_foreign_key "participants", "users"
   add_foreign_key "platform_events", "users"

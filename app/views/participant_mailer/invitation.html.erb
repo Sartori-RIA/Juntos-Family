@@ -3,7 +3,8 @@
 <p><%= t(".body", name: @participant.name) %></p>
 
 <% if @event.online_meeting? %>
-  <p><%= t("participant_mailer.shared.meeting_label") %> <%= link_to @event.meeting_url, @event.meeting_url %></p>
+  <% meeting_label = @event.meet_auto_created? ? t("participant_mailer.shared.meeting_auto_created") : t("participant_mailer.shared.meeting_label") %>
+  <p><%= meeting_label %> <%= link_to @event.meeting_url, @event.meeting_url %></p>
 <% end %>
 
 <p>

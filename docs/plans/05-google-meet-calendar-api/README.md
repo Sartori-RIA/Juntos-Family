@@ -2,7 +2,7 @@
 
 **Nº:** 05  
 **Arquivo:** `05-google-meet-calendar-api/README.md`  
-**Status:** aguardando  
+**Status:** completo  
 **Prioridade:** P2  
 **Depende de:** [03 — Meet manual](../03-landing-google-meet.md), [04 — Vinculação Google](../04-google-account-linking/README.md)  
 **Branch:** `feature/google-meet-calendar`  
@@ -11,7 +11,7 @@
 Meet automático para eventos remotos; fallback manual (3a) permanece.
 
 > **Console Google:** APIs Meet e Calendar habilitadas  
-> **ADR:** [0012](../../adr/0012-google-calendar-oauth-tokens.md) _(a redigir em 05a)_
+> **ADR:** [0012](../../adr/0012-google-calendar-oauth-tokens.md)
 
 ---
 
@@ -40,10 +40,10 @@ Organizador com Google + Calendar autorizado marca evento remoto → app gera li
 
 | Nº | Entrega | Status |
 |----|---------|--------|
-| [05a](./05a-calendar-tokens-adr.md) | ADR 0012 + migrations tokens | aguardando |
-| [05b](./05b-calendar-oauth.md) | OAuth incremental Calendar | aguardando |
-| [05c](./05c-meet-create-on-event.md) | Criar Meet no save | aguardando |
-| [05d](./05d-meet-calendar-lifecycle.md) | Update/delete + mailers | aguardando |
+| [05a](./05a-calendar-tokens-adr.md) | ADR 0012 + migrations tokens | completo |
+| [05b](./05b-calendar-oauth.md) | OAuth incremental Calendar | completo |
+| [05c](./05c-meet-create-on-event.md) | Criar Meet no save | completo |
+| [05d](./05d-meet-calendar-lifecycle.md) | Update/delete + mailers | completo |
 
 **Ordem:** 05a → 05b → 05c → 05d
 
@@ -58,10 +58,10 @@ Organizador com Google + Calendar autorizado marca evento remoto → app gera li
 
 ## Definição de pronto (épico)
 
-- [ ] ADR 0012 aceito
-- [ ] Sub-planos 05a–05d completos
-- [ ] Fallback manual intacto
-- [ ] Specs service + request + job verdes
+- [x] ADR 0012 aceito
+- [x] Sub-planos 05a–05d completos
+- [x] Fallback manual intacto
+- [x] Specs service + request + job verdes
 
 ---
 

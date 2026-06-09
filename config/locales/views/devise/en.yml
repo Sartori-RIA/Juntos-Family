@@ -57,6 +57,12 @@ en:
           email_mismatch: Google email must match your account email.
           already_linked: Your account is already linked to Google.
           uid_taken: This Google account is already linked to another user.
+        calendar_authorized: Google Calendar authorized successfully.
+        calendar_errors:
+          not_linked: Link your Google account before authorizing Calendar.
+          email_not_verified: Verify your email with Google before authorizing Calendar.
+          missing_email: Google did not return an email address.
+          email_mismatch: Google email must match your account email.
         connected_accounts:
           title: Connected accounts
           hint: Sign in with password or Google using the same email.
@@ -65,6 +71,12 @@ en:
           unlink: Unlink
           unlink_confirm: Unlink Google from this account?
           oauth_only_unlink: Set a password below before unlinking Google.
+          calendar_title: Google Calendar
+          calendar_hint: Required to auto-create Meet links for remote events.
+          calendar_authorized: Calendar authorized
+          calendar_authorize: Authorize Calendar
+          calendar_revoke: Revoke Calendar
+          calendar_revoke_confirm: Revoke Google Calendar access?
     passwords:
       new:
         title: Reset password

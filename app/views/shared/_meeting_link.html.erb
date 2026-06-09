@@ -1,5 +1,12 @@
 <% if event.online_meeting? %>
-  <div class="<%= local_assigns.fetch(:wrapper_class, "mt-4") %>">
+  <div class="<%= local_assigns.fetch(:wrapper_class, "mt-4") %> space-y-2">
+    <% if event.meet_auto_created? %>
+      <p class="inline-flex items-center gap-1.5 text-xs font-medium text-green-800">
+        <%= fa_icon "circle-check", size: :xs %>
+        <%= t("events.meeting.auto_created") %>
+      </p>
+    <% end %>
+
     <%= link_to event.meeting_url,
           target: "_blank",
           rel: "noopener noreferrer",

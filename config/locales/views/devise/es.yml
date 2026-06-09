@@ -57,6 +57,12 @@ es:
           email_mismatch: El correo de Google debe coincidir con el de tu cuenta.
           already_linked: Tu cuenta ya está vinculada a Google.
           uid_taken: Esta cuenta de Google ya está vinculada a otro usuario.
+        calendar_authorized: Google Calendar autorizado con éxito.
+        calendar_errors:
+          not_linked: Vincula tu cuenta Google antes de autorizar Calendar.
+          email_not_verified: Confirma tu correo en Google antes de autorizar Calendar.
+          missing_email: Google no devolvió un correo.
+          email_mismatch: El correo de Google debe coincidir con el de tu cuenta.
         connected_accounts:
           title: Cuentas conectadas
           hint: Entra con contraseña o Google usando el mismo correo.
@@ -65,6 +71,12 @@ es:
           unlink: Desvincular
           unlink_confirm: ¿Desvincular Google de esta cuenta?
           oauth_only_unlink: Define una contraseña abajo antes de desvincular Google.
+          calendar_title: Google Calendar
+          calendar_hint: Necesario para generar enlaces Meet automáticamente en eventos remotos.
+          calendar_authorized: Calendar autorizado
+          calendar_authorize: Autorizar Calendar
+          calendar_revoke: Revocar Calendar
+          calendar_revoke_confirm: ¿Revocar acceso a Google Calendar?
     passwords:
       new:
         title: Recuperar contraseña

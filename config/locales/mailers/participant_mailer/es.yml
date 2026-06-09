@@ -2,6 +2,7 @@ es:
   participant_mailer:
     shared:
       meeting_label: "Encuentro online:"
+      meeting_auto_created: "Sala creada automáticamente por Google:"
     invitation:
       subject: "Invitación: %{event}"
       heading: "Fuiste invitado a %{event}"

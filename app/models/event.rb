@@ -9,10 +9,10 @@ class Event < ApplicationRecord
 
   validates :title, presence: true
   validates :event_on, presence: true
-  validates :meeting_url, presence: true, if: :remote?
   validate :meeting_url_must_be_safe, if: -> { remote? && meeting_url.present? }
+  validate :calendar_required_for_google_meet, if: :create_google_meet?
 
-  before_validation :clear_meeting_url_unless_remote
+  before_validation :clear_remote_fields_unless_remote
 
   def drawn?
     draw&.completed?
@@ -50,10 +50,23 @@ class Event < ApplicationRecord
     remote? && meeting_url.present?
   end
 
+  def needs_google_meet_creation?
+    remote? && create_google_meet? && meeting_url.blank? && google_calendar_event_id.blank?
+  end
+
   private
 
-  def clear_meeting_url_unless_remote
-    self.meeting_url = nil unless remote?
+  def clear_remote_fields_unless_remote
+    return if remote?
+
+    self.meeting_url = nil
+    self.create_google_meet = false
+  end
+
+  def calendar_required_for_google_meet
+    return if user&.google_calendar_authorized?
+
+    errors.add(:create_google_meet, :calendar_not_authorized)
   end
 
   def meeting_url_must_be_safe

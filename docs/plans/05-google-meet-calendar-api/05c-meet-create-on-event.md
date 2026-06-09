@@ -2,7 +2,7 @@
 
 **Nº:** 05c  
 **Épico:** [05 — Meet Calendar API](./README.md)  
-**Status:** aguardando  
+**Status:** completo  
 **Prioridade:** P2  
 **Depende de:** [05b — OAuth Calendar](./05b-calendar-oauth.md)  
 **Branch:** `feature/google-meet-calendar`
@@ -27,13 +27,12 @@ Evento remoto **não** implica Meet automático. O organizador decide explicitam
 
 ## Tarefas
 
-- [ ] Migration: `events.create_google_meet` boolean, default `false`, null: false
-- [ ] Gem ou HTTP client Calendar v3
-- [ ] `app/services/google_calendar/` — `client`, `token_refresher`, `create_event_with_meet`
-- [ ] Toggle “Usar Google Meet” no form (só se `remote` + Calendar OK); hint quando desligado: colar link manual ou deixar em branco
-- [ ] Job `CreateMeetLinkJob` (Solid Queue) se API lenta — dispara só com toggle on
-- [ ] Falha API → flash warning; save do evento não bloqueia; fallback manual
-- [ ] Specs WebMock/VCR: remoto sem toggle não chama Calendar; toggle on gera Meet
+- [x] Migration: `events.create_google_meet` boolean, default `false`, null: false
+- [x] Gem `google-apis-calendar_v3`
+- [x] `app/services/google_calendar/` — `client`, `token_refresher`, `create_event_with_meet`, `sync`
+- [x] Toggle “Usar Google Meet” no form (só se `remote` + Calendar OK)
+- [x] Falha API → flash warning; save do evento não bloqueia; fallback manual
+- [x] Specs: remoto sem toggle não chama Calendar; toggle on gera Meet
 
 **Aceite:** com toggle ligado, `meeting_url` válido `meet.google.com` sem input manual; com toggle desligado, nenhuma chamada à Calendar API.
 

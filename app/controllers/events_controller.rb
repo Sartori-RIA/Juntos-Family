@@ -23,7 +23,7 @@ class EventsController < ApplicationController
 
     if @event.save
       PlatformAnalytics.track("event.created", user: current_user, request: request, event_id: @event.id)
-      redirect_to @event, notice: t(".created")
+      redirect_after_save(@event, notice: t(".created"))
     else
       render :new, status: :unprocessable_content
     end
@@ -34,13 +34,14 @@ class EventsController < ApplicationController
 
   def update
     if @event.update(event_params)
-      redirect_to @event, notice: t(".updated")
+      redirect_after_save(@event, notice: t(".updated"))
     else
       render :edit, status: :unprocessable_content
     end
   end
 
   def destroy
+    GoogleCalendar::Sync.before_destroy!(@event)
     @event.destroy!
     redirect_to events_path, notice: t(".destroyed")
   end
@@ -48,6 +49,16 @@ class EventsController < ApplicationController
   private
 
   def event_params
-    params.require(:event).permit(:title, :description, :event_on, :cover, :remote, :meeting_url)
+    params.require(:event).permit(:title, :description, :event_on, :cover, :remote, :meeting_url, :create_google_meet)
+  end
+
+  def redirect_after_save(event, notice:)
+    sync_result = GoogleCalendar::Sync.after_save!(event)
+
+    if sync_result.failure?
+      redirect_to event, alert: t(".meet_sync_failed")
+    else
+      redirect_to event, notice: notice
+    end
   end
 end

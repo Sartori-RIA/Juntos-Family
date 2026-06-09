@@ -6,12 +6,13 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable,
          :omniauthable, :argon2,
-         omniauth_providers: [ :google_oauth2 ],
+         omniauth_providers: [ :google_oauth2, :google_calendar ],
          argon2_options: DEVISE_ARGON2_OPTIONS
 
   has_many :events, dependent: :destroy
   has_many :participants, dependent: :nullify
   has_many :user_identities, dependent: :destroy
+  has_one :google_calendar_credential, dependent: :destroy
 
   def google_identity
     user_identities.find_by(provider: UserIdentity::GOOGLE_PROVIDER)
@@ -19,6 +20,10 @@ class User < ApplicationRecord
 
   def google_linked?
     google_identity.present?
+  end
+
+  def google_calendar_authorized?
+    google_linked? && google_calendar_credential.present?
   end
 
   def invite_participations

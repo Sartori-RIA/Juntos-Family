@@ -35,6 +35,7 @@
 | [0009](adr/0009-devise-argon2-authentication.md) | Devise + devise-argon2 | Aceito |
 | [0010](adr/0010-cancancan-authorization.md) | Autorização CanCanCan | Aceito |
 | [0011](adr/0011-google-oauth-sign-in.md) | Login com Google (OAuth 2.0) | Aceito |
+| [0012](adr/0012-google-calendar-oauth-tokens.md) | Tokens OAuth Google Calendar (Meet) | Aceito |
 
 ### Monetização (pós-validação)
 

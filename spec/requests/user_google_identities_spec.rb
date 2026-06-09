@@ -22,11 +22,13 @@ RSpec.describe "User Google identities", type: :request do
     it "removes Google identity when user has a password" do
       user = create(:user)
       create(:user_identity, user: user, uid: "linked-uid")
+      create(:google_calendar_credential, user: user)
       sign_in user
 
       expect {
         delete user_google_identity_path
       }.to change(UserIdentity, :count).by(-1)
+        .and change(GoogleCalendarCredential, :count).by(-1)
 
       expect(response).to redirect_to(edit_user_registration_path)
       expect(flash[:notice]).to eq(I18n.t("user_google_identities.destroy.unlinked"))

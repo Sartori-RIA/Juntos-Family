@@ -34,6 +34,7 @@ es:
       remote_badge: Encuentro online
     meeting:
       join: Entrar a la videoconferencia
+      auto_created: Enlace creado automáticamente por Google
     status_banner:
       needs_participants: Añade al menos 2 participantes elegibles para habilitar el sorteo.
       pending_rsvps:
@@ -54,11 +55,16 @@ es:
       remote_hint: Marca si el encuentro será online.
       meeting_url_label: Enlace de videoconferencia
       meeting_url_hint: Google Meet, Zoom o Microsoft Teams (HTTPS).
+      create_google_meet_label: Usar Google Meet
+      create_google_meet_hint: Genera un enlace Meet en tu Google Calendar (opt-in).
+      calendar_not_authorized: Autoriza Google Calendar en Mi cuenta para crear Meet automáticamente, o pega un enlace manual abajo.
       cancel: Cancelar
     create:
       created: Evento creado con éxito.
+      meet_sync_failed: Evento guardado, pero no se pudo crear el enlace de Meet. Pega un enlace manualmente.
     update:
       updated: Evento actualizado con éxito.
+      meet_sync_failed: Evento guardado, pero no se pudo sincronizar Meet con Google Calendar.
     destroy:
       destroyed: Evento eliminado.
     participants:

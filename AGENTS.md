@@ -15,6 +15,7 @@ Instruções para agentes de IA. **Documentação em português; código em ingl
 | Uploads | **Active Storage** |
 | Autorização | **CanCanCan** — Organizer + Guest (token) + Invitee (logado) |
 | Login social | **Google OAuth** — `omniauth-google-oauth2`, `user_identities` ([ADR 0011](docs/adr/0011-google-oauth-sign-in.md)) |
+| Meet automático | **Google Calendar API** — tokens criptografados, toggle opt-in ([ADR 0012](docs/adr/0012-google-calendar-oauth-tokens.md)) |
 | Rate limit | **Rack::Attack** — login, convites, wishlist |
 | Error monitoring | **Sentry** (`sentry-ruby`, `sentry-rails`) — produção com `SENTRY_DSN` |
 
@@ -38,7 +39,7 @@ Plataforma para eventos privados e amigo secreto — social, mobile-first.
 
 1. [`docs/README.md`](docs/README.md)
 2. ADRs **0005–0008**
-3. Planos: [`docs/plans/README.md`](docs/plans/README.md) · backlog: [`99-backlog.md`](docs/plans/99-backlog.md) · ativo: [`09a`](docs/plans/09-wishlist-flexibility/09a-optional-url-store-items.md) · próximo: [`05a`](docs/plans/05-google-meet-calendar-api/05a-calendar-tokens-adr.md)
+3. Planos: [`docs/plans/README.md`](docs/plans/README.md) · backlog: [`99-backlog.md`](docs/plans/99-backlog.md) · ativo: [`09a`](docs/plans/09-wishlist-flexibility/09a-optional-url-store-items.md)
 
 ## Comandos
 
