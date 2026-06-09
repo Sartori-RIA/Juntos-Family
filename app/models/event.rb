@@ -13,6 +13,7 @@ class Event < ApplicationRecord
             numericality: { greater_than_or_equal_to: 0, allow_nil: true }
   validate :meeting_url_must_be_safe, if: -> { remote? && meeting_url.present? }
   validate :calendar_required_for_google_meet, if: :create_google_meet?
+  validate :cover_must_be_valid, if: :cover_upload_pending?
 
   before_validation :clear_remote_fields_unless_remote
 
@@ -76,5 +77,17 @@ class Event < ApplicationRecord
     return if validator.valid?
 
     errors.add(:meeting_url, I18n.t("activerecord.errors.models.event.attributes.meeting_url.#{validator.error_key}"))
+  end
+
+  def cover_upload_pending?
+    attachment_changes.present? && attachment_changes["cover"].present?
+  end
+
+  def cover_must_be_valid
+    validator = Events::CoverAttachmentValidator.new(cover)
+    return if validator.valid?
+
+    attachment_changes.delete("cover")
+    errors.add(:cover, I18n.t("activerecord.errors.models.event.attributes.cover.#{validator.error_key}"))
   end
 end

@@ -1,4 +1,4 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: -> { I18n.t("mailers.application.from") }
+  default from: -> { ENV["MAIL_FROM"].presence || I18n.t("mailers.application.from") }
   layout "mailer"
 end

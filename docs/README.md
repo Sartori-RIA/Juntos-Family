@@ -63,6 +63,7 @@
 - [Stack preferences](guidelines/stack-preferences.md) — Argon2, RSpec, Active Storage
 - [Estrutura I18n](guidelines/i18n-structure.md)
 - [Segurança de URLs na wishlist](guidelines/wishlist-url-security.md)
+- [Deploy Railway](guidelines/deploy-railway.md)
 
 ## Planos
 

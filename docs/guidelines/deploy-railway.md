@@ -1,0 +1,147 @@
+# Deploy no Railway
+
+Guia para subir o Juntos Family no [Railway](https://railway.com) com Dockerfile + Postgres.
+
+Alternativa VPS: [Deploy Kamal](../../AGENTS.md#deploy-kamal--postgres) em `AGENTS.md`.
+
+## Pré-requisitos
+
+- Conta Railway
+- Repositório conectado ao GitHub
+- `config/master.key` local (para `RAILS_MASTER_KEY`)
+
+## 1. Serviços
+
+1. **Web** — deploy a partir do repo (Railway detecta `railway.toml` + `Dockerfile`)
+2. **Postgres** — plugin Railway; vincule ao serviço web (Railway injeta `DATABASE_URL`)
+
+## 2. Armazenamento de arquivos
+
+### Opção A — S3 (recomendado para capas de evento)
+
+Com S3, as capas **não** dependem do volume local. Solid Cache, Solid Queue e Solid Cable continuam em `storage/` — o volume abaixo ainda é necessário para jobs/cache.
+
+| Variável | Descrição |
+|----------|-----------|
+| `ACTIVE_STORAGE_SERVICE` | `amazon` |
+| `AWS_ACCESS_KEY_ID` | IAM access key |
+| `AWS_SECRET_ACCESS_KEY` | IAM secret |
+| `AWS_REGION` | Ex.: `sa-east-1` (default) |
+| `AWS_BUCKET` | Nome do bucket |
+| `AWS_ENDPOINT` | Opcional — S3-compatible (R2, MinIO) |
+| `AWS_S3_FORCE_PATH_STYLE` | `true` se o provider exigir path-style |
+
+**IAM mínimo:** `s3:PutObject`, `s3:GetObject`, `s3:DeleteObject` no bucket (capas + variants).
+
+**CORS no bucket** (se servir URLs diretas no browser): permitir GET do domínio do app.
+
+### Opção B — Disco local (volume)
+
+Solid Cache, Solid Queue, Solid Cable e Active Storage (sem S3) usam arquivos em `storage/`.
+
+No dashboard Railway (não há suporte em Config as Code):
+
+1. Serviço web → **Volumes** → Add Volume
+2. Mount path: **`/rails/storage`**
+
+Sem volume, jobs enfileirados se perdem a cada redeploy. Com `ACTIVE_STORAGE_SERVICE=amazon`, capas ficam no S3 mesmo sem depender do volume.
+
+## 3. Variáveis de ambiente
+
+### Obrigatórias
+
+| Variável | Descrição |
+|----------|-----------|
+| `RAILS_MASTER_KEY` | Conteúdo de `config/master.key` |
+| `DATABASE_URL` | Injetada ao vincular Postgres (ou use `DB_*` como no Kamal) |
+| `ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY` | `bin/rails db:encryption:init` |
+| `ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY` | Idem |
+| `ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT` | Idem |
+| `SOLID_QUEUE_IN_PUMA` | `true` |
+
+### URL pública
+
+| Variável | Descrição |
+|----------|-----------|
+| `APP_HOST` | Domínio customizado (opcional se usar `*.up.railway.app`) |
+| `RAILWAY_PUBLIC_DOMAIN` | Preenchida automaticamente pelo Railway |
+
+Links de convite e e-mail usam `APP_HOST` ou `RAILWAY_PUBLIC_DOMAIN`.
+
+### E-mail transacional (Resend)
+
+Convites e notificações de sorteio usam [Resend](https://resend.com) via SMTP.
+
+**1. Resend — domínio e API key**
+
+1. Crie conta no Resend
+2. **Domains** → adicione seu domínio → configure os registros DNS (SPF, DKIM)
+3. **API Keys** → crie uma key (`re_...`)
+
+**2. Variáveis no Railway**
+
+| Variável | Descrição |
+|----------|-----------|
+| `RESEND_API_KEY` | API key do Resend (`re_...`) |
+| `MAIL_FROM` | Remetente com domínio verificado, ex.: `Juntos <noreply@seudominio.com>` |
+
+O app configura automaticamente `smtp.resend.com:587` quando `RESEND_API_KEY` está definida (`lib/juntos/mail_delivery.rb`).
+
+Se `MAIL_FROM` não for definido, usa o default i18n (`noreply@juntos.app`) — **só funciona se esse domínio estiver verificado no Resend**.
+
+**Alternativa:** SMTP genérico via `SMTP_ADDRESS`, `SMTP_USERNAME`, `SMTP_PASSWORD` (tem prioridade sobre Resend).
+
+### Opcionais
+
+| Variável | Uso |
+|----------|-----|
+| `GOOGLE_OAUTH_CLIENT_ID` / `GOOGLE_OAUTH_CLIENT_SECRET` | Login Google + Meet |
+| `SENTRY_DSN` | Monitoramento de erros |
+| `ADMIN_ALERT_EMAIL` | Alerta de queda de DAU |
+| `ARGON2_SECRET_KEY` | Pepper extra para senhas |
+
+Referência completa: [`.env.example`](../../.env.example).
+
+## 4. Google OAuth (produção)
+
+No Google Cloud Console, cadastre:
+
+- `https://<seu-dominio>/users/auth/google_oauth2/callback`
+- `https://<seu-dominio>/users/auth/google_calendar/callback`
+
+JavaScript origins: `https://<seu-dominio>`
+
+Ver [ADR 0011](../adr/0011-google-oauth-sign-in.md).
+
+## 5. Deploy
+
+1. Push na branch conectada ao Railway
+2. O entrypoint roda `db:prepare` antes do boot (Postgres + SQLite auxiliares)
+3. Health check: `GET /up` (configurado em `railway.toml`)
+
+## 6. Pós-deploy
+
+**Admin:** no console Rails:
+
+```ruby
+User.find_by!(email: "seu@email.com").update!(admin: true)
+```
+
+Acesse `/admin`.
+
+## Troubleshooting
+
+| Sintoma | Causa provável |
+|---------|----------------|
+| Boot falha com encryption | Faltam `ACTIVE_RECORD_ENCRYPTION_*` |
+| `Blocked host` | Defina `APP_HOST` ou use domínio `*.up.railway.app` |
+| E-mails não saem | `RESEND_API_KEY` + `MAIL_FROM` com domínio verificado no Resend |
+| Jobs perdidos após redeploy | Volume em `/rails/storage` ausente |
+| OAuth redirect mismatch | URIs no Google Console não batem com `APP_HOST` |
+
+## Arquivos relacionados
+
+- [`railway.toml`](../../railway.toml) — build, health check, start command
+- [`Dockerfile`](../../Dockerfile) — imagem de produção
+- [`config/database.yml`](../../config/database.yml) — `DATABASE_URL` ou `DB_*`
+- [`config/initializers/mail_delivery.rb`](../../config/initializers/mail_delivery.rb) — Resend / SMTP
