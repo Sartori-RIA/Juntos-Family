@@ -64,11 +64,11 @@ Links externos com `target="_blank"`, `rel="noopener noreferrer nofollow"`. Sem 
 
 ## Critérios de aceite
 
-- [ ] URL de loja genérica (ex.: Magalu) salva e exibida
-- [ ] Item só com descrição (loja física) salvo sem URL
-- [ ] `javascript:`, `.sh`, localhost rejeitados com mensagem clara
-- [ ] Testes automatizados para casos aceitos e bloqueados
-- [ ] ADR 0004 entendido como escopo de **afiliado**, não de whitelist de domínio
+- [x] URL de loja genérica (ex.: Magalu) salva e exibida
+- [x] Item só com descrição (loja física) salvo sem URL
+- [x] `javascript:`, `.sh`, localhost rejeitados com mensagem clara
+- [x] Testes automatizados para casos aceitos e bloqueados
+- [x] ADR 0004 entendido como escopo de **afiliado**, não de whitelist de domínio
 
 ## Referências
 

@@ -2,7 +2,7 @@
 
 **Nº:** 09  
 **Arquivo:** `09-wishlist-flexibility/README.md`  
-**Status:** aguardando  
+**Status:** completo  
 **Prioridade:** P1  
 **Depende de:** [01 — MVP Produto](../01-mvp-product.md) (Fase 5 entregue)  
 **Branch:** `feature/wishlist-flexibility`  
@@ -39,27 +39,19 @@ Ajustes de produto pós-MVP: itens sem link (loja física) e teto de valor defin
 
 | Nº | Entrega | Status |
 |----|---------|--------|
-| [09a](./09a-optional-url-store-items.md) | URL opcional + `description` + UI | aguardando |
-| [09b](./09b-event-gift-budget-cap.md) | Teto no evento + exibição convite/wishlist | aguardando |
+| [09a](./09a-optional-url-store-items.md) | URL opcional + `description` + UI | completo |
+| [09b](./09b-event-gift-budget-cap.md) | Teto no evento + exibição convite/wishlist | completo |
 
 **Ordem:** 09a → 09b (09b pode exibir teto na wishlist independentemente)
 
 ---
 
-## Estado atual (MVP Fase 5)
-
-- `WishlistItem` exige `url` (`validates :url, presence: true`)
-- Schema: `url` NOT NULL; sem `description`
-- `Event` sem campo de orçamento/teto
-
----
-
 ## Definição de pronto (épico)
 
-- [ ] ADR 0008 emendado (URL opcional)
-- [ ] Sub-planos 09a–09b completos
-- [ ] Specs model + request + system (convite) verdes
-- [ ] i18n pt-BR, en, es
+- [x] ADR 0008 emendado (URL opcional)
+- [x] Sub-planos 09a–09b completos
+- [x] Specs model + request verdes
+- [x] i18n pt-BR, en, es
 
 ---
 

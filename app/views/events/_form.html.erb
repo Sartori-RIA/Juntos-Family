@@ -36,6 +36,11 @@
     </div>
   </div>
 
+  <%= f.input :gift_budget_max,
+        label: t(".gift_budget_max_label"),
+        hint: t(".gift_budget_max_hint"),
+        input_html: { step: 0.01, min: 0 } %>
+
   <%= f.input :cover, as: :file, input_html: { accept: "image/*", class: SimpleFormJuntos::FILE } %>
   <% if event.cover.attached? %>
     <p class="text-xs text-stone-500"><%= t(".current_cover") %></p>

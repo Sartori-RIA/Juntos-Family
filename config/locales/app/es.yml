@@ -1,4 +1,8 @@
 es:
+  locales:
+    "pt-BR": Portugués (Brasil)
+    en: Inglés
+    es: Español
   app:
     name: Juntos
     tagline: Juntos, incluso a distancia

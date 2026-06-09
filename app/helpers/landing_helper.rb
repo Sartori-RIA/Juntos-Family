@@ -27,7 +27,7 @@ module LandingHelper
     I18n.available_locales.map do |locale|
       {
         locale: locale,
-        label: t("landing.footer.locales.#{locale.to_s.tr('-', '_')}"),
+        label: locale_name(locale),
         url: root_url(locale: locale),
         current: I18n.locale == locale
       }

@@ -17,6 +17,30 @@ RSpec.describe "InviteWishlistItems", type: :request do
       expect(response).to redirect_to(invite_path(participant.invite_token))
     end
 
+    it "adds an item with description only" do
+      expect {
+        post invite_wishlist_items_path(participant.invite_token), params: {
+          wishlist_item: {
+            description: "Camiseta regata — loja Descontão, tamanho M"
+          }
+        }
+      }.to change(WishlistItem, :count).by(1)
+
+      item = WishlistItem.last
+      expect(item.url).to be_blank
+      expect(item.description).to include("Descontão")
+      expect(response).to redirect_to(invite_path(participant.invite_token))
+    end
+
+    it "rejects items without URL and description" do
+      post invite_wishlist_items_path(participant.invite_token), params: {
+        wishlist_item: { notes: "Só observação" }
+      }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(WishlistItem.count).to eq(0)
+    end
+
     it "rejects unsafe URLs" do
       post invite_wishlist_items_path(participant.invite_token), params: {
         wishlist_item: { url: "javascript:alert(1)" }
@@ -36,6 +60,17 @@ RSpec.describe "InviteWishlistItems", type: :request do
       }.to change(WishlistItem, :count).by(-1)
 
       expect(response).to redirect_to(invite_path(participant.invite_token))
+    end
+  end
+
+  describe "GET /invites/:token with gift budget" do
+    it "shows the budget banner when the event has a cap" do
+      participant.event.update!(gift_budget_max: 50)
+
+      get invite_path(participant.invite_token)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(I18n.t("invites.wishlist.budget_banner", amount: "R$ 50,00"))
     end
   end
 end

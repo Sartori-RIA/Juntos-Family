@@ -11,6 +11,7 @@ pt-BR:
         remote: Evento remoto
         meeting_url: Link da videoconferência
         create_google_meet: Usar Google Meet
+        gift_budget_max: Teto por presente
     errors:
       models:
         event:

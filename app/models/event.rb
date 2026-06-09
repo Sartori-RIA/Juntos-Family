@@ -9,6 +9,8 @@ class Event < ApplicationRecord
 
   validates :title, presence: true
   validates :event_on, presence: true
+  validates :gift_budget_max,
+            numericality: { greater_than_or_equal_to: 0, allow_nil: true }
   validate :meeting_url_must_be_safe, if: -> { remote? && meeting_url.present? }
   validate :calendar_required_for_google_meet, if: :create_google_meet?
 

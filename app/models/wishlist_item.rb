@@ -1,8 +1,12 @@
 class WishlistItem < ApplicationRecord
   belongs_to :wishlist
 
-  validates :url, presence: true
-  validate :url_must_be_safe
+  validates :description, presence: true, if: -> { url.blank? }
+  validate :url_must_be_safe, if: -> { url.present? }
+
+  def linked?
+    url.present?
+  end
 
   private
 

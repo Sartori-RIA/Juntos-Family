@@ -32,6 +32,7 @@ es:
       draw_unavailable: Añade participantes y espera RSVPs antes de sortear.
       draw_completed: Sorteo completado. Los participantes fueron notificados por email.
       remote_badge: Encuentro online
+      gift_budget: "Regalos hasta %{amount}"
     meeting:
       join: Entrar a la videoconferencia
       auto_created: Enlace creado automáticamente por Google
@@ -58,6 +59,8 @@ es:
       create_google_meet_label: Usar Google Meet
       create_google_meet_hint: Genera un enlace Meet en tu Google Calendar (opt-in).
       calendar_not_authorized: Autoriza Google Calendar en Mi cuenta para crear Meet automáticamente, o pega un enlace manual abajo.
+      gift_budget_max_label: Tope por regalo ($)
+      gift_budget_max_hint: Opcional — orienta a quien compra sin bloquear ítems por encima del tope.
       cancel: Cancelar
     create:
       created: Evento creado con éxito.

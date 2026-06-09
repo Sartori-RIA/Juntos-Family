@@ -22,7 +22,7 @@ pt-BR:
         title: Chega de grupos caóticos no WhatsApp
         before: Planilhas, prints, links perdidos e sorteios na mão de última hora. Organizar um amigo secreto ou uma celebração em família vira uma maratona de mensagens.
         solution_label: Com o Juntos
-        after: Convites por link, RSVP claro, wishlist com qualquer loja e sorteio automático respeitando as regras — tudo em um lugar, pensado para o celular.
+        after: Convites por link, RSVP claro, lista de desejos com qualquer loja e sorteio automático respeitando as regras — tudo em um lugar, pensado para o celular.
       steps:
         title: Como funciona
         subtitle: Quatro passos do convite ao presente certo.
@@ -37,7 +37,7 @@ pt-BR:
             description: Cada pessoa recebe um link único por e-mail.
           wishlist:
             icon: list
-            title: Monte a wishlist
+            title: Monte a lista de desejos
             description: Links de qualquer loja segura, com faixa de preço e observações.
           draw:
             icon: gift
@@ -67,10 +67,10 @@ pt-BR:
           links:
             icon: link
             title: Convites por link
-            description: Cada convidado acessa RSVP e wishlist com um link seguro e único.
+            description: Cada convidado acessa RSVP e lista de desejos com um link seguro e único.
           stores:
             icon: bag-shopping
-            title: Wishlist aberta
+            title: Lista de desejos aberta
             description: Cole links de qualquer loja HTTPS confiável — sem ficar preso a um marketplace.
       faq:
         title: Perguntas frequentes
@@ -83,7 +83,7 @@ pt-BR:
             answer: Sim. Cada participante vê apenas quem sorteou. O organizador não vê os pares — só quem confirmou ou recusou.
           account:
             question: Convidados precisam criar conta?
-            answer: Não. O link do convite basta para RSVP e wishlist. Quem quiser pode criar conta depois para ver todos os convites em um lugar.
+            answer: Não. O link do convite basta para RSVP e lista de desejos. Quem quiser pode criar conta depois para ver todos os convites em um lugar.
           languages:
             question: Quais idiomas estão disponíveis?
             answer: Português (Brasil), inglês e espanhol. Use o seletor no rodapé para trocar.

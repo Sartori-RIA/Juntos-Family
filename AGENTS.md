@@ -39,7 +39,7 @@ Plataforma para eventos privados e amigo secreto — social, mobile-first.
 
 1. [`docs/README.md`](docs/README.md)
 2. ADRs **0005–0008**
-3. Planos: [`docs/plans/README.md`](docs/plans/README.md) · backlog: [`99-backlog.md`](docs/plans/99-backlog.md) · ativo: [`09a`](docs/plans/09-wishlist-flexibility/09a-optional-url-store-items.md)
+3. Planos: [`docs/plans/README.md`](docs/plans/README.md) · backlog: [`99-backlog.md`](docs/plans/99-backlog.md) · próximo: [`06`](docs/plans/06-post-draw-rsvp-wishlist-notifications/README.md)
 
 ## Comandos
 
@@ -69,6 +69,8 @@ docker compose run --rm web bin/rails console
 
 Volumes: código em `/rails`; gems em `bundle`; dados Postgres em `postgres_data`.
 
+Postgres em estado parcial (seq órfã após `schema:load` interrompido): `bin/docker-db-reset` ou `docker compose down -v && docker compose up --build`.
+
 Local sem Docker continua com **SQLite** (`storage/*.sqlite3`).
 
 ### Email (dev — local ou Docker)
@@ -95,7 +97,7 @@ Redirect URI (dev): `http://localhost:3000/users/auth/google_oauth2/callback` �
 
 ## Fase atual
 
-MVP gratuito — Fases 1–7 **completo**. **Painel admin (07)** e **Google linking (04)** **completos**. CanCanCan (Fase E) **em progresso**. Próximo: wishlist flexível (09) ou Meet Calendar (05).
+MVP gratuito — Fases 1–7 **completo**. Épicos **02**, **04**, **05**, **07** e **09** completos. Próximo: [06 — pós-sorteio](docs/plans/06-post-draw-rsvp-wishlist-notifications/README.md) ou deploy MVP.
 
 Planos e status: [`docs/plans/README.md`](docs/plans/README.md)
 

@@ -50,11 +50,29 @@ class ApplicationController < ActionController::Base
 
   def set_locale
     if params[:locale].present?
-      matched = I18n.available_locales.find { |locale| locale.to_s.casecmp?(params[:locale].to_s.tr("_", "-")) }
+      matched = match_locale(params[:locale])
       session[:locale] = matched if matched
     end
 
-    I18n.locale = session[:locale] || I18n.default_locale
+    I18n.locale = resolve_locale
+  end
+
+  def match_locale(value)
+    I18n.available_locales.find { |locale| locale.to_s.casecmp?(value.to_s.tr("_", "-")) }
+  end
+
+  def resolve_locale
+    if params[:locale].present?
+      matched = match_locale(params[:locale])
+      return matched if matched
+    end
+
+    if user_signed_in?
+      user_locale = current_user.preferred_locale_symbol
+      return user_locale if user_locale
+    end
+
+    session[:locale] || I18n.default_locale
   end
 
   def authorization_denied_redirect_path

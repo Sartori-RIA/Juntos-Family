@@ -44,6 +44,6 @@ class InviteWishlistItemsController < ApplicationController
   end
 
   def item_params
-    params.require(:wishlist_item).permit(:url, :price_min, :price_max, :notes)
+    params.require(:wishlist_item).permit(:url, :description, :price_min, :price_max, :notes)
   end
 end

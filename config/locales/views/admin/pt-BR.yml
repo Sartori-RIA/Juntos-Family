@@ -26,12 +26,12 @@ pt-BR:
           events: Eventos criados
         funnel:
           title: Funil (30 dias)
-          hint: Contagens agregadas de convite → RSVP → sorteio → wishlist.
+          hint: Contagens agregadas de convite → RSVP → sorteio → lista de desejos.
           invite_sent: Convites enviados
           invite_opened: Convites abertos
           rsvp_updated: RSVPs atualizados
           draw_completed: Sorteios concluídos
-          wishlist_item_added: Itens na wishlist
+          wishlist_item_added: Itens na lista de desejos
         activity:
           title: Atividade (organizadores)
           hint: Baseado em last_seen_at — atualizado a cada ~15 min enquanto logado.
@@ -45,8 +45,8 @@ pt-BR:
           events_last_30_days: Eventos (30 dias)
           participants: Participantes
           draws_completed: Sorteios concluídos
-          wishlists: Wishlists
-          wishlist_items: Itens na wishlist
+          wishlists: Listas de desejos
+          wishlist_items: Itens na lista de desejos
     geography:
       show:
         title: Geografia e idioma

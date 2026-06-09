@@ -10,7 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_09_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_09_170000) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -127,6 +130,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_09_160000) do
     t.datetime "created_at", null: false
     t.text "description"
     t.date "event_on"
+    t.decimal "gift_budget_max", precision: 10, scale: 2
     t.string "google_calendar_event_id"
     t.boolean "meet_auto_created", default: false, null: false
     t.string "meeting_url"
@@ -209,11 +213,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_09_160000) do
 
   create_table "wishlist_items", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.string "description"
     t.text "notes"
     t.decimal "price_max", precision: 10, scale: 2
     t.decimal "price_min", precision: 10, scale: 2
     t.datetime "updated_at", null: false
-    t.string "url", null: false
+    t.string "url"
     t.integer "wishlist_id", null: false
     t.index ["wishlist_id"], name: "index_wishlist_items_on_wishlist_id"
   end

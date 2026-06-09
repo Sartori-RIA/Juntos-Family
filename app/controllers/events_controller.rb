@@ -49,7 +49,10 @@ class EventsController < ApplicationController
   private
 
   def event_params
-    params.require(:event).permit(:title, :description, :event_on, :cover, :remote, :meeting_url, :create_google_meet)
+    params.require(:event).permit(
+      :title, :description, :event_on, :cover, :remote, :meeting_url,
+      :create_google_meet, :gift_budget_max
+    )
   end
 
   def redirect_after_save(event, notice:)

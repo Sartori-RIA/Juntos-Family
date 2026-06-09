@@ -41,6 +41,12 @@ class User < ApplicationRecord
     admin
   end
 
+  def preferred_locale_symbol
+    return if preferred_locale.blank?
+
+    I18n.available_locales.find { |locale| locale.to_s.casecmp?(preferred_locale.to_s.tr("_", "-")) }
+  end
+
   def password_required?
     return false if oauth_only? && password.blank? && password_confirmation.blank?
     return true if password.present? || password_confirmation.present?

@@ -5,9 +5,36 @@ source "$(dirname "$0")/load-dotenv"
 
 bundle check || bundle install
 
+prepare_postgres_database() {
+  local env_name="${1:-development}"
+
+  if ! RAILS_ENV="$env_name" bin/rails db:create 2>/dev/null; then
+    echo "[docker-entrypoint-dev] Warning: db:create failed for RAILS_ENV=$env_name (may already exist)."
+  fi
+
+  if ! RAILS_ENV="$env_name" bin/rails db:migrate; then
+    cat <<'MSG'
+
+[docker-entrypoint-dev] db:migrate failed — Postgres may be in a partial/corrupt state
+(from an interrupted db:schema:load). Reset volumes and try again:
+
+  bin/docker-db-reset
+
+Or manually:
+
+  docker compose down -v && docker compose up --build
+
+MSG
+    exit 1
+  fi
+}
+
 if [ -n "${DB_HOST}" ]; then
-  bin/rails db:prepare
-  RAILS_ENV=test bin/rails db:prepare
+  prepare_postgres_database development
+
+  if [ "${DOCKER_PREPARE_TEST_DB:-1}" = "1" ]; then
+    prepare_postgres_database test
+  fi
 elif [ "${1}" = "bin/dev" ] || [ "${1}" = "bin/rails" ]; then
   bin/rails db:prepare
 fi

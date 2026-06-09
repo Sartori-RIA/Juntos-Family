@@ -1,0 +1,10 @@
+#!/bin/bash
+set -e
+
+cd "$(dirname "$0")/.."
+
+echo "Stopping containers and removing postgres_data (+ other compose volumes)..."
+docker compose down -v
+
+echo "Starting fresh stack..."
+docker compose up --build

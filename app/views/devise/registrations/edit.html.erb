@@ -23,7 +23,7 @@
           input_html: { maxlength: 2, class: "uppercase" } %>
     <%= f.input :preferred_locale,
           as: :select,
-          collection: I18n.available_locales.map { |locale| [t("locales.#{locale}", default: locale.to_s), locale.to_s] },
+          collection: I18n.available_locales.map { |locale| [ locale_name(locale), locale.to_s ] },
           include_blank: t("devise.registrations.edit.preferred_locale_blank"),
           label: t("devise.registrations.edit.preferred_locale"),
           required: false %>

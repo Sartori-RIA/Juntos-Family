@@ -144,6 +144,15 @@ docker compose run --rm web bundle exec rspec
 
 O `bin/load-dotenv` preserva variáveis do Compose (ex.: `MAILCATCHER_HOST=mailcatcher`) — não sobrescreve com `localhost` do `.env`.
 
+**Postgres corrompido** (`duplicate key … id_seq`, migrate falha após interrupção):
+
+```bash
+bin/docker-db-reset
+# equivalente: docker compose down -v && docker compose up --build
+```
+
+O entrypoint usa `db:migrate` (não `schema:load`) para evitar esse estado em setups novos. `DOCKER_PREPARE_TEST_DB=0` desliga a preparação do banco de teste no boot.
+
 ---
 
 ## Deploy (Kamal)

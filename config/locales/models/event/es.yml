@@ -11,6 +11,7 @@ es:
         remote: Evento remoto
         meeting_url: Enlace de videoconferencia
         create_google_meet: Usar Google Meet
+        gift_budget_max: Tope por regalo
     errors:
       models:
         event:

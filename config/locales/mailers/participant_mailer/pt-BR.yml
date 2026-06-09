@@ -6,7 +6,7 @@ pt-BR:
     invitation:
       subject: "Convite: %{event}"
       heading: "Você foi convidado para %{event}"
-      body: "Confirme sua presença e monte sua wishlist pelo link abaixo."
+      body: "Confirme sua presença e monte sua lista de desejos pelo link abaixo."
       cta: Ver convite
     draw_notification:
       subject: "Sorteio realizado: %{event}"

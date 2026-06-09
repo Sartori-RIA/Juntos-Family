@@ -11,6 +11,7 @@ en:
         remote: Remote event
         meeting_url: Video meeting link
         create_google_meet: Use Google Meet
+        gift_budget_max: Gift budget cap
     errors:
       models:
         event:

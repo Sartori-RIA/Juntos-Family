@@ -10,6 +10,7 @@ es:
         rsvp_status: Confirmación
       wishlist_item:
         url: Enlace
+        description: Descripción
         price_min: Precio mínimo
         price_max: Precio máximo
         notes: Notas
@@ -22,6 +23,8 @@ es:
               self_exclusion: Un participante no puede excluirse a sí mismo.
         wishlist_item:
           attributes:
+            description:
+              blank: Indica una descripción o un enlace.
             url:
               invalid: Enlace inválido. Usa una URL de tienda que comience con https://
               too_long: Enlace demasiado largo.

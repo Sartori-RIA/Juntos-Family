@@ -2,7 +2,7 @@ pt-BR:
   activerecord:
     models:
       participant: Participante
-      wishlist_item: Item da wishlist
+      wishlist_item: Item da lista de desejos
     attributes:
       participant:
         name: Nome
@@ -10,6 +10,7 @@ pt-BR:
         rsvp_status: Confirmação
       wishlist_item:
         url: Link
+        description: Descrição
         price_min: Preço mínimo
         price_max: Preço máximo
         notes: Observações
@@ -22,6 +23,8 @@ pt-BR:
               self_exclusion: Um participante não pode ser excluído de si mesmo.
         wishlist_item:
           attributes:
+            description:
+              blank: Informe uma descrição ou um link.
             url:
               invalid: Link inválido. Use um endereço de loja começando com https://
               too_long: Link muito longo.

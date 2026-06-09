@@ -32,6 +32,7 @@ en:
       draw_unavailable: Add participants and wait for RSVPs before drawing.
       draw_completed: Draw completed. Participants were notified by email.
       remote_badge: Online event
+      gift_budget: "Gifts up to %{amount}"
     meeting:
       join: Join video meeting
       auto_created: Link created automatically by Google
@@ -58,6 +59,8 @@ en:
       create_google_meet_label: Use Google Meet
       create_google_meet_hint: Creates a Meet link in your Google Calendar (opt-in).
       calendar_not_authorized: Authorize Google Calendar in My account to auto-create Meet, or paste a manual link below.
+      gift_budget_max_label: Gift budget cap ($)
+      gift_budget_max_hint: Optional — guides buyers without blocking items above the limit.
       cancel: Cancel
     create:
       created: Event created successfully.

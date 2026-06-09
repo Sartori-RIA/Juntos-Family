@@ -13,10 +13,14 @@ en:
       updated: Response saved.
     wishlist:
       title: Your wishlist
-      hint: Add store links with gift ideas.
+      hint: Add links or describe products from physical stores.
       empty: No items yet.
       add_item: Add item
       remove_item: Remove
       price_range: "Range: %{min} – %{max}"
+      description_placeholder: "E.g. Tank top — Descontão store, size M"
+      url_hint: Link optional — use description for physical stores.
+      budget_banner: "Gifts up to %{amount}"
+      over_budget: "Above the event budget (%{amount})"
       created: Item added.
       destroyed: Item removed.

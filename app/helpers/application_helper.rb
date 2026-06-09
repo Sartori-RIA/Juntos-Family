@@ -1,4 +1,5 @@
 module ApplicationHelper
+  include LocaleHelper
   def flash_classes(type)
     case type.to_s
     when "notice"

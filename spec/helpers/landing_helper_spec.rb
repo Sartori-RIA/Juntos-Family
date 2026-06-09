@@ -17,6 +17,7 @@ RSpec.describe LandingHelper, type: :helper do
         current = links.find { |link| link[:locale] == :en }
 
         expect(current[:current]).to be(true)
+        expect(current[:label]).to eq("English")
       end
     end
   end
