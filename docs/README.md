@@ -70,7 +70,7 @@
 | [**MVP Produto**](plans/mvp-product.md) | completo | eventos, sorteio, wishlist, emails |
 | [CanCanCan — autorização](plans/cancancan-authorization.md) | em progresso | Fase E — hardening |
 | [Notificações pós-sorteio](plans/post-draw-rsvp-wishlist-notifications.md) | aguardando | pós-MVP |
-| [Landing, Google Sign-In e Meet](plans/landing-google-meet.md) | aguardando | pós-validação |
+| [Landing, Google Sign-In e Meet](plans/landing-google-meet.md) | em progresso | Fase 1 — landing pública |
 | [Painel admin & analytics](plans/admin-analytics-dashboard.md) | aguardando | pós-validação |
 | [Wishlist com afiliados](plans/wishlist-affiliate-mvp.md) | aguardando | pós-validação |
 | [Backlog futuro](plans/future-enhancements.md) | aguardando | roadmap estendido |

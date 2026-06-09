@@ -7,6 +7,8 @@ class ApplicationController < ActionController::Base
 
   check_authorization unless: :authorization_exempt?
 
+  before_action :set_locale
+
   rescue_from CanCan::AccessDenied do
     redirect_to authorization_denied_redirect_path, alert: t("errors.authorization.denied")
   end
@@ -38,7 +40,16 @@ class ApplicationController < ActionController::Base
   private
 
   def authorization_exempt?
-    devise_controller? || controller_name.in?(%w[home errors])
+    devise_controller? || controller_name.in?(%w[landing errors])
+  end
+
+  def set_locale
+    if params[:locale].present?
+      matched = I18n.available_locales.find { |locale| locale.to_s.casecmp?(params[:locale].to_s.tr("_", "-")) }
+      session[:locale] = matched if matched
+    end
+
+    I18n.locale = session[:locale] || I18n.default_locale
   end
 
   def authorization_denied_redirect_path

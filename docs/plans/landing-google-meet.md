@@ -1,9 +1,10 @@
 # Plano — Landing page, Google Sign-In e Google Meet
 
-**Status:** aguardando  
+**Status:** em progresso  
 **Prioridade:** P2  
 **Depende de:** [MVP Produto](./mvp-product.md), deploy de validação  
-**Branch:** `feature/landing-google-meet`
+**Branch:** `feature/landing-google-meet`  
+**Progresso:** Fase 1 (landing) em implementação; Fases 2–3 aguardando
 
 Expansão de aquisição (marketing público), login social e suporte a eventos remotos com videoconferência.
 
@@ -49,6 +50,8 @@ Ordem sugerida: **1 → 2 → 3a → 3b**. Meet manual entrega valor rápido; AP
 ---
 
 ## Fase 1 — Landing page
+
+**Status da fase:** em progresso
 
 ### Objetivo
 
@@ -101,14 +104,20 @@ Copy de referência (pt-BR):
 ### Implementação técnica
 
 ```
-app/controllers/landing_controller.rb   # ou evoluir HomeController
+app/controllers/landing_controller.rb
 app/views/landing/show.html.erb
-app/views/layouts/landing.html.erb      # header mínimo, sem nav de app logado
+app/views/layouts/landing.html.erb
 app/helpers/landing_helper.rb
 ```
 
-- Layout `landing` sem sidebar de eventos; header com logo + Entrar + idioma
-- Specs: request spec (200, CTAs, redirect se logado); i18n keys presentes nos 3 locales
+- [x] Layout `landing` sem nav de app logado; header com logo + Entrar + cadastro
+- [x] Seções hero, problema/solução, como funciona, público, destaques, FAQ, CTA
+- [x] Redirect `/` → `events_path` se logado
+- [x] SEO: title, meta description, Open Graph, hreflang (pt-BR, en, es)
+- [x] i18n dedicado em `config/locales/views/landing/`
+- [x] Seletor de idioma no footer (session via `?locale=`)
+- [ ] Imagem OG dedicada 1200×630 (usa `icon.png` provisoriamente)
+- [x] Specs: request (200, CTAs, redirect logado, locale); helper
 
 ### Métricas
 

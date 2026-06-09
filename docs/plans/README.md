@@ -33,14 +33,14 @@
 | [MVP Produto](./mvp-product.md) | completo | P0 | — |
 | [CanCanCan — autorização](./cancancan-authorization.md) | em progresso | P1 | MVP |
 | [Notificações pós-sorteio](./post-draw-rsvp-wishlist-notifications.md) | aguardando | P2 | MVP, deploy validação |
-| [Landing, Google Sign-In e Meet](./landing-google-meet.md) | aguardando | P2 | deploy validação |
+| [Landing, Google Sign-In e Meet](./landing-google-meet.md) | em progresso | P2 | deploy validação |
 | [Painel admin & analytics](./admin-analytics-dashboard.md) | aguardando | P2 | deploy validação, ADR admin |
 | [Wishlist com afiliados](./wishlist-affiliate-mvp.md) | aguardando | P3 | validação + contas afiliado |
 | [Backlog futuro](./future-enhancements.md) | aguardando | — | índice de roadmap |
 
 **Próximo passo operacional (fora de plano):** deploy de validação (Kamal + Postgres + `SENTRY_DSN`) — ver [AGENTS.md](../../AGENTS.md#deploy-kamal--postgres).
 
-**Em progresso:** [CanCanCan — autorização](./cancancan-authorization.md) (Fase E — hardening contínuo).
+**Em progresso:** [CanCanCan — autorização](./cancancan-authorization.md) (Fase E) · [Landing — Fase 1](./landing-google-meet.md).
 
 Ao iniciar um plano, atualizar o header `**Status:**` e a tabela acima. Branch: `feature/<slug>` (um plano por branch quando possível).
 

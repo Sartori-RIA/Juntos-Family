@@ -9,4 +9,8 @@ module LayoutHelper
   def page_gutter
     PAGE_GUTTER
   end
+
+  def html_lang
+    I18n.locale.to_s.tr("_", "-")
+  end
 end

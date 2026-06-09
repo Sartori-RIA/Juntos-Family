@@ -7,7 +7,7 @@ Rails.application.routes.draw do
   match "/422", to: "errors#unprocessable_entity", via: :all
   match "/500", to: "errors#internal_server_error", via: :all
 
-  root "home#show"
+  root "landing#show"
 
   get "my/invites", to: "my_invites#index", as: :my_invites
 

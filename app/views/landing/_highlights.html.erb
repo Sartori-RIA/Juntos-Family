@@ -1,0 +1,23 @@
+<section class="border-y border-stone-200 bg-gradient-to-b from-stone-50 to-amber-50/30">
+  <div class="mx-auto max-w-5xl <%= page_gutter %> py-16 sm:py-20">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-2xl font-semibold text-stone-900 sm:text-3xl"><%= t("landing.show.highlights.title") %></h2>
+    </div>
+
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2">
+      <% landing_highlights.each do |item| %>
+        <li class="<%= page_section %>">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700" aria-hidden="true">
+              <%= fa_icon item[:icon], size: :sm %>
+            </span>
+            <div>
+              <h3 class="font-semibold text-stone-900"><%= item[:title] %></h3>
+              <p class="mt-1 text-sm leading-relaxed text-stone-600"><%= item[:description] %></p>
+            </div>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</section>

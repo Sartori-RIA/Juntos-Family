@@ -1,8 +1,0 @@
-es:
-  home:
-    show:
-      title: Inicio
-      heading: Celebra con quienes importan
-      description: Organiza amigo invisible y eventos privados con simplicidad — móvil, acogedor y sin complicaciones.
-      welcome: "¡Hola, %{name}!"
-      next_step: Crea un evento e invita a quienes quieres.
