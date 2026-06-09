@@ -1,0 +1,39 @@
+<% if google_oauth_enabled? %>
+  <section class="<%= page_section %> space-y-4">
+    <header>
+      <h2 class="text-lg font-semibold text-stone-900"><%= t("devise.registrations.edit.connected_accounts.title") %></h2>
+      <p class="mt-1 text-sm text-stone-600"><%= t("devise.registrations.edit.connected_accounts.hint") %></p>
+    </header>
+
+    <% if resource.google_linked? %>
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3">
+        <div class="flex items-center gap-3">
+          <%= render "shared/google_logo" %>
+          <div>
+            <p class="text-sm font-medium text-stone-900"><%= t("devise.registrations.edit.connected_accounts.google_linked") %></p>
+            <p class="text-xs text-stone-500"><%= resource.google_identity.email %></p>
+          </div>
+        </div>
+
+        <% if resource.oauth_only? %>
+          <p class="text-xs text-stone-500"><%= t("devise.registrations.edit.connected_accounts.oauth_only_unlink") %></p>
+        <% else %>
+          <%= button_to user_google_identity_path,
+                method: :delete,
+                class: "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-100",
+                form: { data: { turbo_confirm: t("devise.registrations.edit.connected_accounts.unlink_confirm") } } do %>
+            <%= fa_icon "link-slash" %>
+            <%= t("devise.registrations.edit.connected_accounts.unlink") %>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="space-y-3">
+        <p class="text-sm text-stone-600"><%= t("devise.registrations.edit.connected_accounts.not_linked") %></p>
+        <%= render "shared/google_sign_in_button",
+              variant: :default,
+              label_key: "devise.registrations.edit.connect_google" %>
+      </div>
+    <% end %>
+  </section>
+<% end %>

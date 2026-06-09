@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   }
 
   resource :google_account_link, only: %i[new create]
+  resource :user_google_identity, only: :destroy
 
   get "up" => "rails/health#show", as: :rails_health_check
 

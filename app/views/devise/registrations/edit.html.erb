@@ -50,6 +50,8 @@
     <%= f.button :submit, t("devise.registrations.edit.submit"), class: SimpleFormJuntos::BTN_FULL %>
   <% end %>
 
+  <%= render "devise/registrations/connected_accounts", resource: resource %>
+
   <div class="text-center">
     <%= link_to t("devise.registrations.edit.back"), events_path, class: "text-sm text-stone-600 hover:underline" %>
   </div>

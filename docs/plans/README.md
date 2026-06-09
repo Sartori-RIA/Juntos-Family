@@ -56,11 +56,11 @@ docs/plans/
 
 | Nº | Sub-plano | Status |
 |----|-----------|--------|
-| 04 | [Épico](./04-google-account-linking/README.md) | aguardando |
-| 04a | [Vincular em Minha conta](./04-google-account-linking/04a-google-link-my-account.md) | aguardando |
-| 04b | [Desvincular](./04-google-account-linking/04b-google-unlink.md) | aguardando |
-| 04c | [Fluxo login](./04-google-account-linking/04c-google-link-login-flow.md) | aguardando |
-| 04d | [Copy onboarding](./04-google-account-linking/04d-google-link-onboarding-copy.md) | aguardando |
+| 04 | [Épico](./04-google-account-linking/README.md) | completo |
+| 04a | [Vincular em Minha conta](./04-google-account-linking/04a-google-link-my-account.md) | completo |
+| 04b | [Desvincular](./04-google-account-linking/04b-google-unlink.md) | completo |
+| 04c | [Fluxo login](./04-google-account-linking/04c-google-link-login-flow.md) | completo |
+| 04d | [Copy onboarding](./04-google-account-linking/04d-google-link-onboarding-copy.md) | completo |
 
 ### 05 — Meet Calendar API
 
@@ -114,7 +114,7 @@ docs/plans/
 | 08 | P3 | 01, validação |
 | 09 | P1 | 01 (Fase 5) |
 
-**Próximo produto:** 09a → 09b · 04a → 05
+**Próximo produto:** 09a → 09b · 05 (Meet Calendar)
 
 **Operacional (fora de plano):** deploy Kamal — [AGENTS.md](../../AGENTS.md#deploy-kamal--postgres)
 

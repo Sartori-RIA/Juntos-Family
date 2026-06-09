@@ -6,7 +6,7 @@
         aria: { label: t("devise.shared.continue_with_google") } do %>
     <%= render "shared/google_logo" %>
     <% unless local_assigns.fetch(:icon_only, false) %>
-      <span><%= t("devise.shared.continue_with_google") %></span>
+      <span><%= t(local_assigns.fetch(:label_key, "devise.shared.continue_with_google")) %></span>
     <% end %>
   <% end %>
 <% end %>

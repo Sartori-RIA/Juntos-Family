@@ -3,9 +3,11 @@ en:
     new:
       title: Link Google account
       subtitle: "An account already exists for %{email}. Enter your password to link Google."
+      no_new_account: This does not create a new account — it only connects Google to your existing one.
       password_label: Current password
       password_hint: Confirm it's you before linking social sign-in.
       submit: Link and sign in
       cancel: Cancel
       session_expired: Linking session expired. Try signing in with Google again.
       invalid_password: Incorrect password. Please try again.
+      link_failed: Could not link this Google account. Please try again.

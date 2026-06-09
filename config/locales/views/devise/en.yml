@@ -23,6 +23,7 @@ en:
       new:
         title: Sign in
         subtitle: Access your account to continue.
+        oauth_same_email_hint: Already have an account? Use the same email with Google — we won't create a duplicate.
         submit: Sign in
       remember_me: Remember me
     registrations:
@@ -30,6 +31,7 @@ en:
       new:
         title: Sign up
         subtitle: It takes less than a minute.
+        oauth_same_email_hint: Use the same email for password and Google sign-in to avoid duplicate accounts.
         submit: Sign up
         password_hint:
           one: "%{count} character minimum"
@@ -47,6 +49,22 @@ en:
         current_password_hint: We need your current password to confirm changes.
         submit: Save changes
         back: Back to events
+        connect_google: Link Google
+        google_linked: Google linked successfully.
+        google_link_errors:
+          email_not_verified: Verify your email with Google before linking.
+          missing_email: Google did not return an email address.
+          email_mismatch: Google email must match your account email.
+          already_linked: Your account is already linked to Google.
+          uid_taken: This Google account is already linked to another user.
+        connected_accounts:
+          title: Connected accounts
+          hint: Sign in with password or Google using the same email.
+          google_linked: Google connected
+          not_linked: Connect Google to sign in without a password.
+          unlink: Unlink
+          unlink_confirm: Unlink Google from this account?
+          oauth_only_unlink: Set a password below before unlinking Google.
     passwords:
       new:
         title: Reset password

@@ -35,5 +35,14 @@ RSpec.describe "Google account links", type: :request do
       expect(response).to have_http_status(:unprocessable_content)
       expect(UserIdentity.count).to eq(0)
     end
+
+    it "redirects when linking session expired" do
+      travel_to 11.minutes.from_now do
+        get new_google_account_link_path
+
+        expect(response).to redirect_to(new_user_session_path)
+        expect(flash[:alert]).to eq(I18n.t("google_account_links.new.session_expired"))
+      end
+    end
   end
 end

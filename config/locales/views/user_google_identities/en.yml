@@ -1,0 +1,6 @@
+en:
+  user_google_identities:
+    destroy:
+      unlinked: Google unlinked from your account.
+      oauth_only: Set a password in My account before unlinking Google.
+      not_linked: Your account is not linked to Google.

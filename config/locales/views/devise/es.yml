@@ -23,6 +23,7 @@ es:
       new:
         title: Entrar
         subtitle: Accede a tu cuenta para continuar.
+        oauth_same_email_hint: ¿Ya tienes cuenta? Usa el mismo correo en Google — no creamos una cuenta nueva.
         submit: Entrar
       remember_me: Recordarme
     registrations:
@@ -30,6 +31,7 @@ es:
       new:
         title: Crear cuenta
         subtitle: Toma menos de un minuto.
+        oauth_same_email_hint: Usa el mismo correo en Google y con contraseña para evitar cuentas duplicadas.
         submit: Crear cuenta
         password_hint:
           one: Mínimo %{count} carácter
@@ -47,6 +49,22 @@ es:
         current_password_hint: Necesitamos tu contraseña actual para confirmar cambios.
         submit: Guardar cambios
         back: Volver a eventos
+        connect_google: Vincular Google
+        google_linked: Google vinculado con éxito.
+        google_link_errors:
+          email_not_verified: Confirma tu correo en Google antes de vincular.
+          missing_email: Google no devolvió un correo.
+          email_mismatch: El correo de Google debe coincidir con el de tu cuenta.
+          already_linked: Tu cuenta ya está vinculada a Google.
+          uid_taken: Esta cuenta de Google ya está vinculada a otro usuario.
+        connected_accounts:
+          title: Cuentas conectadas
+          hint: Entra con contraseña o Google usando el mismo correo.
+          google_linked: Google conectado
+          not_linked: Conecta Google para entrar sin contraseña.
+          unlink: Desvincular
+          unlink_confirm: ¿Desvincular Google de esta cuenta?
+          oauth_only_unlink: Define una contraseña abajo antes de desvincular Google.
     passwords:
       new:
         title: Recuperar contraseña

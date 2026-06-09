@@ -27,8 +27,8 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 | ID | Título | Status | Prioridade | Destino |
 |----|--------|--------|------------|---------|
 | BL-001 | Hardening CanCanCan (views + IDOR) | em progresso | P1 | [02e](./02-cancancan-authorization/02e-authorization-hardening.md) |
-| BL-002 | Vincular Google em Minha conta | planejado | P2 | [04a](./04-google-account-linking/04a-google-link-my-account.md) |
-| BL-003 | Desvincular Google | planejado | P2 | [04b](./04-google-account-linking/04b-google-unlink.md) |
+| BL-002 | Vincular Google em Minha conta | entregue | P2 | [04a](./04-google-account-linking/04a-google-link-my-account.md) |
+| BL-003 | Desvincular Google | entregue | P2 | [04b](./04-google-account-linking/04b-google-unlink.md) |
 | BL-013 | Painel admin overview | entregue | P0 | [07a](./07-admin-analytics-dashboard/07a-admin-foundation.md) |
 | BL-014 | Analytics event log + agregados | entregue | P0 | [07b](./07-admin-analytics-dashboard/07b-platform-events-aggregates.md) |
 | BL-004 | ADR 0012 + tokens Calendar | planejado | P2 | [05a](./05-google-meet-calendar-api/05a-calendar-tokens-adr.md) |

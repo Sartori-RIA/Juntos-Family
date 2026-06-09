@@ -7,6 +7,7 @@ class Ability
     return unless user
 
     can :read, :my_invites
+    can :update, User, id: user.id
     organizer_abilities(user)
     invitee_abilities(user)
     admin_abilities(user) if user.admin?

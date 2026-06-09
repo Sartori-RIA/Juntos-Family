@@ -38,7 +38,7 @@ Plataforma para eventos privados e amigo secreto — social, mobile-first.
 
 1. [`docs/README.md`](docs/README.md)
 2. ADRs **0005–0008**
-3. Planos: [`docs/plans/README.md`](docs/plans/README.md) · backlog: [`99-backlog.md`](docs/plans/99-backlog.md) · ativo: [`09a`](docs/plans/09-wishlist-flexibility/09a-optional-url-store-items.md) · próximo: [`04a`](docs/plans/04-google-account-linking/04a-google-link-my-account.md)
+3. Planos: [`docs/plans/README.md`](docs/plans/README.md) · backlog: [`99-backlog.md`](docs/plans/99-backlog.md) · ativo: [`09a`](docs/plans/09-wishlist-flexibility/09a-optional-url-store-items.md) · próximo: [`05a`](docs/plans/05-google-meet-calendar-api/05a-calendar-tokens-adr.md)
 
 ## Comandos
 
@@ -94,7 +94,7 @@ Redirect URI (dev): `http://localhost:3000/users/auth/google_oauth2/callback` �
 
 ## Fase atual
 
-MVP gratuito — Fases 1–7 **completo**. **Painel admin (07)** **completo**. CanCanCan (Fase E) **em progresso**. Próximo: wishlist flexível (09) ou Google (04).
+MVP gratuito — Fases 1–7 **completo**. **Painel admin (07)** e **Google linking (04)** **completos**. CanCanCan (Fase E) **em progresso**. Próximo: wishlist flexível (09) ou Meet Calendar (05).
 
 Planos e status: [`docs/plans/README.md`](docs/plans/README.md)
 

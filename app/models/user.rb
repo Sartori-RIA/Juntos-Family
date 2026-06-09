@@ -13,6 +13,14 @@ class User < ApplicationRecord
   has_many :participants, dependent: :nullify
   has_many :user_identities, dependent: :destroy
 
+  def google_identity
+    user_identities.find_by(provider: UserIdentity::GOOGLE_PROVIDER)
+  end
+
+  def google_linked?
+    google_identity.present?
+  end
+
   def invite_participations
     Participant.for_user(self)
   end
