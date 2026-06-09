@@ -3,8 +3,7 @@ builder = "DOCKERFILE"
 dockerfilePath = "Dockerfile"
 
 [deploy]
-preDeployCommand = "./bin/prepare-production-databases"
-startCommand = "./bin/thrust ./bin/rails server"
+startCommand = "./bin/prepare-production-databases && ./bin/thrust ./bin/rails server"
 healthcheckPath = "/up"
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"

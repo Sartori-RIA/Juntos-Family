@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
-# Runs before the web server on Railway/Kamal (via docker-entrypoint) and optionally
-# from railway.toml preDeployCommand. Prepares Postgres plus Solid Cache/Queue/Cable SQLite files.
+# Runs before the web server. Railway startCommand bypasses Dockerfile ENTRYPOINT, so this
+# must be invoked from railway.toml (or docker-entrypoint for Kamal/local Docker CMD).
 
 mkdir -p storage
 
