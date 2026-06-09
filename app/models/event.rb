@@ -9,6 +9,10 @@ class Event < ApplicationRecord
 
   validates :title, presence: true
   validates :event_on, presence: true
+  validates :meeting_url, presence: true, if: :remote?
+  validate :meeting_url_must_be_safe, if: -> { remote? && meeting_url.present? }
+
+  before_validation :clear_meeting_url_unless_remote
 
   def drawn?
     draw&.completed?
@@ -40,5 +44,22 @@ class Event < ApplicationRecord
     return :pending_rsvps if pending_rsvps_count.positive?
 
     :ready_to_draw
+  end
+
+  def online_meeting?
+    remote? && meeting_url.present?
+  end
+
+  private
+
+  def clear_meeting_url_unless_remote
+    self.meeting_url = nil unless remote?
+  end
+
+  def meeting_url_must_be_safe
+    validator = Events::MeetingUrlValidator.new(meeting_url)
+    return if validator.valid?
+
+    errors.add(:meeting_url, I18n.t("activerecord.errors.models.event.attributes.meeting_url.#{validator.error_key}"))
   end
 end

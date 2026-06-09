@@ -47,6 +47,6 @@ class EventsController < ApplicationController
   private
 
   def event_params
-    params.require(:event).permit(:title, :description, :event_on, :cover)
+    params.require(:event).permit(:title, :description, :event_on, :cover, :remote, :meeting_url)
   end
 end

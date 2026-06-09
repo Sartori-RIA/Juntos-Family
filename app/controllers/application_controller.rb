@@ -40,7 +40,9 @@ class ApplicationController < ActionController::Base
   private
 
   def authorization_exempt?
-    devise_controller? || controller_name.in?(%w[landing errors])
+    devise_controller? ||
+      controller_path.in?(%w[users/omniauth_callbacks google_account_links]) ||
+      controller_name.in?(%w[landing errors])
   end
 
   def set_locale

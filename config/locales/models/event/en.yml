@@ -8,3 +8,14 @@ en:
         description: Description
         event_on: Date
         cover: Cover image
+        remote: Remote event
+        meeting_url: Video meeting link
+    errors:
+      models:
+        event:
+          attributes:
+            meeting_url:
+              invalid: must be a valid HTTPS URL
+              too_long: is too long
+              blocked_scheme: uses a disallowed address
+              blocked_host: must be Google Meet, Zoom, or Microsoft Teams

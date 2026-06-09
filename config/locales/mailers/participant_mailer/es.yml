@@ -1,5 +1,7 @@
 es:
   participant_mailer:
+    shared:
+      meeting_label: "Encuentro online:"
     invitation:
       subject: "Invitación: %{event}"
       heading: "Fuiste invitado a %{event}"

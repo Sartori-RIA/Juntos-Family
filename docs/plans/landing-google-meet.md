@@ -4,7 +4,7 @@
 **Prioridade:** P2  
 **Depende de:** [MVP Produto](./mvp-product.md), deploy de validação  
 **Branch:** `feature/landing-google-meet`  
-**Progresso:** Fase 1 (landing) em implementação; Fases 2–3 aguardando
+**Progresso:** Fase 1 (landing) quase completa; Fase 2 (Google) e Fase 3a (Meet manual) entregues; Fase 3b aguardando
 
 Expansão de aquisição (marketing público), login social e suporte a eventos remotos com videoconferência.
 
@@ -128,6 +128,8 @@ app/helpers/landing_helper.rb
 
 ## Fase 2 — Autenticação com Google
 
+**Status da fase:** completo (vinculação com senha; definir senha opcional em configurações — backlog)
+
 ### Objetivo
 
 “Continuar com Google” no cadastro e login, **mantendo** email/senha para quem preferir.
@@ -194,8 +196,10 @@ Google Cloud Console:
 
 ### Testes
 
-- OmniAuth test mode (`OmniAuth.config.test_mode`)
-- Request spec: callback cria user; callback vincula user existente; email não verificado → erro amigável
+- [x] OmniAuth test mode (`OmniAuth.config.test_mode`)
+- [x] Request spec: callback cria user; callback vincula user existente; email não verificado → erro amigável
+- [x] Service spec: `Users::GoogleOauthCallback`
+- [x] Request spec: fluxo de vinculação com senha (`GoogleAccountLinksController`)
 
 ---
 
@@ -206,6 +210,8 @@ Google Cloud Console:
 Organizador marca evento como remoto e participantes acessam a videoconferência a partir do evento e do convite.
 
 ### Fase 3a — Link manual (MVP+ rápido)
+
+**Status da fase:** completo
 
 **Sem** Calendar API — baixo risco, ship rápido.
 

@@ -8,3 +8,14 @@ pt-BR:
         description: Descrição
         event_on: Data
         cover: Capa
+        remote: Evento remoto
+        meeting_url: Link da videoconferência
+    errors:
+      models:
+        event:
+          attributes:
+            meeting_url:
+              invalid: deve ser uma URL HTTPS válida
+              too_long: é longa demais
+              blocked_scheme: usa um endereço não permitido
+              blocked_host: deve ser Google Meet, Zoom ou Microsoft Teams

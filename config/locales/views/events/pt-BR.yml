@@ -31,6 +31,9 @@ pt-BR:
       confirm_draw: Confirmar sorteio? Esta ação não pode ser desfeita.
       draw_unavailable: Adicione participantes e aguarde RSVPs para sortear.
       draw_completed: Sorteio concluído. Participantes foram notificados por e-mail.
+      remote_badge: Encontro online
+    meeting:
+      join: Entrar na videoconferência
     status_banner:
       needs_participants: Adicione pelo menos 2 participantes elegíveis para habilitar o sorteio.
       pending_rsvps:
@@ -47,6 +50,10 @@ pt-BR:
       submit: Salvar alterações
     form:
       current_cover: Imagem de capa atual será substituída se você enviar outra.
+      remote_label: Evento remoto
+      remote_hint: Marque se o encontro será online.
+      meeting_url_label: Link da videoconferência
+      meeting_url_hint: Google Meet, Zoom ou Microsoft Teams (HTTPS).
       cancel: Cancelar
     create:
       created: Evento criado com sucesso.

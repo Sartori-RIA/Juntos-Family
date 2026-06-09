@@ -7,6 +7,12 @@ es:
       no_account: ¿Aún no tienes cuenta?
       have_account: ¿Ya tienes cuenta?
       forgot_password: ¿Olvidaste tu contraseña?
+      or: o
+      continue_with_google: Continuar con Google
+    omniauth_callbacks:
+      email_not_verified: No fue posible entrar — confirma tu correo en Google.
+      missing_email: No fue posible entrar — Google no devolvió un correo.
+      failure: No fue posible entrar con Google. Inténtalo de nuevo.
     failure:
       unauthenticated: Inicia sesión para continuar.
       invalid: Correo o contraseña inválidos.

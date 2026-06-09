@@ -2,4 +2,8 @@
 
 <%= t(".body") %>
 
+<% if @event.online_meeting? %>
+<%= t("participant_mailer.shared.meeting_label") %> <%= @event.meeting_url %>
+
+<% end %>
 <%= invite_url(@participant.invite_token) %>

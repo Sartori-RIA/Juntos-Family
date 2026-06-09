@@ -7,6 +7,12 @@ en:
       no_account: Don't have an account?
       have_account: Already have an account?
       forgot_password: Forgot your password?
+      or: or
+      continue_with_google: Continue with Google
+    omniauth_callbacks:
+      email_not_verified: Could not sign in — please verify your email with Google.
+      missing_email: Could not sign in — Google did not return an email address.
+      failure: Could not sign in with Google. Please try again.
     failure:
       unauthenticated: You need to sign in or sign up before continuing.
       invalid: Invalid email or password.

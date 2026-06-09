@@ -1,0 +1,11 @@
+pt-BR:
+  google_account_links:
+    new:
+      title: Vincular conta Google
+      subtitle: "Já existe uma conta com %{email}. Digite sua senha para vincular o Google."
+      password_label: Senha atual
+      password_hint: Confirme que é você antes de vincular o login social.
+      submit: Vincular e entrar
+      cancel: Cancelar
+      session_expired: Sessão de vinculação expirada. Tente entrar com Google novamente.
+      invalid_password: Senha incorreta. Tente novamente.

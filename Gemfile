@@ -56,3 +56,6 @@ end
 gem "dotenv-rails", "~> 3.2", group: :development
 
 gem "simple_form", "~> 5.4"
+
+gem "omniauth-google-oauth2", "~> 1.2"
+gem "omniauth-rails_csrf_protection", "~> 2.0"

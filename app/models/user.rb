@@ -5,11 +5,13 @@ class User < ApplicationRecord
 
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable,
-         :argon2,
+         :omniauthable, :argon2,
+         omniauth_providers: [ :google_oauth2 ],
          argon2_options: DEVISE_ARGON2_OPTIONS
 
   has_many :events, dependent: :destroy
   has_many :participants, dependent: :nullify
+  has_many :user_identities, dependent: :destroy
 
   def invite_participations
     Participant.for_user(self)
@@ -18,4 +20,12 @@ class User < ApplicationRecord
   normalizes :email, with: ->(email) { email.strip.downcase }
 
   validates :name, presence: true
+
+  def password_required?
+    user_identities.none? && super
+  end
+
+  def oauth_only?
+    encrypted_password.blank? && user_identities.any?
+  end
 end

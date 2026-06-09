@@ -31,6 +31,9 @@ en:
       confirm_draw: Confirm draw? This cannot be undone.
       draw_unavailable: Add participants and wait for RSVPs before drawing.
       draw_completed: Draw completed. Participants were notified by email.
+      remote_badge: Online event
+    meeting:
+      join: Join video meeting
     status_banner:
       needs_participants: Add at least 2 eligible participants to enable the draw.
       pending_rsvps:
@@ -47,6 +50,10 @@ en:
       submit: Save changes
     form:
       current_cover: The current cover image will be replaced if you upload another.
+      remote_label: Remote event
+      remote_hint: Check if the gathering will be online.
+      meeting_url_label: Video meeting link
+      meeting_url_hint: Google Meet, Zoom, or Microsoft Teams (HTTPS).
       cancel: Cancel
     create:
       created: Event created successfully.

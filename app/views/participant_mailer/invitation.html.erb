@@ -2,6 +2,10 @@
 
 <p><%= t(".body", name: @participant.name) %></p>
 
+<% if @event.online_meeting? %>
+  <p><%= t("participant_mailer.shared.meeting_label") %> <%= link_to @event.meeting_url, @event.meeting_url %></p>
+<% end %>
+
 <p>
   <%= link_to t(".cta"), invite_url(@participant.invite_token) %>
 </p>
