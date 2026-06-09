@@ -1,7 +1,39 @@
 module Admin
   class OverviewMetrics
+    TREND_KEYS = {
+      new_users: "event:user.registered",
+      events: "event:event.created",
+      sign_ins: "event:user.signed_in"
+    }.freeze
+
+    FUNNEL_KEYS = %w[
+      event:invite.sent
+      event:invite.opened
+      event:rsvp.updated
+      event:draw.completed
+      event:wishlist.item_added
+    ].freeze
+
     def self.call
       new.call
+    end
+
+    def self.trends(days: 30)
+      from = days.days.ago.to_date
+      TREND_KEYS.transform_values do |metric_key|
+        DailyMetric.for_key(metric_key)
+                   .between_days(from, Date.current)
+                   .order(:metric_on)
+                   .pluck(:metric_on, :value)
+                   .to_h
+      end
+    end
+
+    def self.funnel(days: 30)
+      from = days.days.ago.to_date
+      FUNNEL_KEYS.index_with do |metric_key|
+        DailyMetric.for_key(metric_key).between_days(from, Date.current).sum(:value).to_i
+      end
     end
 
     def call

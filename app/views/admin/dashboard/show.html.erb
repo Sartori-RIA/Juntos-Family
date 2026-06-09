@@ -1,6 +1,8 @@
 <% content_for :title, t(".title") %>
 
 <section class="space-y-8">
+  <%= render "admin/nav" %>
+
   <header>
     <p class="text-sm font-medium uppercase tracking-wide text-amber-700"><%= t(".eyebrow") %></p>
     <h1 class="mt-1 text-2xl font-semibold text-stone-900"><%= t(".title") %></h1>
@@ -8,25 +10,38 @@
   </header>
 
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    <%= render "admin/dashboard/metric_card",
-          label: t(".users.total"),
-          value: @metrics[:users][:total] %>
-    <%= render "admin/dashboard/metric_card",
-          label: t(".users.new_7d"),
-          value: @metrics[:users][:new_last_7_days] %>
-    <%= render "admin/dashboard/metric_card",
-          label: t(".users.new_30d"),
-          value: @metrics[:users][:new_last_30_days] %>
-    <%= render "admin/dashboard/metric_card",
-          label: t(".users.organizers"),
-          value: @metrics[:users][:organizers] %>
-    <%= render "admin/dashboard/metric_card",
-          label: t(".users.oauth_only"),
-          value: @metrics[:users][:oauth_only] %>
-    <%= render "admin/dashboard/metric_card",
-          label: t(".activity.dau_all"),
-          value: @metrics[:activity][:dau_all_users] %>
+    <%= render "admin/dashboard/metric_card", label: t(".users.total"), value: @metrics[:users][:total] %>
+    <%= render "admin/dashboard/metric_card", label: t(".users.new_7d"), value: @metrics[:users][:new_last_7_days] %>
+    <%= render "admin/dashboard/metric_card", label: t(".users.new_30d"), value: @metrics[:users][:new_last_30_days] %>
+    <%= render "admin/dashboard/metric_card", label: t(".users.organizers"), value: @metrics[:users][:organizers] %>
+    <%= render "admin/dashboard/metric_card", label: t(".users.oauth_only"), value: @metrics[:users][:oauth_only] %>
+    <%= render "admin/dashboard/metric_card", label: t(".activity.dau_all"), value: @metrics[:activity][:dau_all_users] %>
   </div>
+
+  <section class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-semibold text-stone-900"><%= t(".trends.title") %></h2>
+    <p class="mt-1 text-sm text-stone-600"><%= t(".trends.hint") %></p>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-3">
+      <%= render "admin/shared/trend_chart", title: t(".trends.new_users"), series: @trends[:new_users] %>
+      <%= render "admin/shared/trend_chart", title: t(".trends.sign_ins"), series: @trends[:sign_ins] %>
+      <%= render "admin/shared/trend_chart", title: t(".trends.events"), series: @trends[:events] %>
+    </div>
+  </section>
+
+  <section class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-semibold text-stone-900"><%= t(".funnel.title") %></h2>
+    <p class="mt-1 text-sm text-stone-600"><%= t(".funnel.hint") %></p>
+
+    <dl class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <% @funnel.each do |key, value| %>
+        <div>
+          <dt class="text-sm text-stone-500"><%= t(".funnel.#{key.delete_prefix('event:').tr('.', '_')}") %></dt>
+          <dd class="mt-1 text-2xl font-semibold text-stone-900"><%= value %></dd>
+        </div>
+      <% end %>
+    </dl>
+  </section>
 
   <section class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
     <h2 class="text-lg font-semibold text-stone-900"><%= t(".activity.title") %></h2>

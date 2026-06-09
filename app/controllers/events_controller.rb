@@ -22,6 +22,7 @@ class EventsController < ApplicationController
     @event.user = current_user
 
     if @event.save
+      PlatformAnalytics.track("event.created", user: current_user, request: request, event_id: @event.id)
       redirect_to @event, notice: t(".created")
     else
       render :new, status: :unprocessable_content

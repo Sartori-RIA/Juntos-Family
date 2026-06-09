@@ -59,3 +59,7 @@ gem "simple_form", "~> 5.4"
 
 gem "omniauth-google-oauth2", "~> 1.2"
 gem "omniauth-rails_csrf_protection", "~> 2.0"
+
+gem "ahoy_matey", "~> 5.5"
+
+gem "csv", "~> 3.3"

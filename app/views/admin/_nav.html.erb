@@ -1,0 +1,6 @@
+<nav class="flex flex-wrap gap-2 border-b border-stone-200 pb-4">
+  <%= admin_nav_link admin_root_path, t("admin.nav.overview"), current: controller_name == "dashboard" %>
+  <%= admin_nav_link admin_geography_path, t("admin.nav.geography"), current: controller_name == "geography" %>
+  <%= admin_nav_link admin_traffic_path, t("admin.nav.traffic"), current: controller_name == "traffic" %>
+  <%= admin_nav_link admin_exports_path, t("admin.nav.exports"), current: controller_name == "exports" %>
+</nav>

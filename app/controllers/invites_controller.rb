@@ -5,12 +5,16 @@ class InvitesController < ApplicationController
   before_action :authorize_guest_participant!, only: %i[ show update ]
 
   def show
+    PlatformAnalytics.track("invite.opened", request: request, participant_id: @participant.id, event_id: @participant.event_id)
     @item = WishlistItem.new
     load_invite_context
   end
 
   def update
     if @participant.update(rsvp_params)
+      PlatformAnalytics.track("rsvp.updated", user: current_user, request: request,
+                              participant_id: @participant.id, event_id: @participant.event_id,
+                              rsvp_status: @participant.rsvp_status)
       redirect_to invite_path(@participant.invite_token), notice: t(".updated")
     else
       load_invite_context

@@ -8,6 +8,12 @@ production:
   event_reminder:
     class: EventReminderJob
     schedule: at 10am every day
+  aggregate_daily_metrics:
+    class: Admin::AggregateDailyMetricsJob
+    schedule: at 12:05am every day
+  dau_drop_alert:
+    class: Admin::DauDropAlertJob
+    schedule: at 12:30am every day
 
 development:
   rsvp_reminder:
@@ -16,3 +22,9 @@ development:
   event_reminder:
     class: EventReminderJob
     schedule: every day at 10am
+  aggregate_daily_metrics:
+    class: Admin::AggregateDailyMetricsJob
+    schedule: every day at 12:05am
+  dau_drop_alert:
+    class: Admin::DauDropAlertJob
+    schedule: every day at 12:30am

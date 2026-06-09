@@ -18,6 +18,9 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root to: "dashboard#show"
+    resource :geography, only: :show, controller: "geography"
+    resource :traffic, only: :show, controller: "traffic"
+    resource :exports, only: :show, controller: "exports"
   end
 
   resources :events do

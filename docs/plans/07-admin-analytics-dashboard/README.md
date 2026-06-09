@@ -2,15 +2,15 @@
 
 **Nº:** 07  
 **Arquivo:** `07-admin-analytics-dashboard/README.md`  
-**Status:** em progresso  
+**Status:** completo  
 **Prioridade:** P0  
 **Depende de:** [01 — MVP](../01-mvp-product.md), deploy validação  
-**Branch:** `feature/admin-analytics` _(sub-branches por fase)_  
+**Branch:** `feature/admin-analytics`  
 **Backlog:** [BL-013](../99-backlog.md)–[BL-014](../99-backlog.md)
 
 Dashboard interno: usuários, ativos, uso, geografia, tráfego. **Não** é painel do organizador de evento.
 
-> **ADR admin:** redigir em [07a](./07a-admin-foundation.md) antes de instrumentação em produção
+> **ADR:** [0013](../../adr/0013-admin-analytics-policy.md)
 
 ---
 
@@ -33,19 +33,17 @@ Responder: quantos cadastros, quem volta (DAU/WAU/MAU), funil convite→RSVP→s
 
 | Nº | Entrega | Esforço | Status |
 |----|---------|---------|--------|
-| [07a](./07a-admin-foundation.md) | Admin + overview SQL | P | em progresso |
-| [07b](./07b-platform-events-aggregates.md) | Event log + gráficos | M | aguardando |
-| [07c](./07c-admin-geography.md) | Países e locale | M | aguardando |
-| [07d](./07d-admin-traffic.md) | Ahoy + tráfego | M–G | aguardando |
-| [07e](./07e-admin-ops-exports.md) | CSV + alertas | G | aguardando |
+| [07a](./07a-admin-foundation.md) | Admin + overview SQL | P | completo |
+| [07b](./07b-platform-events-aggregates.md) | Event log + gráficos | M | completo |
+| [07c](./07c-admin-geography.md) | Países e locale | M | completo |
+| [07d](./07d-admin-traffic.md) | Ahoy + tráfego | M–G | completo |
+| [07e](./07e-admin-ops-exports.md) | CSV + alertas | G | completo |
 
-**Ordem:** 07a → 07b → 07c → (07d, 07e conforme escala)
+**Ordem:** 07a → 07b → 07c → 07d → 07e
 
 ---
 
 ## Métricas (referência)
-
-Definições completas permanecem neste épico para consulta:
 
 | Área | Exemplos |
 |------|----------|
@@ -58,11 +56,11 @@ Instrumentação: `PlatformAnalytics.track` — ver [07b](./07b-platform-events-
 
 ---
 
-## Definição de pronto (épico mínimo)
+## Definição de pronto (épico)
 
-- [ ] 07a + 07b + 07c para validação inicial
-- [ ] Política de privacidade atualizada antes de tracking em prod
-- [ ] 07d/07e quando escala exigir
+- [x] 07a–07e entregues
+- [ ] Política de privacidade atualizada antes de tracking em prod _(operacional)_
+- [x] Blazer opcional descartado — CSV + painel cobrem validação
 
 ---
 
@@ -70,4 +68,3 @@ Instrumentação: `PlatformAnalytics.track` — ver [07b](./07b-platform-events-
 
 - [Métricas de produto](../../context/juntos-project-overview.md)
 - [02 — CanCanCan](../02-cancancan-authorization/README.md)
-- [Analytics receita afiliados](../99-future-enhancements.md#fase-6--analytics-de-receita) — escopo distinto

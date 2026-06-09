@@ -2,8 +2,8 @@
 
 **Nº:** 07b  
 **Épico:** [07 — Admin & analytics](./README.md)  
-**Status:** aguardando  
-**Prioridade:** P2  
+**Status:** completo  
+**Prioridade:** P0  
 **Depende de:** [07a — Fundação](./07a-admin-foundation.md)  
 **Branch:** `feature/platform-analytics`
 
@@ -13,11 +13,11 @@
 
 ## Tarefas
 
-- [ ] Tabelas `platform_events`, `daily_metrics`
-- [ ] `PlatformAnalytics.track(name, **context)` — no-op em test
-- [ ] Instrumentar: registro, login, evento, convite, abertura convite, RSVP, sorteio, wishlist
-- [ ] `Admin::AggregateDailyMetricsJob` (00:05 UTC, idempotente)
-- [ ] Gráficos overview (Chartkick ou Stimulus)
-- [ ] Specs: track cria evento; job idempotente
+- [x] Tabelas `platform_events`, `daily_metrics`
+- [x] `PlatformAnalytics.track(name, **context)` — no-op em test
+- [x] Instrumentar: registro, login, evento, convite, abertura convite, RSVP, sorteio, wishlist
+- [x] `Admin::AggregateDailyMetricsJob` (00:05 UTC, idempotente)
+- [x] Gráficos overview (barras CSS a partir de `daily_metrics`)
+- [x] Specs: track cria evento; job idempotente
 
 **Aceite:** dashboard lê agregados, não full scan em tempo real.

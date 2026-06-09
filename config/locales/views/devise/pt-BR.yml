@@ -38,6 +38,10 @@ pt-BR:
         title: Minha conta
         oauth_hint: Você entrou com Google. Defina uma senha abaixo se quiser também entrar com e-mail.
         email_readonly: O e-mail vem da sua conta Google.
+        country_code: País (ISO)
+        country_code_hint: "Opcional — ex.: BR, US. Ajuda métricas agregadas no admin."
+        preferred_locale: Idioma preferido
+        preferred_locale_blank: Usar idioma da sessão
         set_password: Definir senha
         password_blank_hint: Deixe em branco para não alterar.
         current_password_hint: Precisamos da senha atual para confirmar alterações.

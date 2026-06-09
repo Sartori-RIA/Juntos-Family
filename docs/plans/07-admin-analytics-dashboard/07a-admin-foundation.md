@@ -2,7 +2,7 @@
 
 **Nº:** 07a  
 **Épico:** [07 — Admin & analytics](./README.md)  
-**Status:** em progresso  
+**Status:** completo  
 **Prioridade:** P0  
 **Depende de:** [01 — MVP](../01-mvp-product.md), deploy validação, **ADR admin**  
 **Branch:** `feature/admin-foundation`
@@ -13,7 +13,7 @@ Campo `admin`, namespace `/admin`, métricas SQL diretas (Fases 1a–1c).
 
 ## Tarefas
 
-- [ ] ADR admin (coleta, retenção, acesso)
+- [x] ADR admin ([0013](../../adr/0013-admin-analytics-policy.md))
 - [x] Migration: `users.admin`, `last_seen_at`
 - [x] `Ability`: `can :manage, :admin_dashboard` se `user.admin?`
 - [x] **Admin só via `rails console`** — não expor em strong params; promover com `User.where(email: "...").update_all(admin: true)`

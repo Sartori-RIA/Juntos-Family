@@ -18,8 +18,11 @@ class User < ApplicationRecord
   end
 
   normalizes :email, with: ->(email) { email.strip.downcase }
+  normalizes :country_code, with: ->(code) { code.to_s.strip.upcase.presence }
 
   validates :name, presence: true
+  validates :country_code, format: { with: /\A[A-Z]{2}\z/ }, allow_blank: true
+  validates :preferred_locale, inclusion: { in: ->(_) { I18n.available_locales.map(&:to_s) } }, allow_blank: true
 
   def admin?
     admin

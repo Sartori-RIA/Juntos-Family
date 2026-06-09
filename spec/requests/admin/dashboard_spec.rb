@@ -28,5 +28,32 @@ RSpec.describe "Admin dashboard", type: :request do
       expect(response.body).to include(I18n.t("admin.dashboard.show.title"))
       expect(response.body).to include(I18n.t("admin.dashboard.show.users.total"))
     end
+
+    it "shows geography page" do
+      sign_in_as admin
+
+      get admin_geography_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(I18n.t("admin.geography.show.title"))
+    end
+
+    it "shows traffic page" do
+      sign_in_as admin
+
+      get admin_traffic_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(I18n.t("admin.traffic.show.title"))
+    end
+
+    it "downloads csv export" do
+      sign_in_as admin
+
+      get admin_exports_path(format: :csv)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("text/csv")
+    end
   end
 end

@@ -15,6 +15,18 @@
     <%= f.input :name, required: true, autofocus: true, autocomplete: "name" %>
     <%= f.input :email, required: true, autocomplete: "email", readonly: true,
           hint: t("devise.registrations.edit.email_readonly") %>
+    <%= f.input :country_code,
+          as: :string,
+          label: t("devise.registrations.edit.country_code"),
+          hint: t("devise.registrations.edit.country_code_hint"),
+          required: false,
+          input_html: { maxlength: 2, class: "uppercase" } %>
+    <%= f.input :preferred_locale,
+          as: :select,
+          collection: I18n.available_locales.map { |locale| [t("locales.#{locale}", default: locale.to_s), locale.to_s] },
+          include_blank: t("devise.registrations.edit.preferred_locale_blank"),
+          label: t("devise.registrations.edit.preferred_locale"),
+          required: false %>
 
     <% if resource.oauth_only? %>
       <%= f.input :password,

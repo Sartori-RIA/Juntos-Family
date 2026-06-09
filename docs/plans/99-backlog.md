@@ -29,7 +29,8 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 | BL-001 | Hardening CanCanCan (views + IDOR) | em progresso | P1 | [02e](./02-cancancan-authorization/02e-authorization-hardening.md) |
 | BL-002 | Vincular Google em Minha conta | planejado | P2 | [04a](./04-google-account-linking/04a-google-link-my-account.md) |
 | BL-003 | Desvincular Google | planejado | P2 | [04b](./04-google-account-linking/04b-google-unlink.md) |
-| BL-013 | Painel admin overview | em progresso | P0 | [07a](./07-admin-analytics-dashboard/07a-admin-foundation.md) |
+| BL-013 | Painel admin overview | entregue | P0 | [07a](./07-admin-analytics-dashboard/07a-admin-foundation.md) |
+| BL-014 | Analytics event log + agregados | entregue | P0 | [07b](./07-admin-analytics-dashboard/07b-platform-events-aggregates.md) |
 | BL-004 | ADR 0012 + tokens Calendar | planejado | P2 | [05a](./05-google-meet-calendar-api/05a-calendar-tokens-adr.md) |
 | BL-005 | OAuth Calendar + Meet automático | planejado | P2 | [05b](./05-google-meet-calendar-api/05b-calendar-oauth.md) → [05c](./05-google-meet-calendar-api/05c-meet-create-on-event.md) |
 | BL-052 | Wishlist: URL opcional + loja física | planejado | P1 | [09a](./09-wishlist-flexibility/09a-optional-url-store-items.md) |
@@ -44,7 +45,7 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 | BL-010 | E-mail wishlist atualizada pós-sorteio | planejado | P2 | [06a](./06-post-draw-rsvp-wishlist-notifications/06a-wishlist-update-email.md) |
 | BL-011 | Alertas desistência pós-sorteio | planejado | P2 | [06b](./06-post-draw-rsvp-wishlist-notifications/06b-rsvp-decline-alerts.md) |
 | BL-012 | UI resorteio / transferência de par | ideia | P3 | [06c](./06-post-draw-rsvp-wishlist-notifications/06c-draw-reassignment-ui.md) |
-| BL-014 | Analytics event log + agregados | ideia | P2 | [07b](./07-admin-analytics-dashboard/07b-platform-events-aggregates.md) |
+| BL-014 | Analytics event log + agregados | entregue | P2 | [07b](./07-admin-analytics-dashboard/07b-platform-events-aggregates.md) |
 | BL-015 | Wishlist afiliados (MVP monetização) | ideia | P3 | [08](./08-wishlist-affiliate-mvp.md) |
 
 ---

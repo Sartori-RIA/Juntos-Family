@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
   include CanCan::ControllerAdditions
+  include AnalyticsRequestContext
 
   allow_browser versions: :modern
 
@@ -18,6 +19,7 @@ class ApplicationController < ActionController::Base
   before_action :configure_permitted_parameters, if: :devise_controller?
   before_action :set_sentry_user_context, if: :sentry_reporting_enabled?
   before_action :track_user_activity, if: :user_signed_in?
+  before_action :track_visit_analytics, unless: :skip_visit_analytics?
 
   protected
 
@@ -27,7 +29,7 @@ class ApplicationController < ActionController::Base
 
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: %i[ name ])
-    devise_parameter_sanitizer.permit(:account_update, keys: %i[ name ])
+    devise_parameter_sanitizer.permit(:account_update, keys: %i[ name country_code preferred_locale ])
   end
 
   def after_sign_in_path_for(resource)
@@ -82,5 +84,22 @@ class ApplicationController < ActionController::Base
     return if current_user.last_seen_at&.> 15.minutes.ago
 
     current_user.update_column(:last_seen_at, Time.current)
+  end
+
+  def track_visit_analytics
+    return unless request.get?
+
+    ahoy.authenticate(current_user) if user_signed_in?
+    ahoy.track "$view", path: request.path, controller: controller_name, action: action_name
+  rescue StandardError => e
+    Rails.error.report(e)
+  end
+
+  def skip_visit_analytics?
+    admin_request? || controller_path == "rails/health"
+  end
+
+  def admin_request?
+    controller_path.start_with?("admin/")
   end
 end

@@ -38,6 +38,10 @@ es:
         title: Mi cuenta
         oauth_hint: Entraste con Google. Define una contraseña si también quieres entrar con correo.
         email_readonly: El correo viene de tu cuenta de Google.
+        country_code: País (ISO)
+        country_code_hint: "Opcional — ej.: BR, US. Ayuda a métricas agregadas en admin."
+        preferred_locale: Idioma preferido
+        preferred_locale_blank: Usar idioma de la sesión
         set_password: Definir contraseña
         password_blank_hint: Déjalo en blanco para no cambiar.
         current_password_hint: Necesitamos tu contraseña actual para confirmar cambios.

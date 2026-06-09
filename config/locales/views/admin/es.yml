@@ -1,5 +1,12 @@
 es:
   admin:
+    nav:
+      overview: Resumen
+      geography: Geografía
+      traffic: Tráfico
+      exports: Exportar
+    shared:
+      no_trend_data: Aún no hay datos agregados — el job nocturno llena esta sección.
     dashboard:
       show:
         eyebrow: Admin
@@ -11,9 +18,23 @@ es:
           new_30d: Nuevos (30 días)
           organizers: Organizadores
           oauth_only: Solo Google OAuth
+        trends:
+          title: Tendencias (30 días)
+          hint: Totales diarios de eventos first-party agregados a medianoche UTC.
+          new_users: Registros
+          sign_ins: Inicios de sesión
+          events: Eventos creados
+        funnel:
+          title: Embudo (30 días)
+          hint: Conteos agregados de invitación → RSVP → sorteo → wishlist.
+          invite_sent: Invitaciones enviadas
+          invite_opened: Invitaciones abiertas
+          rsvp_updated: RSVPs actualizados
+          draw_completed: Sorteos completados
+          wishlist_item_added: Ítems en wishlist
         activity:
           title: Actividad (organizadores)
-          hint: Basado en last_seen_at — se actualiza cada ~15 min mientras hay sesión.
+          hint: Basado en last_seen_at — se actualiza cada ~15 min con sesión activa.
           dau: DAU
           wau: WAU
           mau: MAU
@@ -26,3 +47,34 @@ es:
           draws_completed: Sorteos completados
           wishlists: Wishlists
           wishlist_items: Ítems en wishlist
+    geography:
+      show:
+        title: Geografía e idioma
+        subtitle: Distribución agregada de los últimos 30 días — sin PII.
+        countries:
+          title: Principales países
+        locales:
+          title: Idiomas (locale)
+        empty: Aún no hay eventos con país o locale registrados.
+    traffic:
+      show:
+        title: Tráfico
+        subtitle: "%{count} visitas en los últimos 30 días (Ahoy, sin IP en la UI)."
+        paths:
+          title: Rutas más visitadas
+        hours:
+          title: Visitas por hora del día
+          chart: Distribución horaria
+        empty: Aún no hay visitas registradas.
+    exports:
+      show:
+        title: Exportación y alertas
+        subtitle: Datos agregados para ops — sin tokens de invitación.
+        download:
+          title: Exportar CSV
+          hint: Métricas diarias de los últimos 90 días más totales resumidos.
+          button: Descargar CSV
+        alerts:
+          title: Alerta de caída de DAU
+          hint: "Configura en el servidor:"
+          threshold_default: predeterminado 0,5 (50% bajo el promedio de 7 días)

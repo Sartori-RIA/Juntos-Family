@@ -6,6 +6,9 @@ module Users
       result = Users::GoogleOauthCallback.call(auth: request.env["omniauth.auth"])
 
       if result.success?
+        if result.user.created_at >= 10.seconds.ago
+          PlatformAnalytics.track("user.registered", user: result.user, request: request)
+        end
         sign_in_and_redirect result.user, event: :authentication
         return
       end

@@ -1,5 +1,13 @@
 module Users
   class RegistrationsController < Devise::RegistrationsController
+    def create
+      super do |resource|
+        next unless resource.persisted?
+
+        PlatformAnalytics.track("user.registered", user: resource, request: request)
+      end
+    end
+
     protected
 
     def update_resource(resource, params)
