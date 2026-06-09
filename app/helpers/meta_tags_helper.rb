@@ -15,6 +15,10 @@ module MetaTagsHelper
     end
   end
 
+  def twitter_card_type
+    content_for?(:twitter_card) ? content_for(:twitter_card) : "summary"
+  end
+
   def meta_tags
     safe_join([
       tag.meta(name: "description", content: page_description),
@@ -22,12 +26,10 @@ module MetaTagsHelper
       tag.meta(property: "og:description", content: page_description),
       tag.meta(property: "og:type", content: "website"),
       tag.meta(property: "og:image", content: page_image),
-      tag.meta(name: "twitter:card", content: "summary"),
+      tag.meta(name: "twitter:card", content: twitter_card_type),
       tag.meta(name: "twitter:image", content: page_image)
     ], "\n")
   end
-
-  private
 
   def absolute_url(path)
     URI.join(root_url, path.delete_prefix("/")).to_s

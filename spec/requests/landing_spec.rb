@@ -9,6 +9,8 @@ RSpec.describe "Landing", type: :request do
       expect(response.body).to include(I18n.t("landing.show.hero.headline"))
       expect(response.body).to include(I18n.t("landing.show.faq.title"))
       expect(response.body).to include('hreflang="pt-BR"')
+      expect(response.body).to include("og-image.png")
+      expect(response.body).to include('name="twitter:card" content="summary_large_image"')
     end
 
     it "redirects signed-in users to events" do

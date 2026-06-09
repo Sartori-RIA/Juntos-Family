@@ -4,7 +4,7 @@
 **Prioridade:** P2  
 **Depende de:** [MVP Produto](./mvp-product.md), deploy de validação  
 **Branch:** `feature/landing-google-meet`  
-**Progresso:** Fase 1 (landing) quase completa; Fase 2 (Google) e Fase 3a (Meet manual) entregues; Fase 3b aguardando
+**Progresso:** Fase 1 (landing) completa; Fase 2 (Google) e Fase 3a (Meet manual) entregues; Fase 3b aguardando
 
 Expansão de aquisição (marketing público), login social e suporte a eventos remotos com videoconferência.
 
@@ -51,7 +51,7 @@ Ordem sugerida: **1 → 2 → 3a → 3b**. Meet manual entrega valor rápido; AP
 
 ## Fase 1 — Landing page
 
-**Status da fase:** em progresso
+**Status da fase:** completo
 
 ### Objetivo
 
@@ -116,7 +116,7 @@ app/helpers/landing_helper.rb
 - [x] SEO: title, meta description, Open Graph, hreflang (pt-BR, en, es)
 - [x] i18n dedicado em `config/locales/views/landing/`
 - [x] Seletor de idioma no footer (session via `?locale=`)
-- [ ] Imagem OG dedicada 1200×630 (usa `icon.png` provisoriamente)
+- [x] Imagem OG dedicada (`public/og-image.png`, 1024×537 — compartilhamento social)
 - [x] Specs: request (200, CTAs, redirect logado, locale); helper
 
 ### Métricas

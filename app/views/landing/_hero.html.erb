@@ -20,5 +20,12 @@
         <%= t("landing.show.hero.cta_secondary") %>
       <% end %>
     </div>
+
+    <%= image_tag "/og-image.png",
+          alt: t("landing.show.hero.image_alt"),
+          class: "mx-auto mt-12 w-full max-w-4xl rounded-2xl border border-stone-200 shadow-md",
+          loading: "lazy",
+          width: 1024,
+          height: 537 %>
   </div>
 </section>
