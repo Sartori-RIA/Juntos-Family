@@ -63,7 +63,7 @@ Sem volume, jobs enfileirados se perdem a cada redeploy. Com `ACTIVE_STORAGE_SER
 
 | Variável | Descrição |
 |----------|-----------|
-| `APP_HOST` | Domínio customizado (opcional se usar `*.up.railway.app`) |
+| `APP_HOST` | Domínio customizado — ex.: `juntos-family.com` |
 | `RAILWAY_PUBLIC_DOMAIN` | Preenchida automaticamente pelo Railway |
 
 Links de convite e e-mail usam `APP_HOST` ou `RAILWAY_PUBLIC_DOMAIN`.
@@ -83,11 +83,9 @@ Convites e notificações de sorteio usam [Resend](https://resend.com) via SMTP.
 | Variável | Descrição |
 |----------|-----------|
 | `RESEND_API_KEY` | API key do Resend (`re_...`) |
-| `MAIL_FROM` | Remetente com domínio verificado, ex.: `Juntos <noreply@seudominio.com>` |
+| `MAIL_FROM` | Remetente — ex.: `Juntos <juntos.family.app@gmail.com>` |
 
-O app configura automaticamente `smtp.resend.com:587` quando `RESEND_API_KEY` está definida (`lib/juntos/mail_delivery.rb`).
-
-Se `MAIL_FROM` não for definido, usa o default i18n (`noreply@juntos.app`) — **só funciona se esse domínio estiver verificado no Resend**.
+O app usa `MAIL_FROM` ou o default i18n (`juntos.family.app@gmail.com`). Com `RESEND_API_KEY`, o SMTP (`smtp.resend.com:587`) é configurado automaticamente (`lib/juntos/mail_delivery.rb`). No **Resend**, verifique esse endereço em *Emails* → *Add* (conta Gmail) ou use domínio `juntos-family.com` quando estiver pronto.
 
 **Alternativa:** SMTP genérico via `SMTP_ADDRESS`, `SMTP_USERNAME`, `SMTP_PASSWORD` (tem prioridade sobre Resend).
 
@@ -106,10 +104,10 @@ Referência completa: [`.env.example`](../../.env.example).
 
 No Google Cloud Console, cadastre:
 
-- `https://<seu-dominio>/users/auth/google_oauth2/callback`
-- `https://<seu-dominio>/users/auth/google_calendar/callback`
+- `https://juntos-family.com/users/auth/google_oauth2/callback`
+- `https://juntos-family.com/users/auth/google_calendar/callback`
 
-JavaScript origins: `https://<seu-dominio>`
+JavaScript origins: `https://juntos-family.com`
 
 Ver [ADR 0011](../adr/0011-google-oauth-sign-in.md).
 

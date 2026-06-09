@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 return unless Rails.env.production?
+return if ENV["SECRET_KEY_BASE_DUMMY"].present?
 
 smtp_settings = Juntos::MailDelivery.smtp_settings
 return unless smtp_settings

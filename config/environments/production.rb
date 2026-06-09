@@ -77,7 +77,14 @@ Rails.application.configure do
   config.hosts << /.*\.up\.railway\.app/
   config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
 
-  config.active_record.encryption.primary_key = ENV.fetch("ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY")
-  config.active_record.encryption.deterministic_key = ENV.fetch("ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY")
-  config.active_record.encryption.key_derivation_salt = ENV.fetch("ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT")
+  if ENV["SECRET_KEY_BASE_DUMMY"]
+    # Asset precompile in Docker/Railway build — real keys are required at runtime only.
+    config.active_record.encryption.primary_key = "build" * 8
+    config.active_record.encryption.deterministic_key = "build" * 8
+    config.active_record.encryption.key_derivation_salt = "build" * 8
+  else
+    config.active_record.encryption.primary_key = ENV.fetch("ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY")
+    config.active_record.encryption.deterministic_key = ENV.fetch("ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY")
+    config.active_record.encryption.key_derivation_salt = ENV.fetch("ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT")
+  end
 end
