@@ -59,4 +59,4 @@ Precisamos entregar valor rápido (wishlist funcional + monetização via afilia
 ## Referências
 
 - [ADR 0008 — URLs abertas](0008-wishlist-open-url-policy.md)
-- [Plano — MVP](../plans/wishlist-affiliate-mvp.md)
+- [Plano — MVP](../plans/08-wishlist-affiliate-mvp.md)

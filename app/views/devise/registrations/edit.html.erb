@@ -1,42 +1,58 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
+<% content_for :title, t("devise.registrations.edit.title") %>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+<section class="mx-auto max-w-md space-y-6">
+  <header class="space-y-2 text-center">
+    <h1 class="text-2xl font-semibold text-stone-900"><%= t("devise.registrations.edit.title") %></h1>
+    <% if resource.oauth_only? %>
+      <p class="text-sm text-stone-600"><%= t("devise.registrations.edit.oauth_hint") %></p>
+    <% end %>
+  </header>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
+  <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name),
+        html: { method: :put, class: page_section }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
 
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
+    <%= f.input :name, required: true, autofocus: true, autocomplete: "name" %>
+    <%= f.input :email, required: true, autocomplete: "email", readonly: true,
+          hint: t("devise.registrations.edit.email_readonly") %>
+    <%= f.input :country_code,
+          as: :string,
+          label: t("devise.registrations.edit.country_code"),
+          hint: t("devise.registrations.edit.country_code_hint"),
+          required: false,
+          input_html: { maxlength: 2, class: "uppercase" } %>
+    <%= f.input :preferred_locale,
+          as: :select,
+          collection: I18n.available_locales.map { |locale| [ locale_name(locale), locale.to_s ] },
+          include_blank: t("devise.registrations.edit.preferred_locale_blank"),
+          label: t("devise.registrations.edit.preferred_locale"),
+          required: false %>
+
+    <% if resource.oauth_only? %>
+      <%= f.input :password,
+            label: t("devise.registrations.edit.set_password"),
+            hint: (@minimum_password_length && t("devise.registrations.new.password_hint", count: @minimum_password_length)),
+            required: false,
+            autocomplete: "new-password" %>
+      <%= f.input :password_confirmation, required: false, autocomplete: "new-password" %>
+    <% else %>
+      <%= f.input :password,
+            hint: t("devise.registrations.edit.password_blank_hint"),
+            required: false,
+            autocomplete: "new-password" %>
+      <%= f.input :password_confirmation, required: false, autocomplete: "new-password" %>
+      <%= f.input :current_password,
+            required: true,
+            hint: t("devise.registrations.edit.current_password_hint"),
+            autocomplete: "current-password" %>
+    <% end %>
+
+    <%= f.button :submit, t("devise.registrations.edit.submit"), class: SimpleFormJuntos::BTN_FULL %>
   <% end %>
 
-  <div class="field">
-    <p><%= f.label :password %> <i>(leave blank if you don't want to change it)</i></p>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-    <% if @minimum_password_length %>
-      <p><em><%= @minimum_password_length %> characters minimum</em></p>
-    <% end %>
+  <%= render "devise/registrations/connected_accounts", resource: resource %>
+
+  <div class="text-center">
+    <%= link_to t("devise.registrations.edit.back"), events_path, class: "text-sm text-stone-600 hover:underline" %>
   </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i></p>
-    <p><%= f.password_field :current_password, autocomplete: "current-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+</section>

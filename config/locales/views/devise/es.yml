@@ -7,6 +7,12 @@ es:
       no_account: ¿Aún no tienes cuenta?
       have_account: ¿Ya tienes cuenta?
       forgot_password: ¿Olvidaste tu contraseña?
+      or: o
+      continue_with_google: Continuar con Google
+    omniauth_callbacks:
+      email_not_verified: No fue posible entrar — confirma tu correo en Google.
+      missing_email: No fue posible entrar — Google no devolvió un correo.
+      failure: No fue posible entrar con Google. Inténtalo de nuevo.
     failure:
       unauthenticated: Inicia sesión para continuar.
       invalid: Correo o contraseña inválidos.
@@ -17,6 +23,7 @@ es:
       new:
         title: Entrar
         subtitle: Accede a tu cuenta para continuar.
+        oauth_same_email_hint: ¿Ya tienes cuenta? Usa el mismo correo en Google — no creamos una cuenta nueva.
         submit: Entrar
       remember_me: Recordarme
     registrations:
@@ -24,10 +31,52 @@ es:
       new:
         title: Crear cuenta
         subtitle: Toma menos de un minuto.
+        oauth_same_email_hint: Usa el mismo correo en Google y con contraseña para evitar cuentas duplicadas.
         submit: Crear cuenta
         password_hint:
           one: Mínimo %{count} carácter
           other: Mínimo %{count} caracteres
+      edit:
+        title: Mi cuenta
+        oauth_hint: Entraste con Google. Define una contraseña si también quieres entrar con correo.
+        email_readonly: El correo viene de tu cuenta de Google.
+        country_code: País (ISO)
+        country_code_hint: "Opcional — ej.: BR, US. Ayuda a métricas agregadas en admin."
+        preferred_locale: Idioma preferido
+        preferred_locale_blank: Usar idioma de la sesión
+        set_password: Definir contraseña
+        password_blank_hint: Déjalo en blanco para no cambiar.
+        current_password_hint: Necesitamos tu contraseña actual para confirmar cambios.
+        submit: Guardar cambios
+        back: Volver a eventos
+        connect_google: Vincular Google
+        google_linked: Google vinculado con éxito.
+        google_link_errors:
+          email_not_verified: Confirma tu correo en Google antes de vincular.
+          missing_email: Google no devolvió un correo.
+          email_mismatch: El correo de Google debe coincidir con el de tu cuenta.
+          already_linked: Tu cuenta ya está vinculada a Google.
+          uid_taken: Esta cuenta de Google ya está vinculada a otro usuario.
+        calendar_authorized: Google Calendar autorizado con éxito.
+        calendar_errors:
+          not_linked: Vincula tu cuenta Google antes de autorizar Calendar.
+          email_not_verified: Confirma tu correo en Google antes de autorizar Calendar.
+          missing_email: Google no devolvió un correo.
+          email_mismatch: El correo de Google debe coincidir con el de tu cuenta.
+        connected_accounts:
+          title: Cuentas conectadas
+          hint: Entra con contraseña o Google usando el mismo correo.
+          google_linked: Google conectado
+          not_linked: Conecta Google para entrar sin contraseña.
+          unlink: Desvincular
+          unlink_confirm: ¿Desvincular Google de esta cuenta?
+          oauth_only_unlink: Define una contraseña abajo antes de desvincular Google.
+          calendar_title: Google Calendar
+          calendar_hint: Necesario para generar enlaces Meet automáticamente en eventos remotos.
+          calendar_authorized: Calendar autorizado
+          calendar_authorize: Autorizar Calendar
+          calendar_revoke: Revocar Calendar
+          calendar_revoke_confirm: ¿Revocar acceso a Google Calendar?
     passwords:
       new:
         title: Recuperar contraseña

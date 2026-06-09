@@ -1,0 +1,96 @@
+es:
+  landing:
+    header:
+      sign_up: Registrarse
+    footer:
+      copyright: "© %{year} Juntos. Todos los derechos reservados."
+      locales:
+        pt_BR: PT
+        en: EN
+        es: ES
+    show:
+      title: Amigo invisible y eventos en familia
+      meta_description: Invitaciones, listas de deseos y sorteo de amigo invisible — simple, bonito y en el móvil. Gratis durante la fase de validación.
+      hero:
+        eyebrow: Juntos, incluso a distancia
+        headline: Celebrar juntos, aunque estén lejos.
+        subheadline: Invitaciones, listas de deseos y amigo invisible — simple, bonito y pensado para el celular.
+        cta_primary: Crear evento gratis
+        cta_secondary: Cómo funciona
+        image_alt: Familia reunida usando Juntos — conectar, celebrar y guardar recuerdos
+      problem:
+        title: Basta de grupos caóticos en WhatsApp
+        before: Hojas de cálculo, capturas, enlaces perdidos y sorteos manuales de último momento. Organizar un amigo invisible o una celebración familiar se vuelve una maratón de mensajes.
+        solution_label: Con Juntos
+        after: Invitaciones por enlace, RSVP claro, wishlist con cualquier tienda y sorteo automático con tus reglas — todo en un lugar, mobile-first.
+      steps:
+        title: Cómo funciona
+        subtitle: Cuatro pasos desde la invitación hasta el regalo ideal.
+        items:
+          create:
+            icon: calendar-days
+            title: Crea el evento
+            description: Título, fecha y portada. Solo toma unos minutos.
+          invite:
+            icon: envelope
+            title: Invita a todos
+            description: Cada persona recibe un enlace único por correo.
+          wishlist:
+            icon: list
+            title: Arma la wishlist
+            description: Enlaces de cualquier tienda segura, con rango de precio y notas.
+          draw:
+            icon: gift
+            title: Sortea con privacidad
+            description: Cada uno ve solo a quien le tocó. Exclusiones de parejas y reglas personalizadas.
+      audiences:
+        title: Para quién es
+        subtitle: Familias, amigos y equipos que quieren celebrar sin complicaciones.
+        items:
+          family: Familias a distancia — abuelos, primos y parientes en otras ciudades o países.
+          friends: Grupos de amigos — Navidad, baby shower, despedidas o cumpleaños sorpresa.
+          remote: Equipos remotos — confraternizaciones online con RSVP y wishlist.
+          seasonal: Temporadas festivas — organiza con anticipación y recordatorios por correo.
+          casual: Quienes no quieren otra app — funciona en el navegador, mobile-first.
+          organizers: Organizadores novatos — flujo guiado, sin hoja de cálculo.
+      highlights:
+        title: Por qué Juntos
+        items:
+          mobile:
+            icon: mobile-screen
+            title: Mobile-first
+            description: Hecho para invitar y responder desde el celular, sin fricción.
+          free:
+            icon: heart
+            title: Gratis en validación
+            description: Sin tarjeta de crédito mientras validamos el producto contigo.
+          links:
+            icon: link
+            title: Invitaciones por enlace
+            description: Cada invitado accede al RSVP y wishlist con un enlace seguro y único.
+          stores:
+            icon: bag-shopping
+            title: Wishlist abierta
+            description: Pega enlaces de cualquier tienda HTTPS confiable — sin quedar atado a un marketplace.
+      faq:
+        title: Preguntas frecuentes
+        items:
+          free:
+            question: ¿Es gratis?
+            answer: Sí, durante la fase de validación. Queremos feedback real antes de pensar en planes de pago.
+          privacy:
+            question: ¿El sorteo es privado?
+            answer: Sí. Cada participante ve solo a quien le tocó. El organizador no ve los pares — solo quién confirmó o rechazó.
+          account:
+            question: ¿Los invitados necesitan cuenta?
+            answer: No. El enlace de invitación basta para RSVP y wishlist. Quien quiera puede registrarse después para ver todas sus invitaciones.
+          languages:
+            question: ¿Qué idiomas hay disponibles?
+            answer: Portugués (Brasil), inglés y español. Usa el selector del pie de página para cambiar.
+          stores:
+            question: ¿Puedo poner enlaces de cualquier tienda?
+            answer: Sí, siempre que sea HTTPS y pase la validación de seguridad. No hay whitelist de marketplace en el MVP.
+      cta:
+        title: ¿Listo para organizar tu próximo evento?
+        subtitle: Crea tu cuenta en segundos e invita a quienes importan.
+        button: Empezar gratis

@@ -33,6 +33,8 @@ class Events::ParticipantsController < ApplicationController
   def send_invite
     authorize! :update, @participant
     SendInvitationJob.perform_later(@participant.id)
+    PlatformAnalytics.track("invite.sent", user: current_user, request: request,
+                            participant_id: @participant.id, event_id: @event.id)
     redirect_to event_path(@event), notice: t(".invite_queued")
   rescue Errno::ECONNREFUSED, Errno::EHOSTUNREACH, Net::OpenTimeout, Net::ReadTimeout, SocketError => e
     Rails.logger.error("[mail] send_invite failed (#{ENV.fetch('MAILCATCHER_HOST', 'localhost')}:#{ENV.fetch('MAILCATCHER_PORT', 1025)}): #{e.class}: #{e.message}")

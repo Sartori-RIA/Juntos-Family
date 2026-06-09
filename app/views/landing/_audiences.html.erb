@@ -1,0 +1,14 @@
+<section class="mx-auto max-w-5xl <%= page_gutter %> py-16 sm:py-20">
+  <div class="mx-auto max-w-2xl text-center">
+    <h2 class="text-2xl font-semibold text-stone-900 sm:text-3xl"><%= t("landing.show.audiences.title") %></h2>
+    <p class="mt-3 text-base text-stone-600"><%= t("landing.show.audiences.subtitle") %></p>
+  </div>
+
+  <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <% landing_audiences.each do |audience| %>
+      <li class="<%= page_section %> text-sm leading-relaxed text-stone-700">
+        <%= audience %>
+      </li>
+    <% end %>
+  </ul>
+</section>

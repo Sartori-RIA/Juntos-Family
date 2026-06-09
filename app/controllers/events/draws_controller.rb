@@ -11,6 +11,7 @@ class Events::DrawsController < ApplicationController
     end
 
     participant_ids = run_draw!
+    PlatformAnalytics.track("draw.completed", user: current_user, request: request, event_id: @event.id)
     notify_draw_participants!(participant_ids)
     redirect_to event_path(@event), notice: t(".created")
   rescue DrawServices::AssignmentGenerator::Error => e

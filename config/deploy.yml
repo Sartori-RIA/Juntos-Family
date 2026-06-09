@@ -28,6 +28,8 @@ env:
     - RAILS_MASTER_KEY
     - DB_PASSWORD
     - SENTRY_DSN
+    - GOOGLE_OAUTH_CLIENT_ID
+    - GOOGLE_OAUTH_CLIENT_SECRET
   clear:
     SOLID_QUEUE_IN_PUMA: true
     DB_HOST: juntos_family-db

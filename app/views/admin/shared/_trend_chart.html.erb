@@ -1,0 +1,22 @@
+<% max = series.values.max.to_f %>
+<% max = 1 if max.zero? %>
+
+<div class="space-y-2">
+  <h3 class="text-sm font-medium text-stone-700"><%= title %></h3>
+  <div class="flex h-24 items-end gap-1">
+    <% series.each do |day, value| %>
+      <div class="group flex flex-1 flex-col items-center justify-end">
+        <div class="w-full rounded-t bg-amber-400 group-hover:bg-amber-500"
+             style="height: <%= [(value.to_f / max * 100), 4].max.round %>%"
+             title="<%= l(day) %>: <%= value.to_i %>"></div>
+      </div>
+    <% end %>
+  </div>
+  <% if series.any? %>
+    <p class="text-xs text-stone-500">
+      <%= l(series.keys.first, format: :short) %> — <%= l(series.keys.last, format: :short) %>
+    </p>
+  <% else %>
+    <p class="text-xs text-stone-500"><%= t("admin.shared.no_trend_data") %></p>
+  <% end %>
+</div>

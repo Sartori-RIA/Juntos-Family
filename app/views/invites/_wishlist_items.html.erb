@@ -2,14 +2,22 @@
   <% items.each do |item| %>
     <li class="flex flex-wrap items-start justify-between gap-3 py-3">
       <div class="min-w-0 flex-1">
-        <%= link_to item.url,
-              target: "_blank",
-              rel: "noopener noreferrer nofollow",
-              referrerpolicy: "no-referrer",
-              class: "inline-flex items-start gap-1.5 break-all text-sm font-medium text-amber-800 hover:underline" do %>
-          <%= fa_icon "arrow-up-right-from-square", size: :xs, class: "mt-0.5 shrink-0" %>
-          <span><%= item.url %></span>
+        <% if item.linked? %>
+          <%= link_to item.url,
+                target: "_blank",
+                rel: "noopener noreferrer nofollow",
+                referrerpolicy: "no-referrer",
+                class: "inline-flex items-start gap-1.5 break-all text-sm font-medium text-amber-800 hover:underline" do %>
+            <%= fa_icon "arrow-up-right-from-square", size: :xs, class: "mt-0.5 shrink-0" %>
+            <span><%= item.url %></span>
+          <% end %>
+          <% if item.description.present? %>
+            <p class="mt-1 text-sm text-stone-700"><%= item.description %></p>
+          <% end %>
+        <% else %>
+          <p class="text-sm font-medium text-stone-900"><%= item.description %></p>
         <% end %>
+
         <% if item.price_min.present? || item.price_max.present? %>
           <p class="mt-1 text-xs text-stone-500">
             <%= t("invites.wishlist.price_range",
@@ -17,6 +25,14 @@
                   max: item.price_max) %>
           </p>
         <% end %>
+
+        <% if local_assigns[:event] && wishlist_item_over_budget?(item, event) %>
+          <p class="mt-1 inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-800">
+            <%= fa_icon "circle-exclamation", size: :xs %>
+            <%= t("invites.wishlist.over_budget", amount: gift_budget_label(event)) %>
+          </p>
+        <% end %>
+
         <% if item.notes.present? %>
           <p class="mt-1 text-sm text-stone-600"><%= item.notes %></p>
         <% end %>

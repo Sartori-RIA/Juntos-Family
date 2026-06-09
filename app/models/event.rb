@@ -9,6 +9,12 @@ class Event < ApplicationRecord
 
   validates :title, presence: true
   validates :event_on, presence: true
+  validates :gift_budget_max,
+            numericality: { greater_than_or_equal_to: 0, allow_nil: true }
+  validate :meeting_url_must_be_safe, if: -> { remote? && meeting_url.present? }
+  validate :calendar_required_for_google_meet, if: :create_google_meet?
+
+  before_validation :clear_remote_fields_unless_remote
 
   def drawn?
     draw&.completed?
@@ -40,5 +46,35 @@ class Event < ApplicationRecord
     return :pending_rsvps if pending_rsvps_count.positive?
 
     :ready_to_draw
+  end
+
+  def online_meeting?
+    remote? && meeting_url.present?
+  end
+
+  def needs_google_meet_creation?
+    remote? && create_google_meet? && meeting_url.blank? && google_calendar_event_id.blank?
+  end
+
+  private
+
+  def clear_remote_fields_unless_remote
+    return if remote?
+
+    self.meeting_url = nil
+    self.create_google_meet = false
+  end
+
+  def calendar_required_for_google_meet
+    return if user&.google_calendar_authorized?
+
+    errors.add(:create_google_meet, :calendar_not_authorized)
+  end
+
+  def meeting_url_must_be_safe
+    validator = Events::MeetingUrlValidator.new(meeting_url)
+    return if validator.valid?
+
+    errors.add(:meeting_url, I18n.t("activerecord.errors.models.event.attributes.meeting_url.#{validator.error_key}"))
   end
 end

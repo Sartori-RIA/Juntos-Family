@@ -1,0 +1,21 @@
+<% content_for :title, t(".title") %>
+
+<section class="mx-auto max-w-md space-y-6">
+  <header class="space-y-2 text-center">
+    <h1 class="text-2xl font-semibold text-stone-900"><%= t(".title") %></h1>
+    <p class="text-sm text-stone-600"><%= t(".subtitle", email: @user.email) %></p>
+    <p class="text-sm text-stone-500"><%= t(".no_new_account") %></p>
+  </header>
+
+  <%= simple_form_for :google_account_link, url: google_account_link_path, html: { class: page_section } do |f| %>
+    <%= f.input :password, required: true, autofocus: true, autocomplete: "current-password",
+          label: t(".password_label"),
+          hint: t(".password_hint") %>
+    <%= f.button :submit, t(".submit"), class: SimpleFormJuntos::BTN_FULL %>
+  <% end %>
+
+  <div class="space-y-2 text-center text-sm">
+    <%= link_to t("devise.shared.forgot_password"), new_user_password_path, class: "text-stone-600 hover:underline" %>
+    <%= link_to t(".cancel"), new_user_session_path, class: "block text-stone-600 hover:underline" %>
+  </div>
+</section>

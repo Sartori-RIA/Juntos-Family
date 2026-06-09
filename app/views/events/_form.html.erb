@@ -1,9 +1,46 @@
-<%= simple_form_for event, html: { class: page_section } do |f| %>
+<%= simple_form_for event,
+      html: {
+        class: page_section,
+        data: {
+          controller: "event-remote-form",
+          event_remote_form_calendar_value: current_user.google_calendar_authorized?
+        }
+      } do |f| %>
   <%= f.error_notification %>
 
   <%= f.input :title, required: true, autofocus: true %>
   <%= f.input :description, as: :text, input_html: { rows: 3 } %>
   <%= f.input :event_on, as: :date, html5: true, required: true %>
+  <%= f.input :remote,
+        as: :boolean,
+        label: t(".remote_label"),
+        hint: t(".remote_hint"),
+        input_html: { data: { event_remote_form_target: "remoteInput", action: "change->event-remote-form#toggle" } } %>
+
+  <div data-event-remote-form-target="meetSection" class="<%= "hidden" unless event.remote? %> space-y-4">
+    <% if current_user.google_calendar_authorized? %>
+      <%= f.input :create_google_meet,
+            as: :boolean,
+            label: t(".create_google_meet_label"),
+            hint: t(".create_google_meet_hint"),
+            input_html: { data: { event_remote_form_target: "meetToggle", action: "change->event-remote-form#toggleMeet" } } %>
+    <% else %>
+      <p class="text-sm text-stone-600"><%= t(".calendar_not_authorized") %></p>
+    <% end %>
+
+    <div data-event-remote-form-target="meetingUrlField">
+      <%= f.input :meeting_url,
+            label: t(".meeting_url_label"),
+            hint: t(".meeting_url_hint"),
+            input_html: { placeholder: "https://meet.google.com/abc-defg-hij" } %>
+    </div>
+  </div>
+
+  <%= f.input :gift_budget_max,
+        label: t(".gift_budget_max_label"),
+        hint: t(".gift_budget_max_hint"),
+        input_html: { step: 0.01, min: 0 } %>
+
   <%= f.input :cover, as: :file, input_html: { accept: "image/*", class: SimpleFormJuntos::FILE } %>
   <% if event.cover.attached? %>
     <p class="text-xs text-stone-500"><%= t(".current_cover") %></p>

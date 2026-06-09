@@ -1,0 +1,96 @@
+pt-BR:
+  landing:
+    header:
+      sign_up: Cadastrar
+    footer:
+      copyright: "© %{year} Juntos. Todos os direitos reservados."
+      locales:
+        pt_BR: PT
+        en: EN
+        es: ES
+    show:
+      title: Amigo secreto e eventos em família
+      meta_description: Convites, listas de desejos e sorteio de amigo secreto — simples, bonito e no celular. Grátis na fase de validação.
+      hero:
+        eyebrow: Juntos, mesmo à distância
+        headline: Celebrar juntos, mesmo longe.
+        subheadline: Convites, listas de desejos e amigo secreto — simples, bonito e no celular.
+        cta_primary: Criar evento grátis
+        cta_secondary: Como funciona
+        image_alt: Família reunida usando o Juntos — conecte, celebre e guarde memórias
+      problem:
+        title: Chega de grupos caóticos no WhatsApp
+        before: Planilhas, prints, links perdidos e sorteios na mão de última hora. Organizar um amigo secreto ou uma celebração em família vira uma maratona de mensagens.
+        solution_label: Com o Juntos
+        after: Convites por link, RSVP claro, lista de desejos com qualquer loja e sorteio automático respeitando as regras — tudo em um lugar, pensado para o celular.
+      steps:
+        title: Como funciona
+        subtitle: Quatro passos do convite ao presente certo.
+        items:
+          create:
+            icon: calendar-days
+            title: Crie o evento
+            description: Título, data e capa. Leva poucos minutos.
+          invite:
+            icon: envelope
+            title: Convide a galera
+            description: Cada pessoa recebe um link único por e-mail.
+          wishlist:
+            icon: list
+            title: Monte a lista de desejos
+            description: Links de qualquer loja segura, com faixa de preço e observações.
+          draw:
+            icon: gift
+            title: Sorteie com segurança
+            description: Cada um vê só quem sorteou. Exclusões de casais e regras customizadas.
+      audiences:
+        title: Para quem é
+        subtitle: Famílias, amigos e times que querem celebrar sem complicação.
+        items:
+          family: Famílias à distância — avós, primos e parentes em cidades ou países diferentes.
+          friends: Grupos de amigos — Natal, chá de bebê, despedida ou aniversário surpresa.
+          remote: Times remotos — confraternizações online com RSVP e lista de desejos.
+          seasonal: Temporadas festivas — organize com antecedência e lembrete por e-mail.
+          casual: Quem não quer instalar mais um app — funciona no navegador, mobile-first.
+          organizers: Organizadores de primeira viagem — fluxo guiado, sem planilha.
+      highlights:
+        title: Por que usar o Juntos
+        items:
+          mobile:
+            icon: mobile-screen
+            title: Mobile-first
+            description: Feito para convidar e responder pelo celular, sem fricção.
+          free:
+            icon: heart
+            title: Grátis na validação
+            description: Sem cartão de crédito enquanto validamos o produto com você.
+          links:
+            icon: link
+            title: Convites por link
+            description: Cada convidado acessa RSVP e lista de desejos com um link seguro e único.
+          stores:
+            icon: bag-shopping
+            title: Lista de desejos aberta
+            description: Cole links de qualquer loja HTTPS confiável — sem ficar preso a um marketplace.
+      faq:
+        title: Perguntas frequentes
+        items:
+          free:
+            question: É gratuito?
+            answer: Sim, durante a fase de validação. Queremos ouvir feedback real antes de pensar em planos pagos.
+          privacy:
+            question: O sorteio é privado?
+            answer: Sim. Cada participante vê apenas quem sorteou. O organizador não vê os pares — só quem confirmou ou recusou.
+          account:
+            question: Convidados precisam criar conta?
+            answer: Não. O link do convite basta para RSVP e lista de desejos. Quem quiser pode criar conta depois para ver todos os convites em um lugar.
+          languages:
+            question: Quais idiomas estão disponíveis?
+            answer: Português (Brasil), inglês e espanhol. Use o seletor no rodapé para trocar.
+          stores:
+            question: Posso colocar links de qualquer loja?
+            answer: Sim, desde que seja HTTPS e passe na validação de segurança. Não há whitelist de marketplace no MVP.
+      cta:
+        title: Pronto para organizar seu próximo evento?
+        subtitle: Crie sua conta em segundos e convide quem importa.
+        button: Começar grátis

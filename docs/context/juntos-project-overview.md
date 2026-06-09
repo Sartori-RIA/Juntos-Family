@@ -1,6 +1,6 @@
 # Project: Juntos
 
-> Contexto fundacional do produto. Decisões derivadas em [`docs/adr/`](../adr/), plano MVP em [`docs/plans/mvp-product.md`](../plans/mvp-product.md).
+> Contexto fundacional do produto. Decisões derivadas em [`docs/adr/`](../adr/), plano MVP em [`docs/plans/01-mvp-product.md`](../plans/01-mvp-product.md).
 
 ---
 

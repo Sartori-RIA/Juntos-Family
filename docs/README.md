@@ -33,6 +33,9 @@
 | [0007](adr/0007-free-during-validation.md) | Gratuito durante fase de validação | Aceito |
 | [0008](adr/0008-wishlist-open-url-policy.md) | Wishlist: qualquer loja + validação de segurança | Aceito |
 | [0009](adr/0009-devise-argon2-authentication.md) | Devise + devise-argon2 | Aceito |
+| [0010](adr/0010-cancancan-authorization.md) | Autorização CanCanCan | Aceito |
+| [0011](adr/0011-google-oauth-sign-in.md) | Login com Google (OAuth 2.0) | Aceito |
+| [0012](adr/0012-google-calendar-oauth-tokens.md) | Tokens OAuth Google Calendar (Meet) | Aceito |
 
 ### Monetização (pós-validação)
 
@@ -63,15 +66,21 @@
 
 ## Planos
 
-| Plano | Fase |
-|-------|------|
-| [**MVP Produto**](plans/mvp-product.md) | **Atual** — eventos, sorteio, wishlist, emails |
-| [Wishlist com afiliados](plans/wishlist-affiliate-mvp.md) | Pós-validação |
-| [Painel admin & analytics](plans/admin-analytics-dashboard.md) | Pós-validação — usuários, uso, países, acessos |
-| [Landing, Google Sign-In e Meet](plans/landing-google-meet.md) | Pós-validação — marketing, OAuth, eventos remotos |
-| [Notificações pós-sorteio](plans/post-draw-rsvp-wishlist-notifications.md) | Planejado |
-| [CanCanCan — autorização](plans/cancancan-authorization.md) | Parcial (Fase D pendente) |
-| [Backlog futuro](plans/future-enhancements.md) | Roadmap estendido |
+Índice completo com status: [**docs/plans/README.md**](plans/README.md)
+
+| Nº | Plano | Status | Fase |
+|----|-------|--------|------|
+| 01 | [**MVP Produto**](plans/01-mvp-product.md) | completo | eventos, sorteio, wishlist, emails |
+| 02 | [CanCanCan](plans/02-cancancan-authorization/README.md) | em progresso | Fase E — hardening |
+| 03 | [Landing, Google Sign-In e Meet](plans/03-landing-google-meet.md) | completo | landing, OAuth, Meet manual |
+| 04 | [Vinculação conta Google](plans/04-google-account-linking/README.md) | aguardando | link proativo |
+| 05 | [Meet automático (Calendar API)](plans/05-google-meet-calendar-api/README.md) | aguardando | Meet via API |
+| 06 | [Notificações pós-sorteio](plans/06-post-draw-rsvp-wishlist-notifications/README.md) | aguardando | pós-MVP |
+| 07 | [Painel admin & analytics](plans/07-admin-analytics-dashboard/README.md) | aguardando | pós-validação |
+| 08 | [Wishlist com afiliados](plans/08-wishlist-affiliate-mvp.md) | aguardando | pós-validação |
+| 99 | [Backlog](plans/99-backlog.md) · [Roadmap](plans/99-future-enhancements.md) | índice | fila + visão |
+
+**Valores de status:** `aguardando` · `em progresso` · `completo` — ver [plans/README.md](plans/README.md).
 
 ## Como contribuir com documentação
 

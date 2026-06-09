@@ -20,6 +20,22 @@
     <% if @event.description.present? %>
       <p class="text-stone-700 leading-relaxed"><%= simple_format @event.description %></p>
     <% end %>
+
+    <% if @event.remote? %>
+      <p class="inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1 text-sm font-medium text-sky-800">
+        <%= fa_icon "video", size: :xs %>
+        <%= t(".remote_badge") %>
+      </p>
+    <% end %>
+
+    <% if @event.gift_budget_max.present? %>
+      <p class="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-sm font-medium text-amber-900">
+        <%= fa_icon "gift", size: :xs %>
+        <%= t(".gift_budget", amount: gift_budget_label(@event)) %>
+      </p>
+    <% end %>
+
+    <%= render "shared/meeting_link", event: @event %>
   </header>
 
   <%= render "status_banner", event: @event %>

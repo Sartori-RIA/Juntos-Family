@@ -1,0 +1,80 @@
+pt-BR:
+  admin:
+    nav:
+      overview: Visão geral
+      geography: Geografia
+      traffic: Tráfego
+      exports: Exportar
+    shared:
+      no_trend_data: Sem dados agregados ainda — o job noturno preenche esta área.
+    dashboard:
+      show:
+        eyebrow: Admin
+        title: Visão geral
+        subtitle: Métricas agregadas para validar se o produto está sendo usado.
+        users:
+          total: Usuários cadastrados
+          new_7d: Novos (7 dias)
+          new_30d: Novos (30 dias)
+          organizers: Organizadores
+          oauth_only: Só Google OAuth
+        trends:
+          title: Tendências (30 dias)
+          hint: Valores diários de eventos first-party agregados à meia-noite UTC.
+          new_users: Cadastros
+          sign_ins: Logins
+          events: Eventos criados
+        funnel:
+          title: Funil (30 dias)
+          hint: Contagens agregadas de convite → RSVP → sorteio → lista de desejos.
+          invite_sent: Convites enviados
+          invite_opened: Convites abertos
+          rsvp_updated: RSVPs atualizados
+          draw_completed: Sorteios concluídos
+          wishlist_item_added: Itens na lista de desejos
+        activity:
+          title: Atividade (organizadores)
+          hint: Baseado em last_seen_at — atualizado a cada ~15 min enquanto logado.
+          dau: DAU
+          wau: WAU
+          mau: MAU
+          dau_all: DAU (todos os usuários)
+        product:
+          title: Uso do produto
+          events: Eventos
+          events_last_30_days: Eventos (30 dias)
+          participants: Participantes
+          draws_completed: Sorteios concluídos
+          wishlists: Listas de desejos
+          wishlist_items: Itens na lista de desejos
+    geography:
+      show:
+        title: Geografia e idioma
+        subtitle: Distribuição agregada dos últimos 30 dias — sem PII.
+        countries:
+          title: Top países
+        locales:
+          title: Idiomas (locale)
+        empty: Ainda não há eventos com país ou locale registrados.
+    traffic:
+      show:
+        title: Tráfego
+        subtitle: "%{count} visitas nos últimos 30 dias (Ahoy, sem IP na UI)."
+        paths:
+          title: Rotas mais visitadas
+        hours:
+          title: Visitas por hora do dia
+          chart: Distribuição horária
+        empty: Ainda não há visitas registradas.
+    exports:
+      show:
+        title: Export e alertas
+        subtitle: Dados agregados para ops — sem tokens de convite.
+        download:
+          title: Exportar CSV
+          hint: Métricas diárias dos últimos 90 dias + totais resumidos.
+          button: Baixar CSV
+        alerts:
+          title: Alerta de queda de DAU
+          hint: "Configure no servidor:"
+          threshold_default: padrão 0,5 (50% abaixo da média de 7 dias

@@ -1,0 +1,19 @@
+<header class="sticky top-0 z-10 border-b border-stone-200/80 bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-5xl items-center justify-between <%= page_gutter %> py-4">
+    <%= link_to root_path, class: "text-lg font-semibold tracking-tight text-stone-900" do %>
+      <%= t("app.name") %>
+    <% end %>
+
+    <nav class="flex items-center gap-2 text-sm sm:gap-3">
+      <%= render "shared/google_sign_in_button", variant: :compact, icon_only: true %>
+      <%= link_to new_user_session_path, class: "inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 font-medium text-stone-700 hover:bg-stone-100" do %>
+        <%= fa_icon "right-to-bracket" %>
+        <span class="hidden sm:inline"><%= t("devise.shared.sign_in") %></span>
+      <% end %>
+      <%= link_to new_user_registration_path, class: "inline-flex min-h-11 items-center gap-2 rounded-lg bg-amber-500 px-3 py-2 font-medium text-white hover:bg-amber-600" do %>
+        <%= fa_icon "user-plus" %>
+        <span class="hidden sm:inline"><%= t("landing.header.sign_up") %></span>
+      <% end %>
+    </nav>
+  </div>
+</header>

@@ -7,16 +7,20 @@ pt-BR:
       rsvp_hint: Escolha uma opção abaixo para avisar o organizador.
       rsvp_submit: Enviar resposta
       assignment_title: Seu amigo secreto
-      assignment_hint: "Você sorteou %{name}. Veja a wishlist abaixo para ideias de presente."
-      no_wishlist_items: Ainda não há itens na wishlist.
+      assignment_hint: "Você sorteou %{name}. Veja a lista de desejos abaixo para ideias de presente."
+      no_wishlist_items: Ainda não há itens na lista de desejos.
     update:
       updated: Resposta registrada com sucesso.
     wishlist:
-      title: Sua wishlist
-      hint: Adicione links de lojas com ideias de presente.
+      title: Sua lista de desejos
+      hint: Adicione links ou descreva produtos de loja física.
       empty: Nenhum item ainda.
       add_item: Adicionar item
       remove_item: Remover
       price_range: "Faixa: %{min} – %{max}"
+      description_placeholder: "Ex.: Camiseta regata — loja Descontão, tamanho M"
+      url_hint: Link opcional — use a descrição para loja física.
+      budget_banner: "Presentes até %{amount}"
+      over_budget: "Acima do teto do evento (%{amount})"
       created: Item adicionado.
       destroyed: Item removido.

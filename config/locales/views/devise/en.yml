@@ -7,6 +7,12 @@ en:
       no_account: Don't have an account?
       have_account: Already have an account?
       forgot_password: Forgot your password?
+      or: or
+      continue_with_google: Continue with Google
+    omniauth_callbacks:
+      email_not_verified: Could not sign in — please verify your email with Google.
+      missing_email: Could not sign in — Google did not return an email address.
+      failure: Could not sign in with Google. Please try again.
     failure:
       unauthenticated: You need to sign in or sign up before continuing.
       invalid: Invalid email or password.
@@ -17,6 +23,7 @@ en:
       new:
         title: Sign in
         subtitle: Access your account to continue.
+        oauth_same_email_hint: Already have an account? Use the same email with Google — we won't create a duplicate.
         submit: Sign in
       remember_me: Remember me
     registrations:
@@ -24,10 +31,52 @@ en:
       new:
         title: Sign up
         subtitle: It takes less than a minute.
+        oauth_same_email_hint: Use the same email for password and Google sign-in to avoid duplicate accounts.
         submit: Sign up
         password_hint:
           one: "%{count} character minimum"
           other: "%{count} characters minimum"
+      edit:
+        title: My account
+        oauth_hint: You signed in with Google. Set a password below if you also want email sign-in.
+        email_readonly: Email comes from your Google account.
+        country_code: Country (ISO)
+        country_code_hint: "Optional — e.g. BR, US. Helps aggregated admin metrics."
+        preferred_locale: Preferred language
+        preferred_locale_blank: Use session language
+        set_password: Set password
+        password_blank_hint: Leave blank to keep unchanged.
+        current_password_hint: We need your current password to confirm changes.
+        submit: Save changes
+        back: Back to events
+        connect_google: Link Google
+        google_linked: Google linked successfully.
+        google_link_errors:
+          email_not_verified: Verify your email with Google before linking.
+          missing_email: Google did not return an email address.
+          email_mismatch: Google email must match your account email.
+          already_linked: Your account is already linked to Google.
+          uid_taken: This Google account is already linked to another user.
+        calendar_authorized: Google Calendar authorized successfully.
+        calendar_errors:
+          not_linked: Link your Google account before authorizing Calendar.
+          email_not_verified: Verify your email with Google before authorizing Calendar.
+          missing_email: Google did not return an email address.
+          email_mismatch: Google email must match your account email.
+        connected_accounts:
+          title: Connected accounts
+          hint: Sign in with password or Google using the same email.
+          google_linked: Google connected
+          not_linked: Connect Google to sign in without a password.
+          unlink: Unlink
+          unlink_confirm: Unlink Google from this account?
+          oauth_only_unlink: Set a password below before unlinking Google.
+          calendar_title: Google Calendar
+          calendar_hint: Required to auto-create Meet links for remote events.
+          calendar_authorized: Calendar authorized
+          calendar_authorize: Authorize Calendar
+          calendar_revoke: Revoke Calendar
+          calendar_revoke_confirm: Revoke Google Calendar access?
     passwords:
       new:
         title: Reset password

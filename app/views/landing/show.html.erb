@@ -1,0 +1,18 @@
+<% content_for :title, t("landing.show.title") %>
+<% content_for :meta_description, t("landing.show.meta_description") %>
+<% content_for :meta_image, absolute_url("/og-image.png") %>
+<% content_for :twitter_card, "summary_large_image" %>
+<% content_for :head do %>
+  <% I18n.available_locales.each do |locale| %>
+    <link rel="alternate" hreflang="<%= locale.to_s.tr("_", "-") %>" href="<%= root_url(locale: locale) %>" />
+  <% end %>
+  <link rel="alternate" hreflang="x-default" href="<%= root_url(locale: I18n.default_locale) %>" />
+<% end %>
+
+<%= render "landing/hero" %>
+<%= render "landing/problem" %>
+<%= render "landing/steps" %>
+<%= render "landing/audiences" %>
+<%= render "landing/highlights" %>
+<%= render "landing/faq" %>
+<%= render "landing/cta" %>

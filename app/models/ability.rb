@@ -7,8 +7,10 @@ class Ability
     return unless user
 
     can :read, :my_invites
+    can :update, User, id: user.id
     organizer_abilities(user)
     invitee_abilities(user)
+    admin_abilities(user) if user.admin?
   end
 
   private
@@ -38,5 +40,9 @@ class Ability
     can :update, Participant, id: participant.id
     can :manage, Wishlist, participant_id: participant.id
     can :manage, WishlistItem, wishlist: { participant_id: participant.id }
+  end
+
+  def admin_abilities(_user)
+    can :manage, :admin_dashboard
   end
 end

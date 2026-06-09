@@ -13,10 +13,14 @@ es:
       updated: Respuesta guardada.
     wishlist:
       title: Tu wishlist
-      hint: Añade enlaces de tiendas con ideas de regalo.
+      hint: Añade enlaces o describe productos de tienda física.
       empty: Sin items aún.
       add_item: Añadir item
       remove_item: Quitar
       price_range: "Rango: %{min} – %{max}"
+      description_placeholder: "Ej.: Camiseta regata — tienda Descontão, talla M"
+      url_hint: Enlace opcional — usa la descripción para tienda física.
+      budget_banner: "Regalos hasta %{amount}"
+      over_budget: "Por encima del tope del evento (%{amount})"
       created: Item añadido.
       destroyed: Item eliminado.

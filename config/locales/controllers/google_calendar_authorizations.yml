@@ -1,0 +1,14 @@
+pt-BR:
+  google_calendar_authorizations:
+    destroy:
+      revoked: Acesso ao Google Calendar revogado.
+
+en:
+  google_calendar_authorizations:
+    destroy:
+      revoked: Google Calendar access revoked.
+
+es:
+  google_calendar_authorizations:
+    destroy:
+      revoked: Acceso a Google Calendar revocado.

@@ -1,0 +1,96 @@
+en:
+  landing:
+    header:
+      sign_up: Sign up
+    footer:
+      copyright: "© %{year} Juntos. All rights reserved."
+      locales:
+        pt_BR: PT
+        en: EN
+        es: ES
+    show:
+      title: Secret Santa and family events
+      meta_description: Invites, wishlists, and Secret Santa draws — simple, beautiful, and mobile-first. Free during our validation phase.
+      hero:
+        eyebrow: Together, even when apart
+        headline: Celebrate together, even from afar.
+        subheadline: Invites, wishlists, and Secret Santa — simple, beautiful, and built for your phone.
+        cta_primary: Create a free event
+        cta_secondary: How it works
+        image_alt: Family gathered using Juntos — connect, celebrate, and keep memories
+      problem:
+        title: No more chaotic group chats
+        before: Spreadsheets, screenshots, lost links, and last-minute manual draws. Organizing Secret Santa or a family celebration becomes a marathon of messages.
+        solution_label: With Juntos
+        after: Link invites, clear RSVPs, wishlists from any store, and automatic draws with your rules — all in one place, mobile-first.
+      steps:
+        title: How it works
+        subtitle: Four steps from invite to the right gift.
+        items:
+          create:
+            icon: calendar-days
+            title: Create your event
+            description: Title, date, and cover photo. It only takes a few minutes.
+          invite:
+            icon: envelope
+            title: Invite everyone
+            description: Each guest gets a unique link by email.
+          wishlist:
+            icon: list
+            title: Build the wishlist
+            description: Links from any safe store, with price range and notes.
+          draw:
+            icon: gift
+            title: Draw with privacy
+            description: Each person only sees who they drew. Couple exclusions and custom rules supported.
+      audiences:
+        title: Who it's for
+        subtitle: Families, friends, and teams who want to celebrate without the hassle.
+        items:
+          family: Long-distance families — grandparents, cousins, and relatives in different cities or countries.
+          friends: Friend groups — Christmas, baby showers, farewells, or surprise birthdays.
+          remote: Remote teams — online celebrations with RSVP and wishlists.
+          seasonal: Holiday seasons — plan ahead with email reminders.
+          casual: People who don't want another app — works in the browser, mobile-first.
+          organizers: First-time organizers — guided flow, no spreadsheet required.
+      highlights:
+        title: Why Juntos
+        items:
+          mobile:
+            icon: mobile-screen
+            title: Mobile-first
+            description: Built to invite and respond from your phone, without friction.
+          free:
+            icon: heart
+            title: Free during validation
+            description: No credit card while we validate the product with real users.
+          links:
+            icon: link
+            title: Link-based invites
+            description: Each guest accesses RSVP and wishlist through a secure, unique link.
+          stores:
+            icon: bag-shopping
+            title: Open wishlist
+            description: Paste links from any trusted HTTPS store — not locked to one marketplace.
+      faq:
+        title: Frequently asked questions
+        items:
+          free:
+            question: Is it free?
+            answer: Yes, during the validation phase. We want real feedback before considering paid plans.
+          privacy:
+            question: Is the draw private?
+            answer: Yes. Each participant only sees who they drew. The organizer does not see pairs — only RSVP status.
+          account:
+            question: Do guests need an account?
+            answer: No. The invite link is enough for RSVP and wishlist. Guests can sign up later to see all their invites in one place.
+          languages:
+            question: Which languages are available?
+            answer: Portuguese (Brazil), English, and Spanish. Use the footer switcher to change language.
+          stores:
+            question: Can I add links from any store?
+            answer: Yes, as long as it's HTTPS and passes our safety validation. There is no marketplace whitelist in the MVP.
+      cta:
+        title: Ready to plan your next event?
+        subtitle: Create your account in seconds and invite the people who matter.
+        button: Get started free

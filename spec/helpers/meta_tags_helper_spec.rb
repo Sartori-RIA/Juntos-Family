@@ -16,6 +16,11 @@ RSpec.describe MetaTagsHelper, type: :helper do
     it "returns default meta description" do
       expect(helper.page_description).to eq(I18n.t("app.meta_description"))
     end
+
+    it "returns content description when set" do
+      helper.content_for(:meta_description, "Landing copy")
+      expect(helper.page_description).to eq("Landing copy")
+    end
   end
 
   describe "#meta_tags" do
@@ -23,6 +28,7 @@ RSpec.describe MetaTagsHelper, type: :helper do
       html = helper.meta_tags
       expect(html).to include('name="description"')
       expect(html).to include('property="og:title"')
+      expect(html).to include('property="og:image"')
       expect(html).to include('name="twitter:card"')
     end
   end

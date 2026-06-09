@@ -1,0 +1,6 @@
+pt-BR:
+  user_google_identities:
+    destroy:
+      unlinked: Google desvinculado da sua conta.
+      oauth_only: Defina uma senha em Minha conta antes de desvincular o Google.
+      not_linked: Sua conta não está vinculada ao Google.

@@ -1,0 +1,80 @@
+en:
+  admin:
+    nav:
+      overview: Overview
+      geography: Geography
+      traffic: Traffic
+      exports: Export
+    shared:
+      no_trend_data: No aggregated data yet — the nightly job fills this section.
+    dashboard:
+      show:
+        eyebrow: Admin
+        title: Overview
+        subtitle: Aggregate metrics to see whether the product is being used.
+        users:
+          total: Registered users
+          new_7d: New (7 days)
+          new_30d: New (30 days)
+          organizers: Organizers
+          oauth_only: Google OAuth only
+        trends:
+          title: Trends (30 days)
+          hint: Daily first-party event totals aggregated at midnight UTC.
+          new_users: Sign-ups
+          sign_ins: Sign-ins
+          events: Events created
+        funnel:
+          title: Funnel (30 days)
+          hint: Aggregated counts from invite → RSVP → draw → wishlist.
+          invite_sent: Invites sent
+          invite_opened: Invites opened
+          rsvp_updated: RSVPs updated
+          draw_completed: Draws completed
+          wishlist_item_added: Wishlist items added
+        activity:
+          title: Activity (organizers)
+          hint: Based on last_seen_at — updated about every 15 minutes while signed in.
+          dau: DAU
+          wau: WAU
+          mau: MAU
+          dau_all: DAU (all users)
+        product:
+          title: Product usage
+          events: Events
+          events_last_30_days: Events (30 days)
+          participants: Participants
+          draws_completed: Completed draws
+          wishlists: Wishlists
+          wishlist_items: Wishlist items
+    geography:
+      show:
+        title: Geography and locale
+        subtitle: Aggregated distribution for the last 30 days — no PII.
+        countries:
+          title: Top countries
+        locales:
+          title: Locales
+        empty: No events with country or locale recorded yet.
+    traffic:
+      show:
+        title: Traffic
+        subtitle: "%{count} visits in the last 30 days (Ahoy, no IP in the UI)."
+        paths:
+          title: Top paths
+        hours:
+          title: Visits by hour of day
+          chart: Hourly distribution
+        empty: No visits recorded yet.
+    exports:
+      show:
+        title: Export and alerts
+        subtitle: Aggregated ops data — no invite tokens.
+        download:
+          title: Export CSV
+          hint: Daily metrics for the last 90 days plus summary totals.
+          button: Download CSV
+        alerts:
+          title: DAU drop alert
+          hint: "Configure on the server:"
+          threshold_default: default 0.5 (50% below 7-day average)

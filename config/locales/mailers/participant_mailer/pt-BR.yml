@@ -1,9 +1,12 @@
 pt-BR:
   participant_mailer:
+    shared:
+      meeting_label: "Encontro online:"
+      meeting_auto_created: "Sala criada automaticamente pelo Google:"
     invitation:
       subject: "Convite: %{event}"
       heading: "Você foi convidado para %{event}"
-      body: "Confirme sua presença e monte sua wishlist pelo link abaixo."
+      body: "Confirme sua presença e monte sua lista de desejos pelo link abaixo."
       cta: Ver convite
     draw_notification:
       subject: "Sorteio realizado: %{event}"

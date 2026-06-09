@@ -18,12 +18,23 @@
             <span class="hidden sm:inline"><%= t("events.index.title") %></span>
           <% end %>
         <% end %>
+        <% if current_user.admin? %>
+          <%= link_to admin_root_path, class: "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-amber-800 hover:bg-amber-50" do %>
+            <%= fa_icon "chart-line" %>
+            <span class="hidden sm:inline"><%= t("admin.dashboard.show.title") %></span>
+          <% end %>
+        <% end %>
         <span class="hidden text-stone-600 md:inline"><%= current_user.name %></span>
+        <%= link_to edit_user_registration_path, class: "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>
+          <%= fa_icon "user-gear" %>
+          <span class="hidden sm:inline"><%= t("devise.registrations.edit.title") %></span>
+        <% end %>
         <%= button_to destroy_user_session_path, method: :delete, class: "inline-flex cursor-pointer items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>
           <%= fa_icon "right-from-bracket" %>
           <span class="hidden sm:inline"><%= t("devise.shared.sign_out") %></span>
         <% end %>
       <% else %>
+        <%= render "shared/google_sign_in_button", variant: :compact, icon_only: true %>
         <%= link_to new_user_session_path, class: "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>
           <%= fa_icon "right-to-bracket" %>
           <%= t("devise.shared.sign_in") %>

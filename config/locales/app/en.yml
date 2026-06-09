@@ -1,4 +1,8 @@
 en:
+  locales:
+    "pt-BR": Portuguese (Brazil)
+    en: English
+    es: Spanish
   app:
     name: Juntos
     tagline: Together, even when apart

@@ -1,0 +1,8 @@
+en:
+  admin_mailer:
+    dau_drop_alert:
+      subject: "Admin alert: DAU drop on %{day}"
+      intro: "We detected a drop in active users on %{day}."
+      current: "Recorded DAU: %{count}"
+      baseline: "Previous 7-day average: %{count}"
+      drop: "Estimated drop: %{percent}%"

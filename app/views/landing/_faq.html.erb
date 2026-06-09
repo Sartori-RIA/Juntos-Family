@@ -1,0 +1,19 @@
+<section id="faq" class="mx-auto max-w-3xl <%= page_gutter %> py-16 sm:py-20">
+  <div class="text-center">
+    <h2 class="text-2xl font-semibold text-stone-900 sm:text-3xl"><%= t("landing.show.faq.title") %></h2>
+  </div>
+
+  <div class="mt-10 space-y-3">
+    <% landing_faq_items.each do |item| %>
+      <details class="<%= page_section %> group">
+        <summary class="cursor-pointer list-none font-medium text-stone-900 marker:content-none [&::-webkit-details-marker]:hidden">
+          <span class="flex items-center justify-between gap-3">
+            <%= item[:question] %>
+            <span class="text-amber-600 transition group-open:rotate-180" aria-hidden="true"><%= fa_icon "chevron-down", size: :xs %></span>
+          </span>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-stone-600"><%= item[:answer] %></p>
+      </details>
+    <% end %>
+  </div>
+</section>

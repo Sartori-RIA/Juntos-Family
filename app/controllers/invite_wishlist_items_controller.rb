@@ -9,6 +9,8 @@ class InviteWishlistItemsController < ApplicationController
     @item = WishlistItem.new(item_params.merge(wishlist: @wishlist))
 
     if @item.save
+      PlatformAnalytics.track("wishlist.item_added", user: current_user, request: request,
+                              participant_id: @participant.id, event_id: @participant.event_id)
       redirect_to invite_path(@participant.invite_token), notice: t("invites.wishlist.created")
     else
       @event = @participant.event
@@ -42,6 +44,6 @@ class InviteWishlistItemsController < ApplicationController
   end
 
   def item_params
-    params.require(:wishlist_item).permit(:url, :price_min, :price_max, :notes)
+    params.require(:wishlist_item).permit(:url, :description, :price_min, :price_max, :notes)
   end
 end

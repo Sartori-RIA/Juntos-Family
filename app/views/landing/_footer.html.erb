@@ -1,0 +1,28 @@
+<footer class="border-t border-stone-200 bg-white">
+  <div class="mx-auto max-w-5xl <%= page_gutter %> py-10">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="text-lg font-semibold text-stone-900"><%= t("app.name") %></p>
+        <p class="mt-1 text-sm text-stone-500"><%= t("app.tagline") %></p>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-4 text-sm">
+        <%= link_to new_user_session_path, class: "font-medium text-stone-700 hover:text-stone-900" do %>
+          <%= t("devise.shared.sign_in") %>
+        <% end %>
+        <span class="hidden text-stone-300 sm:inline" aria-hidden="true">·</span>
+        <div class="flex items-center gap-2">
+          <% locale_switch_links.each do |link| %>
+            <% if link[:current] %>
+              <span class="rounded-md bg-stone-100 px-2 py-1 font-medium text-stone-800"><%= link[:label] %></span>
+            <% else %>
+              <%= link_to link[:label], link[:url], class: "rounded-md px-2 py-1 font-medium text-stone-600 hover:bg-stone-50 hover:text-stone-900" %>
+            <% end %>
+          <% end %>
+        </div>
+      </nav>
+    </div>
+
+    <p class="mt-8 text-xs text-stone-400"><%= t("landing.footer.copyright", year: Time.current.year) %></p>
+  </div>
+</footer>

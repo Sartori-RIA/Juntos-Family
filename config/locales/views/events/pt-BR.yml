@@ -17,7 +17,7 @@ pt-BR:
       edit: Editar
       destroy: Excluir
       confirm_destroy: Tem certeza que deseja excluir este evento?
-      meta_description: "Organize %{title} com convites, wishlists e amigo secreto no Juntos."
+      meta_description: "Organize %{title} com convites, listas de desejos e amigo secreto no Juntos."
       participants_title: Participantes
       add_participant: Adicionar
       participants_empty: Nenhum participante ainda.
@@ -31,6 +31,11 @@ pt-BR:
       confirm_draw: Confirmar sorteio? Esta ação não pode ser desfeita.
       draw_unavailable: Adicione participantes e aguarde RSVPs para sortear.
       draw_completed: Sorteio concluído. Participantes foram notificados por e-mail.
+      remote_badge: Encontro online
+      gift_budget: "Presentes até %{amount}"
+    meeting:
+      join: Entrar na videoconferência
+      auto_created: Link criado automaticamente pelo Google
     status_banner:
       needs_participants: Adicione pelo menos 2 participantes elegíveis para habilitar o sorteio.
       pending_rsvps:
@@ -47,11 +52,22 @@ pt-BR:
       submit: Salvar alterações
     form:
       current_cover: Imagem de capa atual será substituída se você enviar outra.
+      remote_label: Evento remoto
+      remote_hint: Marque se o encontro será online.
+      meeting_url_label: Link da videoconferência
+      meeting_url_hint: Google Meet, Zoom ou Microsoft Teams (HTTPS).
+      create_google_meet_label: Usar Google Meet
+      create_google_meet_hint: Gera um link Meet no seu Google Calendar (opt-in).
+      calendar_not_authorized: Autorize o Google Calendar em Minha conta para gerar Meet automaticamente, ou cole um link manual abaixo.
+      gift_budget_max_label: Teto por presente (R$)
+      gift_budget_max_hint: Opcional — orienta quem compra sem bloquear itens acima do valor.
       cancel: Cancelar
     create:
       created: Evento criado com sucesso.
+      meet_sync_failed: Evento salvo, mas não foi possível criar o link do Meet. Cole um link manualmente.
     update:
       updated: Evento atualizado com sucesso.
+      meet_sync_failed: Evento salvo, mas não foi possível sincronizar o Meet com o Google Calendar.
     destroy:
       destroyed: Evento excluído.
     participants:

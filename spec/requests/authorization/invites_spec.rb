@@ -33,4 +33,15 @@ RSpec.describe "Authorization for invites", type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include(participant.event.title)
   end
+
+  it "does not allow deleting another participant wishlist item via token swap" do
+    guest = participants(:guest)
+    guest_item = guest.wishlist.items.create!(url: "https://example.com/gift", notes: "Book")
+    other_token = participants(:ana_participant).invite_token
+
+    delete invite_wishlist_item_path(other_token, guest_item)
+
+    expect(response).to have_http_status(:not_found)
+    expect(guest_item.reload).to be_persisted
+  end
 end

@@ -104,5 +104,5 @@ Visibilidade da wishlist: acessível a participantes do **mesmo evento** (para q
 ## Referências
 
 - [Context — Project Overview](../context/juntos-project-overview.md)
-- [Plano — MVP Produto](../plans/mvp-product.md)
+- [Plano — MVP Produto](../plans/01-mvp-product.md)
 - [ADR 0008 — URLs abertas](0008-wishlist-open-url-policy.md)
