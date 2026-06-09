@@ -35,7 +35,7 @@ env:
     DB_HOST: juntos_family-db
     DB_USERNAME: juntos
     DB_NAME: juntos_family_production
-    # APP_HOST: app.example.com
+    APP_HOST: juntos-family.com
 
 aliases:
   console: app exec --interactive --reuse "bin/rails console"

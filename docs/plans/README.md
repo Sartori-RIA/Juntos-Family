@@ -115,7 +115,7 @@ docs/plans/
 
 **Próximo produto:** 06 (pós-sorteio) ou 08 (afiliados)
 
-**Operacional (fora de plano):** deploy Kamal — [AGENTS.md](../../AGENTS.md#deploy-kamal--postgres)
+**Operacional (fora de plano):** deploy Railway ou Kamal — [deploy-railway.md](../guidelines/deploy-railway.md) · [AGENTS.md](../../AGENTS.md#deploy)
 
 ## Valores de status
 

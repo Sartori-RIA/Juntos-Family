@@ -155,7 +155,15 @@ O entrypoint usa `db:migrate` (não `schema:load`) para evitar esse estado em se
 
 ---
 
-## Deploy (Kamal)
+## Deploy
+
+### Railway
+
+Guia passo a passo: [`docs/guidelines/deploy-railway.md`](docs/guidelines/deploy-railway.md)
+
+Resumo: Postgres plugin → volume `/rails/storage` → envs (`RAILS_MASTER_KEY`, `DATABASE_URL`, `ACTIVE_RECORD_ENCRYPTION_*`, `SOLID_QUEUE_IN_PUMA=true`, `RESEND_API_KEY`, `MAIL_FROM`).
+
+### Kamal (VPS)
 
 1. Ajuste [`config/deploy.yml`](config/deploy.yml) (host, registry, `APP_HOST`)
 2. `.kamal/secrets`: `RAILS_MASTER_KEY`, `DB_PASSWORD`, `POSTGRES_PASSWORD`, `SENTRY_DSN`

@@ -23,3 +23,7 @@ en:
               too_long: is too long
               blocked_scheme: uses a disallowed address
               blocked_host: must be Google Meet, Zoom, or Microsoft Teams
+            cover:
+              invalid_content_type: must be JPEG, PNG, or WebP
+              file_too_large: must be 5 MB or smaller
+              invalid_image: is not a valid image

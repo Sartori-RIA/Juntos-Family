@@ -33,6 +33,8 @@ Ver [i18n-structure.md](i18n-structure.md).
 ## Uploads — Active Storage
 
 - Capas de evento e demais arquivos via **Active Storage**
+- Capa de evento: JPEG/PNG/WebP, máx. 5 MB, até 4096 px — validação server-side (`Events::CoverAttachmentValidator`) antes do save
+- **Produção:** `ACTIVE_STORAGE_SERVICE=amazon` + `AWS_*` (S3); dev/local usa disco em `storage/`
 
 ## Formulários — Simple Form
 

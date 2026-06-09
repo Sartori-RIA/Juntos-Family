@@ -101,7 +101,18 @@ MVP gratuito — Fases 1–7 **completo**. Épicos **02**, **04**, **05**, **07*
 
 Planos e status: [`docs/plans/README.md`](docs/plans/README.md)
 
-## Deploy (Kamal + Postgres)
+## Deploy
+
+### Railway (recomendado para MVP)
+
+1. Crie serviço web + plugin **Postgres** no [Railway](https://railway.com)
+2. Volume persistente: mount **`/rails/storage`**
+3. Variáveis: `RAILS_MASTER_KEY`, `DATABASE_URL` (automática), `ACTIVE_RECORD_ENCRYPTION_*`, `SOLID_QUEUE_IN_PUMA=true`, `RESEND_API_KEY`, `MAIL_FROM`
+4. Push na branch conectada — health check `GET /up`
+
+Guia completo: [`docs/guidelines/deploy-railway.md`](docs/guidelines/deploy-railway.md)
+
+### Kamal + Postgres (VPS)
 
 1. Ajuste `config/deploy.yml` (host, registry, `APP_HOST`)
 2. `.kamal/secrets`: `RAILS_MASTER_KEY`, `DB_PASSWORD`, `POSTGRES_PASSWORD` (mesmo valor), `SENTRY_DSN`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`

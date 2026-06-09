@@ -89,4 +89,36 @@ RSpec.describe Event, type: :model do
       expect(drawn.organizer_status).to eq(:drawn)
     end
   end
+
+  describe "cover attachment" do
+    include ActionDispatch::TestProcess::FixtureFile
+
+    let(:event) { create(:event) }
+
+    it "accepts a valid cover image on save" do
+      event.cover = fixture_file_upload("cover.png", "image/png")
+
+      expect(event).to be_valid
+      event.save!
+      expect(event.cover).to be_attached
+    end
+
+    it "rejects invalid cover uploads" do
+      event.cover = fixture_file_upload("not-image.txt", "image/png")
+
+      expect(event).not_to be_valid
+      expect(event.errors[:cover]).to be_present
+      expect(event.cover).not_to be_attached
+    end
+
+    it "keeps an existing cover when a new invalid upload is rejected" do
+      event.cover = fixture_file_upload("cover.png", "image/png")
+      event.save!
+
+      event.cover = fixture_file_upload("not-image.txt", "image/png")
+
+      expect(event).not_to be_valid
+      expect(event.reload.cover).to be_attached
+    end
+  end
 end
