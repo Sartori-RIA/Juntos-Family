@@ -25,7 +25,7 @@ Rails.application.configure do
   # config.asset_host = "http://assets.example.com"
 
   # Active Storage — :local (default) or :amazon (S3). See config/storage.yml and AWS_* env vars.
-  config.active_storage.service = ENV.fetch("ACTIVE_STORAGE_SERVICE", "local").to_sym
+  config.active_storage.service = :amazon
 
   # SSL-terminating reverse proxy (Railway, Kamal, etc.).
   config.assume_ssl = true
