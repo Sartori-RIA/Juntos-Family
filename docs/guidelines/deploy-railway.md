@@ -138,8 +138,9 @@ Ver [ADR 0011](../adr/0011-google-oauth-sign-in.md).
 ## 5. Deploy
 
 1. Push na branch conectada ao Railway
-2. `railway.toml` `startCommand` usa `/bin/bash -ec '...'` (Railway executa em exec form, sem shell — `&&` precisa de wrapper) para rodar `./bin/prepare-production-databases` antes do server
-3. Health check: `GET /up` (configurado em `railway.toml`)
+2. `railway.toml` `startCommand` usa `/bin/bash -ec '...'` (Railway executa em exec form, sem shell — `&&` precisa de wrapper) para rodar `./bin/prepare-production-databases` e depois `./bin/rails server` **sem Thruster** — Puma escuta em `$PORT` (injetado pelo Railway); Thruster fixa porta 80 e quebra o health check
+3. Não defina `PORT=3000` no Railway — o proxy do Railway encaminha tráfego público (HTTPS) para a porta dinâmica `$PORT` do container; externamente você acessa pela URL do serviço, não `:3000`
+4. Health check: `GET /up` (configurado em `railway.toml`)
 
 ## 6. Pós-deploy
 
@@ -161,6 +162,7 @@ Acesse `/admin`.
 | E-mails não saem | `RESEND_API_KEY` + `MAIL_FROM` com domínio verificado no Resend |
 | Jobs perdidos após redeploy | Volume em `/rails/storage` ausente |
 | `Could not find table 'solid_queue_recurring_tasks'` | SQLite de fila incompleto ou ausente no volume — confirme volume em `/rails/storage` e que `startCommand` inclui `prepare-production-databases`; se persistir, apague `storage/production_queue.sqlite3` e redeploy |
+| App sobe nos logs mas `/up` timeout | Thruster escuta :80, não `$PORT` — use `./bin/rails server` no `startCommand`; não force `PORT=3000` |
 | OAuth redirect mismatch | URIs no Google Console não batem com `APP_HOST` |
 
 ## Arquivos relacionados
