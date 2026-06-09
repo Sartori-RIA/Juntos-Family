@@ -2,9 +2,16 @@
 
 mkdir -p storage tmp/pids
 
-# If running the rails server then create or migrate existing database
-if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
-  ./bin/rails db:prepare
+server_mode=false
+for arg in "$@"; do
+  if [ "$arg" = "server" ]; then
+    server_mode=true
+    break
+  fi
+done
+
+if [ "$server_mode" = true ]; then
+  ./bin/prepare-production-databases
 fi
 
 exec "${@}"

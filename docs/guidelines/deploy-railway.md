@@ -138,8 +138,9 @@ Ver [ADR 0011](../adr/0011-google-oauth-sign-in.md).
 ## 5. Deploy
 
 1. Push na branch conectada ao Railway
-2. O entrypoint roda `db:prepare` antes do boot (Postgres + SQLite auxiliares)
-3. Health check: `GET /up` (configurado em `railway.toml`)
+2. `railway.toml` roda `preDeployCommand = ./bin/prepare-production-databases` (Postgres + SQLite auxiliares Solid*)
+3. O `docker-entrypoint` roda o mesmo script de novo antes do `server` (redundante, mas garante repair se o volume já existir)
+4. Health check: `GET /up` (configurado em `railway.toml`)
 
 ## 6. Pós-deploy
 
@@ -160,6 +161,7 @@ Acesse `/admin`.
 | `Blocked host` | Defina `APP_HOST` ou use domínio `*.up.railway.app` |
 | E-mails não saem | `RESEND_API_KEY` + `MAIL_FROM` com domínio verificado no Resend |
 | Jobs perdidos após redeploy | Volume em `/rails/storage` ausente |
+| `Could not find table 'solid_queue_recurring_tasks'` | SQLite de fila incompleto no volume — o entrypoint recarrega o schema no boot; se persistir, apague `storage/production_queue.sqlite3` no volume e redeploy |
 | OAuth redirect mismatch | URIs no Google Console não batem com `APP_HOST` |
 
 ## Arquivos relacionados

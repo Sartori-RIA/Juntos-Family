@@ -1,0 +1,29 @@
+#!/bin/bash -e
+
+# Runs before the web server on Railway/Kamal (via docker-entrypoint) and optionally
+# from railway.toml preDeployCommand. Prepares Postgres plus Solid Cache/Queue/Cable SQLite files.
+
+mkdir -p storage
+
+./bin/rails db:prepare
+
+ensure_sqlite_schema() {
+  local name=$1
+  local path=$2
+  local sentinel_table=$3
+
+  if [ ! -f "$path" ]; then
+    echo "Creating ${name} SQLite schema at ${path}..."
+    DISABLE_DATABASE_ENVIRONMENT_CHECK=1 ./bin/rails "db:schema:load:${name}"
+    return
+  fi
+
+  if ! sqlite3 "$path" "SELECT 1 FROM sqlite_master WHERE type='table' AND name='${sentinel_table}' LIMIT 1;" 2>/dev/null | grep -q 1; then
+    echo "Repairing incomplete ${name} SQLite schema at ${path}..."
+    DISABLE_DATABASE_ENVIRONMENT_CHECK=1 ./bin/rails "db:schema:load:${name}"
+  fi
+}
+
+ensure_sqlite_schema queue storage/production_queue.sqlite3 solid_queue_recurring_tasks
+ensure_sqlite_schema cache storage/production_cache.sqlite3 solid_cache_entries
+ensure_sqlite_schema cable storage/production_cable.sqlite3 solid_cable_messages
