@@ -54,7 +54,7 @@ Alinhado ao posicionamento: *“Together, even when apart.”* e ao público sec
 Fase 1 ─ Landing page pública (marketing + conversão)
 Fase 2 ─ Google Sign-In (Devise + OmniAuth)
 Fase 3a ─ Meet: campo manual + exibição no evento/convite
-Fase 3b ─ Meet: criação automática via Google Calendar API (opcional)
+Fase 3b ─ Meet: criação via Calendar API **somente se organizador ligar toggle** (opt-in)
 ```
 
 Ordem sugerida: **1 → 2 → 3a → 3b**. Meet manual entrega valor rápido; API exige escopos extras e consentimento.
@@ -258,7 +258,7 @@ Validador: `Events::MeetingUrlValidator` — HTTPS, host allowlist, sem javascri
 | Fase | Plano | Resumo |
 |------|-------|--------|
 | **2b** | [04 — Vinculação Google](./04-google-account-linking/README.md) | Vincular/desvincular em Minha conta; reforço do fluxo no login |
-| **3b** | [05 — Meet Calendar API](./05-google-meet-calendar-api/README.md) | Meet automático via Calendar; ADR 0012; fallback manual (3a) |
+| **3b** | [05 — Meet Calendar API](./05-google-meet-calendar-api/README.md) | Meet via Calendar **com toggle opt-in**; ADR 0012; fallback manual (3a) |
 
 Fluxo reativo de vinculação no login (senha na tela de link) **já entregue** neste plano (Fase 2a).
 
@@ -283,7 +283,7 @@ flowchart LR
   EMAIL --> APP
   APP --> REMOTE{Remoto?}
   REMOTE -->|Sim 3a| PASTE[Colar link Meet]
-  REMOTE -->|Sim 3b| API[Calendar API cria Meet]
+  REMOTE -->|Sim + toggle 3b| API[Calendar API cria Meet]
   PASTE --> INV[Convite / RSVP]
   API --> INV
 ```

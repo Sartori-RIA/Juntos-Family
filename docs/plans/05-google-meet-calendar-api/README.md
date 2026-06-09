@@ -27,8 +27,10 @@ Organizador com Google + Calendar autorizado marca evento remoto → app gera li
 
 | Decisão | Escolha |
 |---------|---------|
-| Quem usa | Organizador com identity Google + token Calendar |
-| Falha API | Warning + colar link manual |
+| Opt-in Meet | **Toggle** no formulário do evento — organizador escolhe se quer Meet; **default desligado** |
+| Remoto ≠ Meet obrigatório | `remote: true` sem Meet é válido (presencial online com Zoom colado depois, ou sem link ainda) |
+| Quem usa Meet automático | Organizador com identity Google + token Calendar **e** toggle ligado |
+| Falha API | Warning + colar link manual (3a) |
 | Participantes no Calendar | Não |
 | Zoom/Teams automático | Fora de escopo |
 

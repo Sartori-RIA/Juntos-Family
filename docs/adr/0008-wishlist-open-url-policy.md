@@ -18,9 +18,16 @@ Precisamos de política clara: **aberta para lojas**, **fechada para conteúdo p
 - **Não** rejeitar domínio só por não estar na lista de afiliados
 - Afiliados aplicam-se **apenas** a marketplaces com programa configurado ([ADR 0004](0004-brazil-marketplace-priority.md)); demais URLs são armazenadas e exibidas como informadas (normalizadas)
 
-### Validação obrigatória
+### Itens sem URL (emenda 2026-06-08)
 
-Toda URL passa por validador antes de persistir:
+- Link **não é obrigatório** — casos de loja física ou desejo sem página online
+- Item deve ter **URL segura** ou **`description`** textual (produto + onde comprar)
+- Validador de URL **não roda** quando `url` está em branco
+- Implementação: [plano 09a](../plans/09-wishlist-flexibility/09a-optional-url-store-items.md)
+
+### Validação obrigatória (quando há URL)
+
+Toda URL informada passa por validador antes de persistir:
 
 1. Esquema `http`/`https` apenas
 2. Host público — sem localhost, IPs privados ou link-local
@@ -58,6 +65,7 @@ Links externos com `target="_blank"`, `rel="noopener noreferrer nofollow"`. Sem 
 ## Critérios de aceite
 
 - [ ] URL de loja genérica (ex.: Magalu) salva e exibida
+- [ ] Item só com descrição (loja física) salvo sem URL
 - [ ] `javascript:`, `.sh`, localhost rejeitados com mensagem clara
 - [ ] Testes automatizados para casos aceitos e bloqueados
 - [ ] ADR 0004 entendido como escopo de **afiliado**, não de whitelist de domínio

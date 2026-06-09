@@ -31,6 +31,8 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 | BL-003 | Desvincular Google | planejado | P2 | [04b](./04-google-account-linking/04b-google-unlink.md) |
 | BL-004 | ADR 0012 + tokens Calendar | planejado | P2 | [05a](./05-google-meet-calendar-api/05a-calendar-tokens-adr.md) |
 | BL-005 | OAuth Calendar + Meet automático | planejado | P2 | [05b](./05-google-meet-calendar-api/05b-calendar-oauth.md) → [05c](./05-google-meet-calendar-api/05c-meet-create-on-event.md) |
+| BL-052 | Wishlist: URL opcional + loja física | planejado | P1 | [09a](./09-wishlist-flexibility/09a-optional-url-store-items.md) |
+| BL-053 | Evento: teto por presente | planejado | P1 | [09b](./09-wishlist-flexibility/09b-event-gift-budget-cap.md) |
 
 ---
 

@@ -36,6 +36,7 @@ docs/plans/
 ├── 06-post-draw-rsvp-wishlist-notifications/
 ├── 07-admin-analytics-dashboard/
 ├── 08-wishlist-affiliate-mvp.md
+├── 09-wishlist-flexibility/
 ├── 99-backlog.md
 └── 99-future-enhancements.md
 ```
@@ -96,6 +97,9 @@ docs/plans/
 | Nº | Plano | Status |
 |----|-------|--------|
 | 08 | [Wishlist afiliados](./08-wishlist-affiliate-mvp.md) | aguardando |
+| 09 | [Wishlist flexível + teto](./09-wishlist-flexibility/README.md) | aguardando |
+| ↳ 09a | [URL opcional / loja física](./09-wishlist-flexibility/09a-optional-url-store-items.md) | aguardando |
+| ↳ 09b | [Teto por presente](./09-wishlist-flexibility/09b-event-gift-budget-cap.md) | aguardando |
 | 99 | [Backlog](./99-backlog.md) · [Roadmap](./99-future-enhancements.md) | índice |
 
 ## Ordem sugerida (épicos)
@@ -108,8 +112,9 @@ docs/plans/
 | 06 | P2 | 01 |
 | 07 | P2 | 01, deploy |
 | 08 | P3 | 01, validação |
+| 09 | P1 | 01 (Fase 5) |
 
-**Próximo produto:** 04a → 04b → 05a → 05b → 05c
+**Próximo produto:** 09a → 09b · 04a → 04b → 05a → 05b → 05c
 
 **Operacional (fora de plano):** deploy Kamal — [AGENTS.md](../../AGENTS.md#deploy-kamal--postgres)
 

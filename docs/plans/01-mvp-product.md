@@ -97,6 +97,8 @@ app/services/draw/
 - [x] UI: quem sorteou X vê wishlist de X (após sorteio, dentro do evento)
 - [x] Links com `rel="noopener noreferrer nofollow"`; sem redirect proxy
 
+**Retrabalho planejado ([09 — Wishlist flexível](09-wishlist-flexibility/README.md)):** URL opcional (loja física) + teto por presente no evento.
+
 **Nota:** URLs armazenadas como originais — sem afiliados nesta fase. Afiliado só em ML/Shopee/Amazon BR depois.
 
 Plano de afiliados (fase posterior): [08-wishlist-affiliate-mvp.md](08-wishlist-affiliate-mvp.md)
