@@ -1,14 +1,16 @@
-# Plano — Autorização com CanCanCan
+# Plano 02 — Autorização com CanCanCan
 
+**Nº:** 02  
+**Arquivo:** `02-cancancan-authorization/README.md`  
 **Status:** em progresso  
 **Prioridade:** P1  
-**Depende de:** [MVP Produto](./mvp-product.md)  
+**Depende de:** [01 — MVP Produto](../01-mvp-product.md)  
 **Branch:** `feature/cancancan-authorization` _(Fases A–D em `main`; Fase E em andamento)_
 
 Plano para substituir checagens manuais (`current_user.events`) por **CanCanCan**, garantindo que convidados e participantes vejam apenas o que lhes cabe.
 
 > **Progresso:** Fases A–D entregues (Organizer + Guest + Invitee logado). Fase E (hardening contínuo) parcial — `can?` nas views de evento.  
-> **Referência:** [ADR 0010](../adr/0010-cancancan-authorization.md)
+> **Referência:** [ADR 0010](../../adr/0010-cancancan-authorization.md)
 
 ---
 
@@ -147,10 +149,7 @@ Assignment: custom action `:read_assignment` validando `draw.completed?` e `assi
 
 ### Fase E — Views e defesa em profundidade
 
-- Esconder botões com `can?(:update, @event)` (CanCanCan view helpers)
-- Specs de request: convidado A não acessa token B
-- Specs: user B não edita evento de user A
-- Brakeman + review IDOR em cada PR
+Sub-plano dedicado: [02e — Hardening](./02e-authorization-hardening.md)
 
 ---
 
@@ -196,5 +195,5 @@ Cenários mínimos:
 ## Referências
 
 - [CanCanCan wiki](https://github.com/CanCanCommunity/cancancan)
-- [stack-preferences.md](../guidelines/stack-preferences.md)
-- [ADR 0010](../adr/0010-cancancan-authorization.md)
+- [stack-preferences.md](../../guidelines/stack-preferences.md)
+- [ADR 0010](../../adr/0010-cancancan-authorization.md)

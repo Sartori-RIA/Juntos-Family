@@ -1,10 +1,12 @@
-# Plano — Landing page, Google Sign-In e Google Meet
+# Plano 03 — Landing page, Google Sign-In e Google Meet
 
+**Nº:** 03  
+**Arquivo:** `03-landing-google-meet.md`  
 **Status:** completo  
 **Prioridade:** P2  
-**Depende de:** [MVP Produto](./mvp-product.md)  
+**Depende de:** [01 — MVP Produto](./01-mvp-product.md)  
 **Branch:** `feature/landing-google-meet` _(merge pendente)_  
-**Progresso:** Fases 1, 2 e 3a entregues. Fase 3b (Calendar API) movida para [backlog futuro](future-enhancements.md).
+**Continua em:** [04 — Vinculação Google](./04-google-account-linking/README.md) · [05 — Meet Calendar API](./05-google-meet-calendar-api/README.md)
 
 Expansão de aquisição (marketing público), login social e suporte a eventos remotos com videoconferência.
 
@@ -132,7 +134,7 @@ app/helpers/landing_helper.rb
 ### Métricas
 
 - Clique CTA → cadastro (UTM opcional: `?utm_source=landing`)
-- Taxa bounce / scroll (Fase posterior — [admin-analytics-dashboard.md](admin-analytics-dashboard.md))
+- Taxa bounce / scroll (Fase posterior — [07-admin-analytics-dashboard.md](07-admin-analytics-dashboard/README.md))
 
 ---
 
@@ -251,42 +253,14 @@ Copy (pt-BR): *“Encontro online”* / *“Entrar no Google Meet”*
 
 Validador: `Events::MeetingUrlValidator` — HTTPS, host allowlist, sem javascript/data URLs (mesmo espírito da [wishlist-url-security.md](../guidelines/wishlist-url-security.md)).
 
-### Fase 3b — Criar link Meet via Google (automático)
+### Planos seguintes (fora deste escopo)
 
-**Status da fase:** aguardando — movida para [future-enhancements.md](future-enhancements.md) (Meet via Calendar API)
+| Fase | Plano | Resumo |
+|------|-------|--------|
+| **2b** | [04 — Vinculação Google](./04-google-account-linking/README.md) | Vincular/desvincular em Minha conta; reforço do fluxo no login |
+| **3b** | [05 — Meet Calendar API](./05-google-meet-calendar-api/README.md) | Meet automático via Calendar; ADR 0012; fallback manual (3a) |
 
-Para organizadores que **entraram com Google** e autorizaram Calendar.
-
-**Pré-requisitos:**
-
-- Identity Google com refresh token
-- Escopos adicionais: `https://www.googleapis.com/auth/calendar.events`
-- ADR dedicado (retenção de token, revogação, quota)
-
-**Fluxo proposto:**
-
-1. Organizador marca “Evento remoto” + “Criar Google Meet automaticamente”
-2. App chama `GoogleCalendar::CreateEventWithMeet.call(event, user)`
-3. API Calendar cria evento com `conferenceData.createRequest` (Meet)
-4. Persiste `meeting_url` + opcional `google_calendar_event_id` no `Event`
-5. Botão “Atualizar link” / “Remover link” se data mudar
-
-**Serviço:**
-
-```
-app/services/google_calendar/
-  client.rb              # OAuth refresh, Faraday/google-api-client
-  create_event_with_meet.rb
-  update_event.rb
-  delete_event.rb
-```
-
-**Fallback:** se API falhar ou usuário não autorizou Calendar → voltar para colar link manual (3a).
-
-**Sincronização (opcional, fase posterior):**
-
-- Atualizar evento Calendar quando `event_on` ou título mudar
-- Não convidar participantes automaticamente ao Calendar (privacidade do sorteio) — só link Meet público no convite Juntos
+Fluxo reativo de vinculação no login (senha na tela de link) **já entregue** neste plano (Fase 2a).
 
 ### Emails & convites
 
@@ -294,7 +268,7 @@ Incluir bloco Meet quando `meeting_url` presente:
 
 - `ParticipantMailer#invitation`
 - `ParticipantMailer#draw_notification`
-- Lembretes futuros ([post-draw-rsvp-wishlist-notifications.md](post-draw-rsvp-wishlist-notifications.md))
+- Lembretes futuros ([06-post-draw-rsvp-wishlist-notifications.md](06-post-draw-rsvp-wishlist-notifications/README.md))
 
 ---
 
@@ -322,9 +296,9 @@ flowchart LR
 |------|---------|---------|-----|
 | **1** | Landing layout + seções + SEO + i18n + redirect logado | M | Opcional |
 | **2a** | `user_identities` + OmniAuth Google + botões Devise | M | Sim |
-| **2b** | Vinculação conta existente + specs | M | — |
+| **2b** | Vinculação proativa + desvincular — [plano](04-google-account-linking/README.md) | M | — |
 | **3a** | `remote` + `meeting_url` + UI + convites + validator | P–M | Não |
-| **3b** | Calendar API + criar Meet + refresh token | G | Sim |
+| **3b** | Calendar API + criar Meet — [plano](05-google-meet-calendar-api/README.md) | G | ADR 0012 |
 | **3c** | Sync evento ↔ Calendar (opcional) | M | — |
 
 **P** = pequeno · **M** = médio · **G** = grande
@@ -346,8 +320,8 @@ flowchart LR
 - Landing: anônimo vê hero + FAQ; usuário logado em `/` → `events_path`
 - Google OAuth: novo user, user existente, email não verificado
 - Meet 3a: URL inválida rejeitada; convite exibe botão Meet
-- Meet 3b: mock API Calendar; falha API → mensagem + fallback manual
 - Token de convite **não** expõe dados de outros participantes ao abrir Meet
+- Meet 3b: ver testes em [05 — Meet Calendar API](./05-google-meet-calendar-api/README.md)
 
 ---
 

@@ -67,15 +67,17 @@
 
 Índice completo com status: [**docs/plans/README.md**](plans/README.md)
 
-| Plano | Status | Fase |
-|-------|--------|------|
-| [**MVP Produto**](plans/mvp-product.md) | completo | eventos, sorteio, wishlist, emails |
-| [CanCanCan — autorização](plans/cancancan-authorization.md) | em progresso | Fase E — hardening |
-| [Notificações pós-sorteio](plans/post-draw-rsvp-wishlist-notifications.md) | aguardando | pós-MVP |
-| [Landing, Google Sign-In e Meet](plans/landing-google-meet.md) | completo | landing, OAuth, Meet manual |
-| [Painel admin & analytics](plans/admin-analytics-dashboard.md) | aguardando | pós-validação |
-| [Wishlist com afiliados](plans/wishlist-affiliate-mvp.md) | aguardando | pós-validação |
-| [Backlog futuro](plans/future-enhancements.md) | aguardando | roadmap estendido |
+| Nº | Plano | Status | Fase |
+|----|-------|--------|------|
+| 01 | [**MVP Produto**](plans/01-mvp-product.md) | completo | eventos, sorteio, wishlist, emails |
+| 02 | [CanCanCan](plans/02-cancancan-authorization/README.md) | em progresso | Fase E — hardening |
+| 03 | [Landing, Google Sign-In e Meet](plans/03-landing-google-meet.md) | completo | landing, OAuth, Meet manual |
+| 04 | [Vinculação conta Google](plans/04-google-account-linking/README.md) | aguardando | link proativo |
+| 05 | [Meet automático (Calendar API)](plans/05-google-meet-calendar-api/README.md) | aguardando | Meet via API |
+| 06 | [Notificações pós-sorteio](plans/06-post-draw-rsvp-wishlist-notifications/README.md) | aguardando | pós-MVP |
+| 07 | [Painel admin & analytics](plans/07-admin-analytics-dashboard/README.md) | aguardando | pós-validação |
+| 08 | [Wishlist com afiliados](plans/08-wishlist-affiliate-mvp.md) | aguardando | pós-validação |
+| 99 | [Backlog](plans/99-backlog.md) · [Roadmap](plans/99-future-enhancements.md) | índice | fila + visão |
 
 **Valores de status:** `aguardando` · `em progresso` · `completo` — ver [plans/README.md](plans/README.md).
 

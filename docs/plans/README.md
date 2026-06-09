@@ -2,53 +2,123 @@
 
 Índice de planos de implementação. Cada documento é autocontido: objetivo, fases, checkboxes e critérios de aceite.
 
-**Assistentes de IA:** ler [AGENTS.md](../../AGENTS.md) e o plano ativo antes de codificar. Novos planos: copiar [TEMPLATE.md](./TEMPLATE.md).
+**Assistentes de IA:** ler [AGENTS.md](../../AGENTS.md) e o plano/sub-plano ativo antes de codificar.  
+**Backlog acionável:** [99-backlog.md](./99-backlog.md)  
+**Novo plano:** copiar [TEMPLATE.md](./TEMPLATE.md)
 
-**Workflow:** atualizar status e checkboxes **no mesmo PR** da implementação — ver [git-workflow.md](../guidelines/git-workflow.md#rastreamento-de-planos).
+**Workflow:** atualizar status e checkboxes **no mesmo PR** — [git-workflow.md](../guidelines/git-workflow.md#rastreamento-de-planos)
 
-## Rastreamento
+## Convenção de arquivos
 
-| Camada | Propósito |
-|--------|-----------|
-| **Plano** (`docs/plans/*.md`) | Escopo, fases, checkboxes — fonte de verdade |
-| **Coluna Status (abaixo)** | Progresso de alto nível |
-| **GitHub Issue / PR** | Discussão, assignee, `Closes #N` (opcional) |
+| Padrão | Exemplo | Uso |
+|--------|---------|-----|
+| `NN-slug/` | `04-google-account-linking/` | **Épico com sub-planos** — `README.md` = índice do épico |
+| `NN-slug.md` | `01-mvp-product.md` | **Plano único** (sem sub-pasta) |
+| `NNx-slug.md` | `04a-google-link-my-account.md` | **Sub-plano** — dentro da pasta do épico |
+| `99-backlog.md` | — | Fila priorizada (`BL-###`) |
+| `99-future-enhancements.md` | — | Roadmap temático |
+| Raiz `README.md`, `TEMPLATE.md` | — | Meta-documentação |
+
+**Regra:** épico = pasta + `README.md`; sub-planos = arquivos na mesma pasta. Planos simples (01, 03, 08) ficam na raiz de `docs/plans/`.
+
+```
+docs/plans/
+├── README.md
+├── 01-mvp-product.md          # plano único
+├── 02-cancancan-authorization/
+│   ├── README.md              # épico
+│   └── 02e-authorization-hardening.md
+├── 03-landing-google-meet.md
+├── 04-google-account-linking/
+│   ├── README.md
+│   └── 04a-…md … 04d-…md
+├── 05-google-meet-calendar-api/
+├── 06-post-draw-rsvp-wishlist-notifications/
+├── 07-admin-analytics-dashboard/
+├── 08-wishlist-affiliate-mvp.md
+├── 99-backlog.md
+└── 99-future-enhancements.md
+```
+
+## Épicos e sub-planos
+
+### 01–03 — Fundação (completo / em progresso)
+
+| Nº | Plano | Status |
+|----|-------|--------|
+| 01 | [MVP Produto](./01-mvp-product.md) | completo |
+| 02 | [CanCanCan](./02-cancancan-authorization/README.md) | em progresso |
+| ↳ 02e | [Hardening](./02-cancancan-authorization/02e-authorization-hardening.md) | em progresso |
+| 03 | [Landing + Google + Meet manual](./03-landing-google-meet.md) | completo |
+
+### 04 — Vinculação Google
+
+| Nº | Sub-plano | Status |
+|----|-----------|--------|
+| 04 | [Épico](./04-google-account-linking/README.md) | aguardando |
+| 04a | [Vincular em Minha conta](./04-google-account-linking/04a-google-link-my-account.md) | aguardando |
+| 04b | [Desvincular](./04-google-account-linking/04b-google-unlink.md) | aguardando |
+| 04c | [Fluxo login](./04-google-account-linking/04c-google-link-login-flow.md) | aguardando |
+| 04d | [Copy onboarding](./04-google-account-linking/04d-google-link-onboarding-copy.md) | aguardando |
+
+### 05 — Meet Calendar API
+
+| Nº | Sub-plano | Status |
+|----|-----------|--------|
+| 05 | [Épico](./05-google-meet-calendar-api/README.md) | aguardando |
+| 05a | [ADR + tokens](./05-google-meet-calendar-api/05a-calendar-tokens-adr.md) | aguardando |
+| 05b | [OAuth Calendar](./05-google-meet-calendar-api/05b-calendar-oauth.md) | aguardando |
+| 05c | [Criar Meet](./05-google-meet-calendar-api/05c-meet-create-on-event.md) | aguardando |
+| 05d | [Ciclo de vida](./05-google-meet-calendar-api/05d-meet-calendar-lifecycle.md) | aguardando |
+
+### 06 — Pós-sorteio
+
+| Nº | Sub-plano | Status |
+|----|-----------|--------|
+| 06 | [Épico](./06-post-draw-rsvp-wishlist-notifications/README.md) | aguardando |
+| 06a | [E-mail wishlist](./06-post-draw-rsvp-wishlist-notifications/06a-wishlist-update-email.md) | aguardando |
+| 06b | [Alertas RSVP](./06-post-draw-rsvp-wishlist-notifications/06b-rsvp-decline-alerts.md) | aguardando |
+| 06c | [UI resorteio](./06-post-draw-rsvp-wishlist-notifications/06c-draw-reassignment-ui.md) | aguardando |
+
+### 07 — Admin analytics
+
+| Nº | Sub-plano | Status |
+|----|-----------|--------|
+| 07 | [Épico](./07-admin-analytics-dashboard/README.md) | aguardando |
+| 07a | [Fundação](./07-admin-analytics-dashboard/07a-admin-foundation.md) | aguardando |
+| 07b | [Event log](./07-admin-analytics-dashboard/07b-platform-events-aggregates.md) | aguardando |
+| 07c | [Geografia](./07-admin-analytics-dashboard/07c-admin-geography.md) | aguardando |
+| 07d | [Tráfego](./07-admin-analytics-dashboard/07d-admin-traffic.md) | aguardando |
+| 07e | [Export/alertas](./07-admin-analytics-dashboard/07e-admin-ops-exports.md) | aguardando |
+
+### 08–99
+
+| Nº | Plano | Status |
+|----|-------|--------|
+| 08 | [Wishlist afiliados](./08-wishlist-affiliate-mvp.md) | aguardando |
+| 99 | [Backlog](./99-backlog.md) · [Roadmap](./99-future-enhancements.md) | índice |
+
+## Ordem sugerida (épicos)
+
+| Nº | Prioridade | Depende de |
+|----|------------|------------|
+| 02e | P1 | 02 A–D |
+| 04 | P2 | 03 |
+| 05 | P2 | 03, 04 |
+| 06 | P2 | 01 |
+| 07 | P2 | 01, deploy |
+| 08 | P3 | 01, validação |
+
+**Próximo produto:** 04a → 04b → 05a → 05b → 05c
+
+**Operacional (fora de plano):** deploy Kamal — [AGENTS.md](../../AGENTS.md#deploy-kamal--postgres)
 
 ## Valores de status
 
 | Status | Significado |
 |--------|-------------|
-| **aguardando** | Não iniciado ou bloqueado por dependência / validação de produto |
-| **em progresso** | Implementação ativa (parcial ou hardening contínuo) |
-| **completo** | Escopo do plano entregue; sistema utilizável naquele recorte |
+| **aguardando** | Não iniciado ou bloqueado |
+| **em progresso** | Implementação ativa |
+| **completo** | Escopo entregue |
 
-**Checkboxes dentro dos planos:** `[ ]` aguardando · `[~]` em progresso · `[x]` completo
-
-> Convenção adaptada de [uButeco workflow-plans-and-git](https://github.com/Sartori-RIA/ubuteco_api/blob/master/docs/workflow-plans-and-git.md) — valores em português para alinhar com a documentação do Juntos.
-
-## Ordem sugerida
-
-| Plano | Status | Prioridade | Depende de |
-|-------|--------|------------|------------|
-| [MVP Produto](./mvp-product.md) | completo | P0 | — |
-| [CanCanCan — autorização](./cancancan-authorization.md) | em progresso | P1 | MVP |
-| [Notificações pós-sorteio](./post-draw-rsvp-wishlist-notifications.md) | aguardando | P2 | MVP, deploy validação |
-| [Landing, Google Sign-In e Meet](./landing-google-meet.md) | completo | P2 | MVP |
-| [Painel admin & analytics](./admin-analytics-dashboard.md) | aguardando | P2 | deploy validação, ADR admin |
-| [Wishlist com afiliados](./wishlist-affiliate-mvp.md) | aguardando | P3 | validação + contas afiliado |
-| [Backlog futuro](./future-enhancements.md) | aguardando | — | índice de roadmap |
-
-**Próximo passo operacional (fora de plano):** deploy de validação (Kamal + Postgres + `SENTRY_DSN`) — ver [AGENTS.md](../../AGENTS.md#deploy-kamal--postgres).
-
-**Em progresso:** [CanCanCan — autorização](./cancancan-authorization.md) (Fase E — hardening contínuo).
-
-Ao iniciar um plano, atualizar o header `**Status:**` e a tabela acima. Branch: `feature/<slug>` (um plano por branch quando possível).
-
-## Também ver
-
-| Doc | Propósito |
-|-----|-----------|
-| [docs/README.md](../README.md) | Índice geral |
-| [context/](../context/) | Visão de produto |
-| [adr/](../adr/) | Decisões arquiteturais |
-| [guidelines/](../guidelines/) | UX, engenharia, i18n |
+Checkboxes: `[ ]` aguardando · `[~]` em progresso · `[x]` completo

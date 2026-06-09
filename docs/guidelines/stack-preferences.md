@@ -53,7 +53,7 @@ Ver [i18n-structure.md](i18n-structure.md).
 - **Gem:** `cancancan` — `app/models/ability.rb`
 - Organizer: CRUD em eventos próprios e recursos aninhados
 - Guest: convite via token (`Ability.new(user, participant:)` — guest + user quando logado)
-- Invitee logado: `/my/invites`, vínculo por e-mail — [plano](../plans/cancancan-authorization.md), [ADR 0010](../adr/0010-cancancan-authorization.md)
+- Invitee logado: `/my/invites`, vínculo por e-mail — [plano](../plans/02-cancancan-authorization/README.md), [ADR 0010](../adr/0010-cancancan-authorization.md)
 
 ## Login social — Google OAuth
 
@@ -63,7 +63,7 @@ Ver [i18n-structure.md](i18n-structure.md).
 - Callback: `/users/auth/google_oauth2/callback`
 - Escopos Fase 2: `email`, `profile` — sem Calendar
 
-Ver [ADR 0011](../adr/0011-google-oauth-sign-in.md), [plano landing](../plans/landing-google-meet.md).
+Ver [ADR 0011](../adr/0011-google-oauth-sign-in.md), [plano landing](../plans/03-landing-google-meet.md).
 
 ## Rate limiting — Rack::Attack
 

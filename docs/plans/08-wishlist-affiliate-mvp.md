@@ -1,13 +1,15 @@
-# Plano — Wishlist com afiliados (pós-validação)
+# Plano 08 — Wishlist com afiliados (pós-validação)
 
+**Nº:** 08  
+**Arquivo:** `08-wishlist-affiliate-mvp.md`  
 **Status:** aguardando  
 **Prioridade:** P3  
-**Depende de:** [MVP Produto](./mvp-product.md), validação de produto, contas de afiliado  
+**Depende de:** [01 — MVP Produto](./01-mvp-product.md), validação de produto, contas de afiliado  
 **Branch:** `feature/wishlist-affiliates`
 
 Plano técnico para transformação de URLs em links de afiliado. **Não faz parte do MVP inicial** — implementar após validação do produto.
 
-Ver: [ADR 0007](../adr/0007-free-during-validation.md), [MVP Produto](mvp-product.md) (Fase 5 — wishlist com URLs validadas).
+Ver: [ADR 0007](../adr/0007-free-during-validation.md), [MVP Produto](01-mvp-product.md) (Fase 5 — wishlist com URLs validadas).
 
 ## Objetivo
 

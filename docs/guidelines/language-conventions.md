@@ -10,7 +10,7 @@ Escrever em **português brasileiro**:
 |------|----------|
 | ADRs | `docs/adr/*.md` |
 | Guidelines | `docs/guidelines/*.md` |
-| Planos | `docs/plans/*.md` |
+| Planos | `docs/plans/NN-slug/` (épico) · `NN-slug/NNx-*.md` (sub) · `NN-slug.md` (plano único) — ver [plans/README.md](../plans/README.md) |
 | Índices | `docs/README.md`, `docs/adr/README.md` |
 | Instruções para agentes | `AGENTS.md` |
 

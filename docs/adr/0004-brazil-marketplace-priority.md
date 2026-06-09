@@ -49,5 +49,5 @@ Outros domínios **permanecem permitidos na wishlist** ([ADR 0008](0008-wishlist
 
 ## Referências
 
-- [Plano — MVP](../plans/wishlist-affiliate-mvp.md)
+- [Plano — MVP](../plans/08-wishlist-affiliate-mvp.md)
 - [ADR 0008 — URLs abertas](0008-wishlist-open-url-policy.md)

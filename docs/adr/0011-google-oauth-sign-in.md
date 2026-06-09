@@ -6,7 +6,7 @@ Aceito
 
 ## Contexto
 
-O onboarding por e-mail/senha ([ADR 0009](0009-devise-argon2-authentication.md)) funciona, mas adiciona fricção para famílias e grupos que já usam Google. A [landing page](../plans/landing-google-meet.md) precisa de conversão rápida; login social reduz abandono no cadastro.
+O onboarding por e-mail/senha ([ADR 0009](0009-devise-argon2-authentication.md)) funciona, mas adiciona fricção para famílias e grupos que já usam Google. A [landing page](../plans/03-landing-google-meet.md) precisa de conversão rápida; login social reduz abandono no cadastro.
 
 Requisitos:
 
@@ -26,7 +26,7 @@ Requisitos:
    - E-mail já cadastrado → tela de vinculação com senha atual
    - Conta só Google → `encrypted_password` opcional; pode definir senha depois em `/users/edit`
 6. **Segurança:** `OmniAuth.config.allowed_request_methods = [:post]`; rejeitar `email_verified: false`
-7. **Meet automático (Calendar API):** fora deste ADR — plano futuro ([landing-google-meet.md](../plans/landing-google-meet.md) Fase 3b)
+7. **Meet automático (Calendar API):** fora deste ADR — [plano 05](../plans/05-google-meet-calendar-api/README.md)
 
 ## Consequências
 
@@ -52,6 +52,6 @@ Requisitos:
 
 ## Referências
 
-- [Plano Landing + Google + Meet](../plans/landing-google-meet.md)
+- [Plano Landing + Google + Meet](../plans/03-landing-google-meet.md)
 - [Google OAuth brand guidelines](https://developers.google.com/identity/branding-guidelines)
 - [ADR 0009 — Devise + Argon2](0009-devise-argon2-authentication.md)

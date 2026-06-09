@@ -50,5 +50,5 @@ Adotar **Rails 8 monolith** como única aplicação — sem separação API/fron
 
 ## Referências
 
-- [Plano — MVP Produto](../plans/mvp-product.md)
+- [Plano — MVP Produto](../plans/01-mvp-product.md)
 - [ADR 0006 — Escopo MVP produto](0006-mvp-product-scope.md)

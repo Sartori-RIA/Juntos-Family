@@ -48,4 +48,4 @@ Adotar **monetização via afiliados em wishlists** como uma das estratégias ce
 
 - [ADR 0003 — Escopo MVP](0003-wishlist-mvp-scope.md)
 - [Guideline — UX de monetização](../guidelines/monetization-ux.md)
-- [Plano — MVP Wishlist](../plans/wishlist-affiliate-mvp.md)
+- [Plano — MVP Wishlist](../plans/08-wishlist-affiliate-mvp.md)

@@ -56,7 +56,7 @@ Documentação completa: [`docs/README.md`](docs/README.md) · Visão de produto
 | Monetização | Gratuito na fase de validação ([ADR 0007](docs/adr/0007-free-during-validation.md)) |
 | Cobertura de testes | **≥ 80%** linhas (atual ~95%) |
 | CI | GitHub Actions — Brakeman, bundler-audit, RuboCop, RSpec |
-| Próximos planos | [Landing + Google OAuth](docs/plans/landing-google-meet.md) · [Admin analytics](docs/plans/admin-analytics-dashboard.md) |
+| Próximos planos | [04 — Vinculação Google](docs/plans/04-google-account-linking/README.md) · [05 — Meet API](docs/plans/05-google-meet-calendar-api/README.md) |
 
 ---
 
@@ -183,7 +183,7 @@ Convidados acessam via **token** (`/invites/:token`) sem conta.
 | Recurso | Caminho |
 |---------|---------|
 | Índice geral | [`docs/README.md`](docs/README.md) |
-| Plano MVP | [`docs/plans/mvp-product.md`](docs/plans/mvp-product.md) |
+| Plano MVP | [`docs/plans/01-mvp-product.md`](docs/plans/01-mvp-product.md) |
 | Guidelines | [`docs/guidelines/`](docs/guidelines/) |
 | ADRs | [`docs/adr/`](docs/adr/) |
 | Agentes / IA | [`AGENTS.md`](AGENTS.md) |

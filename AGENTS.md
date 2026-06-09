@@ -38,7 +38,7 @@ Plataforma para eventos privados e amigo secreto — social, mobile-first.
 
 1. [`docs/README.md`](docs/README.md)
 2. ADRs **0005–0008**
-3. Planos: [`docs/plans/README.md`](docs/plans/README.md) (status) · ativo: [`cancancan-authorization.md`](docs/plans/cancancan-authorization.md)
+3. Planos: [`docs/plans/README.md`](docs/plans/README.md) · backlog: [`99-backlog.md`](docs/plans/99-backlog.md) · ativo: [`02e`](docs/plans/02-cancancan-authorization/02e-authorization-hardening.md) · próximo: [`04a`](docs/plans/04-google-account-linking/04a-google-link-my-account.md)
 
 ## Comandos
 

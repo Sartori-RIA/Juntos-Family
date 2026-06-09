@@ -47,7 +47,7 @@ Convidados (guest/invitee) **nunca** recebem `:manage` em `Event` nem leitura de
 
 ## Plano de implementação
 
-Ver [plans/cancancan-authorization.md](../plans/cancancan-authorization.md).
+Ver [plans/02-cancancan-authorization/README.md](../plans/02-cancancan-authorization/README.md).
 
 ## Referências
 

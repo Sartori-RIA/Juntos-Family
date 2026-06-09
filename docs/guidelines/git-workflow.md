@@ -78,7 +78,7 @@ Antes de codificar, identificar a fase em [`docs/plans/`](../plans/) — índice
 - Atualizar a coluna Status em [`docs/plans/README.md`](../plans/README.md)
 - Se escopo mudou, atualizar plano ou ADR **no mesmo ciclo**, não depois
 
-Plano ativo: [CanCanCan — autorização](../plans/cancancan-authorization.md) (em progresso). MVP: [mvp-product.md](../plans/mvp-product.md) (completo).
+Plano ativo: [02e — Hardening](../plans/02-cancancan-authorization/02e-authorization-hardening.md). Backlog: [99-backlog.md](../plans/99-backlog.md). Próximo: [04a](../plans/04-google-account-linking/04a-google-link-my-account.md).
 
 ### Rastreamento de planos
 

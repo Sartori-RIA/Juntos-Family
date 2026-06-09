@@ -1,5 +1,7 @@
-# Plano — MVP Produto (Juntos)
+# Plano 01 — MVP Produto (Juntos)
 
+**Nº:** 01  
+**Arquivo:** `01-mvp-product.md`  
 **Status:** completo  
 **Prioridade:** P0  
 **Depende de:** —  
@@ -97,7 +99,7 @@ app/services/draw/
 
 **Nota:** URLs armazenadas como originais — sem afiliados nesta fase. Afiliado só em ML/Shopee/Amazon BR depois.
 
-Plano de afiliados (fase posterior): [wishlist-affiliate-mvp.md](wishlist-affiliate-mvp.md)
+Plano de afiliados (fase posterior): [08-wishlist-affiliate-mvp.md](08-wishlist-affiliate-mvp.md)
 
 ---
 
@@ -121,7 +123,7 @@ Plano de afiliados (fase posterior): [wishlist-affiliate-mvp.md](wishlist-affili
 
 ## Fora de escopo (MVP)
 
-Ver [ADR 0006](../adr/0006-mvp-product-scope.md) e [future-enhancements.md](future-enhancements.md).
+Ver [ADR 0006](../adr/0006-mvp-product-scope.md) e [99-future-enhancements.md](99-future-enhancements.md).
 
 ---
 

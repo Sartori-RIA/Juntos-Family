@@ -48,7 +48,7 @@ Opções a avaliar então:
 ### Negativas
 
 - Receita zero na validação
-- Retrabalho leve ao ligar afiliados depois (serviço já planejado em [plans/wishlist-affiliate-mvp.md](../plans/wishlist-affiliate-mvp.md))
+- Retrabalho leve ao ligar afiliados depois (serviço já planejado em [plans/08-wishlist-affiliate-mvp.md](../plans/08-wishlist-affiliate-mvp.md))
 
 ## Ordem de implementação recomendada
 
@@ -61,4 +61,4 @@ Opções a avaliar então:
 
 - [ADR 0001 — Afiliados](0001-affiliate-monetization-strategy.md) (futuro)
 - [ADR 0002 — Híbrido](0002-hybrid-revenue-model.md) (futuro)
-- [Plano — MVP Produto](../plans/mvp-product.md)
+- [Plano — MVP Produto](../plans/01-mvp-product.md)
