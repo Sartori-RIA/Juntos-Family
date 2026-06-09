@@ -7,7 +7,6 @@ default: &default
   timeout: 5000
 
 development:
-<% if ENV["DB_HOST"] %>
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
@@ -16,13 +15,8 @@ development:
   username: <%= ENV.fetch("DB_USERNAME", "juntos") %>
   password: <%= ENV["DB_PASSWORD"] %>
   database: <%= ENV.fetch("DB_NAME", "juntos_family_development") %>
-<% else %>
-  <<: *default
-  database: storage/development.sqlite3
-<% end %>
 
 test:
-<% if ENV["DB_HOST"] %>
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
@@ -31,25 +25,13 @@ test:
   username: <%= ENV.fetch("DB_USERNAME", "juntos") %>
   password: <%= ENV["DB_PASSWORD"] %>
   database: <%= ENV.fetch("DB_NAME_TEST", "juntos_family_test") %>
-<% else %>
-  <<: *default
-  database: storage/test.sqlite3
-<% end %>
 
 production:
   primary:
     adapter: postgresql
     encoding: unicode
     pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-<% if ENV["DATABASE_URL"] %>
     url: <%= ENV["DATABASE_URL"] %>
-<% else %>
-    host: <%= ENV.fetch("DB_HOST", "localhost") %>
-    port: <%= ENV.fetch("DB_PORT", 5432) %>
-    username: <%= ENV.fetch("DB_USERNAME", "juntos") %>
-    password: <%= ENV["DB_PASSWORD"] %>
-    database: <%= ENV.fetch("DB_NAME", "juntos_family_production") %>
-<% end %>
   cache:
     <<: *default
     database: storage/production_cache.sqlite3
