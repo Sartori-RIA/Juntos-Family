@@ -63,15 +63,19 @@
 
 ## Planos
 
-| Plano | Fase |
-|-------|------|
-| [**MVP Produto**](plans/mvp-product.md) | **Atual** — eventos, sorteio, wishlist, emails |
-| [Wishlist com afiliados](plans/wishlist-affiliate-mvp.md) | Pós-validação |
-| [Painel admin & analytics](plans/admin-analytics-dashboard.md) | Pós-validação — usuários, uso, países, acessos |
-| [Landing, Google Sign-In e Meet](plans/landing-google-meet.md) | Pós-validação — marketing, OAuth, eventos remotos |
-| [Notificações pós-sorteio](plans/post-draw-rsvp-wishlist-notifications.md) | Planejado |
-| [CanCanCan — autorização](plans/cancancan-authorization.md) | Parcial (Fase D pendente) |
-| [Backlog futuro](plans/future-enhancements.md) | Roadmap estendido |
+Índice completo com status: [**docs/plans/README.md**](plans/README.md)
+
+| Plano | Status | Fase |
+|-------|--------|------|
+| [**MVP Produto**](plans/mvp-product.md) | completo | eventos, sorteio, wishlist, emails |
+| [CanCanCan — autorização](plans/cancancan-authorization.md) | em progresso | Fase E — hardening |
+| [Notificações pós-sorteio](plans/post-draw-rsvp-wishlist-notifications.md) | aguardando | pós-MVP |
+| [Landing, Google Sign-In e Meet](plans/landing-google-meet.md) | aguardando | pós-validação |
+| [Painel admin & analytics](plans/admin-analytics-dashboard.md) | aguardando | pós-validação |
+| [Wishlist com afiliados](plans/wishlist-affiliate-mvp.md) | aguardando | pós-validação |
+| [Backlog futuro](plans/future-enhancements.md) | aguardando | roadmap estendido |
+
+**Valores de status:** `aguardando` · `em progresso` · `completo` — ver [plans/README.md](plans/README.md).
 
 ## Como contribuir com documentação
 

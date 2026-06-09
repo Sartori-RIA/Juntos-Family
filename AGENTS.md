@@ -37,7 +37,7 @@ Plataforma para eventos privados e amigo secreto — social, mobile-first.
 
 1. [`docs/README.md`](docs/README.md)
 2. ADRs **0005–0008**
-3. Plano ativo: [`docs/plans/mvp-product.md`](docs/plans/mvp-product.md)
+3. Planos: [`docs/plans/README.md`](docs/plans/README.md) (status) · ativo: [`cancancan-authorization.md`](docs/plans/cancancan-authorization.md)
 
 ## Comandos
 
@@ -83,7 +83,9 @@ Com `MAILCATCHER=1`, jobs rodam **inline** (envio imediato no clique). Reinicie 
 
 ## Fase atual
 
-MVP gratuito — Fases 1–7 concluídas. Pronto para deploy de validação.
+MVP gratuito — Fases 1–7 **completo**. CanCanCan (Fase E) **em progresso**. Pronto para deploy de validação.
+
+Planos e status: [`docs/plans/README.md`](docs/plans/README.md)
 
 ## Deploy (Kamal + Postgres)
 

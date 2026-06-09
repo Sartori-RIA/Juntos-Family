@@ -72,18 +72,33 @@ Se uma fase for grande demais, **revisar o plano** e subdividir em subfases expl
 
 ## Relação com planos
 
-Antes de codificar, identificar a fase em [`docs/plans/`](../plans/). Ao abrir PR:
+Antes de codificar, identificar a fase em [`docs/plans/`](../plans/) — índice com status em [`docs/plans/README.md`](../plans/README.md). Ao abrir PR:
 
-- Marcar checkboxes da fase no plano (no mesmo PR ou imediatamente após merge)
+- Atualizar header `**Status:**` e checkboxes da fase no plano (no mesmo PR)
+- Atualizar a coluna Status em [`docs/plans/README.md`](../plans/README.md)
 - Se escopo mudou, atualizar plano ou ADR **no mesmo ciclo**, não depois
 
-Plano ativo: [mvp-product.md](../plans/mvp-product.md)
+Plano ativo: [CanCanCan — autorização](../plans/cancancan-authorization.md) (em progresso). MVP: [mvp-product.md](../plans/mvp-product.md) (completo).
+
+### Rastreamento de planos
+
+Convenção adaptada do [uButeco](https://github.com/Sartori-RIA/ubuteco_api/blob/master/docs/plans/README.md):
+
+| Status | Quando usar |
+|--------|-------------|
+| **aguardando** | Não iniciado ou bloqueado (dependência, ADR, validação) |
+| **em progresso** | Código em andamento ou hardening contínuo |
+| **completo** | Escopo do plano entregue e utilizável |
+
+**Checkboxes:** `[ ]` aguardando · `[~]` em progresso · `[x]` completo
+
+Novos planos: copiar [`docs/plans/TEMPLATE.md`](../plans/TEMPLATE.md).
 
 ### Checklist pré-PR
 
 - [ ] `bin/ci` verde (RuboCop, bundler-audit, Brakeman, testes)
 - [ ] Escopo = fase completa do plano
-- [ ] Checkboxes do plano atualizados
+- [ ] Checkboxes e `Status:` do plano atualizados ([plans/README.md](docs/plans/README.md))
 
 Ver também [ruby-rails-standards.md](ruby-rails-standards.md).
 

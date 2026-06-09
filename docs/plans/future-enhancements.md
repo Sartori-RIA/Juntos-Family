@@ -1,5 +1,9 @@
 # Backlog — Melhorias futuras
 
+**Status:** aguardando  
+**Tipo:** índice de roadmap (não é um plano único de entrega)  
+**Depende de:** [MVP Produto](./mvp-product.md), validação em produção
+
 Features além do [MVP Produto](mvp-product.md). Ordem sugerida, não comprometida.
 
 > Base: [context/juntos-project-overview.md](../context/juntos-project-overview.md)

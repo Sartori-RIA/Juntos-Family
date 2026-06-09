@@ -1,8 +1,12 @@
 # Plano — Landing page, Google Sign-In e Google Meet
 
+**Status:** aguardando  
+**Prioridade:** P2  
+**Depende de:** [MVP Produto](./mvp-product.md), deploy de validação  
+**Branch:** `feature/landing-google-meet`
+
 Expansão de aquisição (marketing público), login social e suporte a eventos remotos com videoconferência.
 
-> **Status:** planejado — pós-MVP de validação.  
 > **Relacionado:** [juntos-project-overview.md](../context/juntos-project-overview.md), [ux-principles.md](../guidelines/ux-principles.md), [ADR 0009](../adr/0009-devise-argon2-authentication.md)  
 > **ADRs necessários:** landing pública vs. app autenticado; OAuth Google (escopos, dados); integração Calendar/Meet (antes da Fase 3 Meet automático)
 

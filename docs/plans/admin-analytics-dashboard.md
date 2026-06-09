@@ -1,8 +1,12 @@
 # Plano — Painel Admin e Analytics de Plataforma
 
+**Status:** aguardando  
+**Prioridade:** P2  
+**Depende de:** [MVP Produto](./mvp-product.md), deploy de validação, ADR admin  
+**Branch:** `feature/admin-analytics`
+
 Tela interna para acompanhar crescimento, uso e distribuição geográfica do Juntos durante e após a fase de validação.
 
-> **Status:** planejado — não implementado no MVP.  
 > **Relacionado:** [juntos-project-overview.md](../context/juntos-project-overview.md) (métricas), [future-enhancements.md](future-enhancements.md), [cancancan-authorization.md](cancancan-authorization.md)  
 > **ADR necessário:** sim — coleta de dados, retenção e acesso admin (antes da Fase 2)
 

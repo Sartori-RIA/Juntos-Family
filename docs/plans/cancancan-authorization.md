@@ -1,9 +1,13 @@
 # Plano — Autorização com CanCanCan
 
+**Status:** em progresso  
+**Prioridade:** P1  
+**Depende de:** [MVP Produto](./mvp-product.md)  
+**Branch:** `feature/cancancan-authorization` _(Fases A–D em `main`; Fase E em andamento)_
+
 Plano para substituir checagens manuais (`current_user.events`) por **CanCanCan**, garantindo que convidados e participantes vejam apenas o que lhes cabe.
 
-> **Status:** Fases A–D implementadas (Organizer + Guest + Invitee logado). Fase E (hardening contínuo) parcial — `can?` nas views de evento.  
-> **Depende de:** MVP funcional (fases 1–7).  
+> **Progresso:** Fases A–D entregues (Organizer + Guest + Invitee logado). Fase E (hardening contínuo) parcial — `can?` nas views de evento.  
 > **Referência:** [ADR 0010](../adr/0010-cancancan-authorization.md)
 
 ---

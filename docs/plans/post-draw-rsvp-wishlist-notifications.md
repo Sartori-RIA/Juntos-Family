@@ -1,8 +1,13 @@
 # Plano — Notificações pós-sorteio e mudanças de RSVP
 
+**Status:** aguardando  
+**Prioridade:** P2  
+**Depende de:** [MVP Produto](./mvp-product.md)  
+**Branch:** `feature/post-draw-notifications`
+
 Comportamento desejado quando convidados atualizam wishlist ou desistem após o sorteio.
 
-> **Status:** planejado — MVP atual não implementa estes fluxos.  
+> **Nota:** MVP atual não implementa estes fluxos.  
 > **Relacionado:** [mvp-product.md](mvp-product.md) fases 5–6, [future-enhancements.md](future-enhancements.md)
 
 ---

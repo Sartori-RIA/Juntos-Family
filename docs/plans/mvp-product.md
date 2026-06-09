@@ -1,5 +1,10 @@
 # Plano — MVP Produto (Juntos)
 
+**Status:** completo  
+**Prioridade:** P0  
+**Depende de:** —  
+**Branch:** _(encerrado — entregue em `main`)_
+
 Plano de implementação do MVP completo conforme [context/juntos-project-overview.md](../context/juntos-project-overview.md) e [ADR 0006](../adr/0006-mvp-product-scope.md).
 
 > **Monetização:** MVP gratuito — [ADR 0007](../adr/0007-free-during-validation.md).  
