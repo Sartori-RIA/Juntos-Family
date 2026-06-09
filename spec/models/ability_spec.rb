@@ -27,6 +27,10 @@ RSpec.describe Ability do
       expect(ability).not_to be_able_to(:manage, other_event)
     end
 
+    it "does not access admin dashboard by default" do
+      expect(ability).not_to be_able_to(:manage, :admin_dashboard)
+    end
+
     it "manages participants on own events" do
       expect(ability).to be_able_to(:manage, participants(:guest))
     end
@@ -96,6 +100,14 @@ RSpec.describe Ability do
 
     it "can open the my invites dashboard" do
       expect(ability).to be_able_to(:read, :my_invites)
+    end
+  end
+
+  describe "admin" do
+    let(:user) { users(:admin) }
+
+    it "accesses admin dashboard" do
+      expect(ability).to be_able_to(:manage, :admin_dashboard)
     end
   end
 end

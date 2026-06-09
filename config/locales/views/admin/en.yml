@@ -1,0 +1,28 @@
+en:
+  admin:
+    dashboard:
+      show:
+        eyebrow: Admin
+        title: Overview
+        subtitle: Aggregate metrics to see whether the product is being used.
+        users:
+          total: Registered users
+          new_7d: New (7 days)
+          new_30d: New (30 days)
+          organizers: Organizers
+          oauth_only: Google OAuth only
+        activity:
+          title: Activity (organizers)
+          hint: Based on last_seen_at — updated about every 15 minutes while signed in.
+          dau: DAU
+          wau: WAU
+          mau: MAU
+          dau_all: DAU (all users)
+        product:
+          title: Product usage
+          events: Events
+          events_last_30_days: Events (30 days)
+          participants: Participants
+          draws_completed: Completed draws
+          wishlists: Wishlists
+          wishlist_items: Wishlist items

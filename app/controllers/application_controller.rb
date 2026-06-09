@@ -17,6 +17,7 @@ class ApplicationController < ActionController::Base
 
   before_action :configure_permitted_parameters, if: :devise_controller?
   before_action :set_sentry_user_context, if: :sentry_reporting_enabled?
+  before_action :track_user_activity, if: :user_signed_in?
 
   protected
 
@@ -75,5 +76,11 @@ class ApplicationController < ActionController::Base
 
   def render_not_found
     render "errors/not_found", status: :not_found, layout: "error"
+  end
+
+  def track_user_activity
+    return if current_user.last_seen_at&.> 15.minutes.ago
+
+    current_user.update_column(:last_seen_at, Time.current)
   end
 end

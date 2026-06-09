@@ -1,0 +1,28 @@
+pt-BR:
+  admin:
+    dashboard:
+      show:
+        eyebrow: Admin
+        title: Visão geral
+        subtitle: Métricas agregadas para validar se o produto está sendo usado.
+        users:
+          total: Usuários cadastrados
+          new_7d: Novos (7 dias)
+          new_30d: Novos (30 dias)
+          organizers: Organizadores
+          oauth_only: Só Google OAuth
+        activity:
+          title: Atividade (organizadores)
+          hint: Baseado em last_seen_at — atualizado a cada ~15 min enquanto logado.
+          dau: DAU
+          wau: WAU
+          mau: MAU
+          dau_all: DAU (todos os usuários)
+        product:
+          title: Uso do produto
+          events: Eventos
+          events_last_30_days: Eventos (30 dias)
+          participants: Participantes
+          draws_completed: Sorteios concluídos
+          wishlists: Wishlists
+          wishlist_items: Itens na wishlist

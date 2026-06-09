@@ -30,6 +30,20 @@ RSpec.describe "Devise registrations", type: :request do
       }
       expect(response).to have_http_status(:unprocessable_content)
     end
+
+    it "ignores admin flag in params" do
+      post user_registration_path, params: {
+        user: {
+          name: "Hacker",
+          email: "hacker@example.com",
+          password: "password123",
+          password_confirmation: "password123",
+          admin: true
+        }
+      }
+
+      expect(User.find_by(email: "hacker@example.com")).not_to be_admin
+    end
   end
 
   describe "GET /users/edit" do

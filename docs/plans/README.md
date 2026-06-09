@@ -85,8 +85,8 @@ docs/plans/
 
 | Nº | Sub-plano | Status |
 |----|-----------|--------|
-| 07 | [Épico](./07-admin-analytics-dashboard/README.md) | aguardando |
-| 07a | [Fundação](./07-admin-analytics-dashboard/07a-admin-foundation.md) | aguardando |
+| 07 | [Épico](./07-admin-analytics-dashboard/README.md) | em progresso |
+| 07a | [Fundação](./07-admin-analytics-dashboard/07a-admin-foundation.md) | em progresso |
 | 07b | [Event log](./07-admin-analytics-dashboard/07b-platform-events-aggregates.md) | aguardando |
 | 07c | [Geografia](./07-admin-analytics-dashboard/07c-admin-geography.md) | aguardando |
 | 07d | [Tráfego](./07-admin-analytics-dashboard/07d-admin-traffic.md) | aguardando |
@@ -110,11 +110,11 @@ docs/plans/
 | 04 | P2 | 03 |
 | 05 | P2 | 03, 04 |
 | 06 | P2 | 01 |
-| 07 | P2 | 01, deploy |
+| 07 | P0 | 01, deploy |
 | 08 | P3 | 01, validação |
 | 09 | P1 | 01 (Fase 5) |
 
-**Próximo produto:** 09a → 09b · 04a → 04b → 05a → 05b → 05c
+**Próximo produto:** 07a → 07b · 09a → 09b · 04a → 05
 
 **Operacional (fora de plano):** deploy Kamal — [AGENTS.md](../../AGENTS.md#deploy-kamal--postgres)
 

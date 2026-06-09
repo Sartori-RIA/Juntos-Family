@@ -2,8 +2,8 @@
 
 **Nº:** 07  
 **Arquivo:** `07-admin-analytics-dashboard/README.md`  
-**Status:** aguardando  
-**Prioridade:** P2  
+**Status:** em progresso  
+**Prioridade:** P0  
 **Depende de:** [01 — MVP](../01-mvp-product.md), deploy validação  
 **Branch:** `feature/admin-analytics` _(sub-branches por fase)_  
 **Backlog:** [BL-013](../99-backlog.md)–[BL-014](../99-backlog.md)
@@ -33,7 +33,7 @@ Responder: quantos cadastros, quem volta (DAU/WAU/MAU), funil convite→RSVP→s
 
 | Nº | Entrega | Esforço | Status |
 |----|---------|---------|--------|
-| [07a](./07a-admin-foundation.md) | Admin + overview SQL | P | aguardando |
+| [07a](./07a-admin-foundation.md) | Admin + overview SQL | P | em progresso |
 | [07b](./07b-platform-events-aggregates.md) | Event log + gráficos | M | aguardando |
 | [07c](./07c-admin-geography.md) | Países e locale | M | aguardando |
 | [07d](./07d-admin-traffic.md) | Ahoy + tráfego | M–G | aguardando |

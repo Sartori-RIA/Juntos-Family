@@ -16,6 +16,10 @@ Rails.application.routes.draw do
 
   get "my/invites", to: "my_invites#index", as: :my_invites
 
+  namespace :admin do
+    root to: "dashboard#show"
+  end
+
   resources :events do
     resources :participants, module: :events, except: [ :show ] do
       member do
