@@ -52,7 +52,8 @@ Sem volume, jobs enfileirados se perdem a cada redeploy. Com `ACTIVE_STORAGE_SER
 
 | Variável | Descrição |
 |----------|-----------|
-| `RAILS_MASTER_KEY` | Conteúdo de `config/master.key` |
+| `RAILS_MASTER_KEY` | Conteúdo exato de `config/master.key` (32 caracteres hex) |
+| `SECRET_KEY_BASE` | Opcional se `RAILS_MASTER_KEY` estiver correto; senão use `bin/rails secret` |
 | `DATABASE_URL` | Injetada ao vincular Postgres (ou use `DB_*` como no Kamal) |
 | `ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY` | `bin/rails db:encryption:init` |
 | `ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY` | Idem |
@@ -67,6 +68,29 @@ Sem volume, jobs enfileirados se perdem a cada redeploy. Com `ACTIVE_STORAGE_SER
 | `RAILWAY_PUBLIC_DOMAIN` | Preenchida automaticamente pelo Railway |
 
 Links de convite e e-mail usam `APP_HOST` ou `RAILWAY_PUBLIC_DOMAIN`.
+
+### `RAILS_MASTER_KEY` e `SECRET_KEY_BASE`
+
+A imagem Docker **não inclui** `config/master.key` (gitignored). Sem a chave correta, o Rails não decripta `credentials.yml.enc` e o Devise falha com *"key must be 16 bytes"*.
+
+**Opção A — `RAILS_MASTER_KEY` (recomendado)**
+
+```bash
+# No seu Mac, copie o valor exato (32 hex, sem aspas, sem newline):
+cat config/master.key | tr -d '\n'
+```
+
+Cole no Railway → Variables → `RAILS_MASTER_KEY`. Erros comuns: aspas extras, espaço, quebra de linha, ou chave de outro ambiente/repositório.
+
+**Opção B — `SECRET_KEY_BASE` (alternativa)**
+
+```bash
+bin/rails secret
+```
+
+Defina o output como `SECRET_KEY_BASE` no Railway. O app usa essa env antes de ler `secret_key_base` das credentials.
+
+Use **uma** das duas opções com valor válido. Se ambas estiverem erradas ou ausentes, o boot falha.
 
 ### E-mail transacional (Resend)
 
@@ -132,6 +156,7 @@ Acesse `/admin`.
 | Sintoma | Causa provável |
 |---------|----------------|
 | Boot falha com encryption | Faltam `ACTIVE_RECORD_ENCRYPTION_*` |
+| `key must be 16 bytes` / health check falha | `RAILS_MASTER_KEY` incorreto ou ausente — ver seção acima; ou defina `SECRET_KEY_BASE` |
 | `Blocked host` | Defina `APP_HOST` ou use domínio `*.up.railway.app` |
 | E-mails não saem | `RESEND_API_KEY` + `MAIL_FROM` com domínio verificado no Resend |
 | Jobs perdidos após redeploy | Volume em `/rails/storage` ausente |
