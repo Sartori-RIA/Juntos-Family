@@ -1,8 +1,10 @@
 <header class="border-b border-stone-200 bg-white/90 backdrop-blur">
-  <div class="mx-auto flex max-w-lg items-center justify-between <%= page_gutter %> py-4 sm:max-w-xl">
-    <%= render "shared/brand" %>
+  <div class="mx-auto flex max-w-lg items-center gap-3 <%= page_gutter %> py-4 sm:max-w-xl">
+    <div class="shrink-0">
+      <%= render "shared/brand" %>
+    </div>
 
-    <nav class="flex items-center gap-3 text-sm">
+    <nav class="flex min-w-0 shrink items-center justify-end gap-2 text-sm sm:gap-3">
       <% if user_signed_in? %>
         <% if current_user.invite_participations.any? %>
           <%= link_to my_invites_path, class: "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>

@@ -13,12 +13,12 @@ module AppLogoHelper
     APP_LOGO_SVG_PATH
   end
 
-  # PNG for email, PWA, OAuth and social previews; SVG elsewhere (transparent, scales cleanly).
-  def app_logo_path(format: :svg)
+  # PNG in UI and raster contexts; SVG favicon embeds the same transparent PNG.
+  def app_logo_path(format: :png)
     format == :png ? app_logo_png_path : app_logo_svg_path
   end
 
-  def app_logo_image_tag(size: 40, format: :svg, **options)
+  def app_logo_image_tag(size: 40, format: :png, **options)
     classes = [ "shrink-0", options.delete(:class) ].compact.join(" ")
 
     tag.img(

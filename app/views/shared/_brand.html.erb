@@ -1,4 +1,4 @@
-<%= link_to root_path, class: "inline-flex min-w-0 items-center gap-2.5 text-lg font-semibold tracking-tight text-stone-900" do %>
-  <%= app_logo_image_tag size: local_assigns.fetch(:logo_size, 40), class: "rounded-xl" %>
-  <span class="truncate"><%= t("app.name") %></span>
+<%= link_to root_path, class: "inline-flex shrink-0 items-center gap-2.5 text-lg font-semibold tracking-tight text-stone-900" do %>
+  <%= app_logo_image_tag size: local_assigns.fetch(:logo_size, 40), class: "rounded-lg" %>
+  <span class="whitespace-nowrap"><%= t("app.name") %></span>
 <% end %>
