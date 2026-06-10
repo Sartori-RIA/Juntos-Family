@@ -1,5 +1,12 @@
+<%= t(".subject", day: l(@day, format: :long)) %>
+
 <%= t(".intro", day: l(@day, format: :long)) %>
 
 <%= t(".current", count: @current) %>
 <%= t(".baseline", count: @baseline) %>
 <%= t(".drop", percent: @drop_percent) %>
+
+<%= t("mailers.shared.text.cta_label", action: t("mailers.shared.admin_dashboard_cta")) %>
+<%= admin_root_url %>
+
+<%= t("mailers.shared.footer_reason.admin_alert") %>

@@ -7,4 +7,7 @@
 <%= meeting_label %> <%= @event.meeting_url %>
 
 <% end %>
+<%= t("mailers.shared.text.cta_label", action: t(".cta")) %>
 <%= invite_url(@participant.invite_token) %>
+
+<%= t("mailers.shared.footer_reason.event_invite", event: @event.title) %>

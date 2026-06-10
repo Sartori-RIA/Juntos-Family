@@ -47,7 +47,7 @@ Rack::Attack.throttle("password_resets/email", limit: 5, period: 1.hour) do |req
 end
 
 Rack::Attack.throttle("invites/ip", limit: 60, period: 1.minute) do |request|
-  if request.get? && request.path.start_with?("/invites/")
+  if (request.get? || request.head?) && request.path.start_with?("/invites/")
     RackAttack.throttle_key_for_ip(request)
   end
 end
@@ -60,6 +60,12 @@ end
 
 Rack::Attack.throttle("wishlist_items/ip", limit: 30, period: 1.minute) do |request|
   if request.post? && request.path.match?(%r{\A/invites/[^/]+/wishlist_items\z})
+    RackAttack.throttle_key_for_ip(request)
+  end
+end
+
+Rack::Attack.throttle("account_deletions/ip", limit: 3, period: 1.hour) do |request|
+  if request.delete? && request.path == "/account"
     RackAttack.throttle_key_for_ip(request)
   end
 end

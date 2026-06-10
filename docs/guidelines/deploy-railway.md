@@ -107,9 +107,9 @@ Convites e notificações usam [Resend](https://resend.com) via **API HTTPS** (n
 | Variável | Descrição |
 |----------|-----------|
 | `RESEND_API_KEY` | API key do Resend (`re_...`) |
-| `MAIL_FROM` | Remetente — ex.: `Juntos <juntos.family.app@gmail.com>` |
+| `MAIL_FROM` | Remetente — ex.: `Juntos <marketing@juntos-family.com>` |
 
-O app usa `MAIL_FROM` ou o default i18n (`juntos.family.app@gmail.com`). Com `RESEND_API_KEY`, o delivery method `:resend` é configurado automaticamente (`lib/juntos/mail_delivery.rb`). No **Resend**, verifique esse endereço em *Emails* → *Add* (conta Gmail) ou use domínio `juntos-family.com` quando estiver pronto.
+O app usa `MAIL_FROM` ou o default i18n (`marketing@juntos-family.com`). Com `RESEND_API_KEY`, o delivery method `:resend` é configurado automaticamente (`lib/juntos/mail_delivery.rb`). No **Resend**, adicione o domínio `juntos-family.com` em *Domains* (SPF/DKIM) para enviar com `marketing@juntos-family.com`. A caixa Zoho é para receber/responder; o envio transacional em produção passa pela API Resend.
 
 **Alternativa:** SMTP genérico via `SMTP_ADDRESS`, `SMTP_USERNAME`, `SMTP_PASSWORD` (tem prioridade sobre Resend).
 

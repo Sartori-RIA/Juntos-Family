@@ -45,7 +45,7 @@ class ApplicationController < ActionController::Base
   def authorization_exempt?
     devise_controller? ||
       controller_path.in?(%w[users/omniauth_callbacks google_account_links]) ||
-      controller_name.in?(%w[landing errors])
+      controller_name.in?(%w[landing errors legal])
   end
 
   def set_locale
@@ -105,7 +105,7 @@ class ApplicationController < ActionController::Base
   end
 
   def track_visit_analytics
-    return unless request.get?
+    return unless request.get? || request.head?
 
     ahoy.authenticate(current_user) if user_signed_in?
     ahoy.track "$view", path: request.path, controller: controller_name, action: action_name

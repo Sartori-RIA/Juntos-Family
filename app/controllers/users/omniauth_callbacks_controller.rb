@@ -15,6 +15,7 @@ module Users
       if result.success?
         if result.user.created_at >= 10.seconds.ago
           PlatformAnalytics.track("user.registered", user: result.user, request: request)
+          SendWelcomeEmailJob.perform_later(result.user.id)
         end
         sign_in_and_redirect result.user, event: :authentication
         return

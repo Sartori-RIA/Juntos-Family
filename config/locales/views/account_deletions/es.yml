@@ -1,0 +1,26 @@
+es:
+  account_deletions:
+    show:
+      title: Eliminar cuenta
+      subtitle: Esta acción es permanente y no se puede deshacer.
+      warning_heading: Qué ocurre al eliminar
+      organized_events_warning:
+        zero: No se eliminará ningún evento organizado.
+        one: "%{count} evento organizado se eliminará con todos los participantes, sorteos y listas."
+        other: "%{count} eventos organizados se eliminarán con todos los participantes, sorteos y listas."
+      guest_invites_warning:
+        zero: No participas en eventos de otras personas.
+        one: "%{count} invitación en evento ajeno permanece por correo — pierdes el acceso directo en Mis invitaciones."
+        other: "%{count} invitaciones en eventos ajenos permanecen por correo — pierdes el acceso directo en Mis invitaciones."
+      permanent_warning: Tu cuenta, contraseña y conexiones Google serán eliminadas.
+      confirmation_label: Escribe %{phrase} para confirmar
+      current_password_label: Contraseña actual
+      submit: Eliminar cuenta permanentemente
+      confirm: "¿Estás seguro? No se puede deshacer."
+      cancel: Volver a Mi cuenta
+    destroy:
+      destroyed: Tu cuenta fue eliminada.
+      invalid_password: La contraseña actual es incorrecta.
+      invalid_confirmation: Escribe la frase de confirmación exactamente como se indica.
+      admin_cannot_delete: Las cuentas de administrador no se pueden eliminar.
+      destroy_failed: No se pudo eliminar la cuenta. Inténtalo de nuevo o contacta al soporte.

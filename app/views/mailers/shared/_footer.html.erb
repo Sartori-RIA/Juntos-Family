@@ -1,0 +1,11 @@
+<tr>
+  <td class="mailer-footer">
+    <% if content_for?(:mailer_footer_reason) %>
+      <p><%= content_for(:mailer_footer_reason) %></p>
+    <% end %>
+    <p><%= t("mailers.shared.footer.sent_by", app: t("app.name")) %></p>
+    <p>
+      <a href="<%= mailer_app_url %>" style="color: <%= MailerHelper::MAILER_MUTED_COLOR %>;"><%= mailer_app_url %></a>
+    </p>
+  </td>
+</tr>

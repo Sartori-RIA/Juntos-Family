@@ -1,0 +1,83 @@
+en:
+  legal:
+    privacy:
+      title: Privacy Policy
+      meta_description: How Juntos collects, uses, and protects your personal data — OAuth, analytics, and account deletion.
+      last_updated: "Last updated: June 2026"
+      intro: Juntos (juntos-family.com) is a platform for private events, invites, wishlists, and Secret Santa draws. This policy explains what data we process, why, and your rights.
+      sections:
+        controller:
+          title: Data controller
+          paragraphs:
+            - "The controller is Juntos, operator of juntos-family.com. For privacy questions, contact marketing@juntos-family.com."
+        data_collected:
+          title: Data we collect
+          paragraphs:
+            - "Account: name, email, password (Argon2-hashed), country (optional), preferred language, and last activity timestamp."
+            - "Events you organize: title, date, description, remote meeting settings, cover image (if uploaded), and participants (name and email)."
+            - "As a guest: RSVP, wishlist, gift links or descriptions — accessible via your unique invite link."
+            - "Google Sign-In (optional): verified email, Google identifier, and encrypted Calendar tokens if you authorize Meet link creation."
+            - "We do not collect sensitive data (health, biometrics, etc.) in normal product use."
+        purposes:
+          title: Purposes of processing
+          paragraphs:
+            - "Create and authenticate your account, run events, and send invite emails."
+            - "Run Secret Santa draws and show wishlists to authorized participants."
+            - "Optionally integrate with Google Calendar for automatic Meet links."
+            - "Measure aggregated product usage (sign-ups, events, invites) to improve the service during validation."
+            - "Protect the platform from abuse (rate limits, production error monitoring)."
+        legal_basis:
+          title: Legal bases
+          paragraphs:
+            - "Contract performance: account, events, invites, and draws you request by using Juntos."
+            - "Consent: Google Sign-In, Google Calendar authorization, and analytics cookies where applicable."
+            - "Legitimate interest: security, fraud prevention, and aggregated metrics without directly identifying visitors."
+        sharing:
+          title: Sharing with third parties
+          paragraphs:
+            - "Infrastructure providers (hosting, database, file storage) process data on our behalf under contract."
+            - "Resend sends transactional email (invites, draws, reminders) on our behalf."
+            - "Google processes data when you use Google Sign-In or authorize Calendar — subject to Google's policy."
+            - "We do not sell your personal data."
+        retention:
+          title: Retention
+          paragraphs:
+            - "We keep data while your account is active or while needed for events you organize or join."
+            - "Aggregated metrics (daily counts) may be kept without personal identification for product history."
+            - "After account deletion, personal data is removed as described in Account deletion."
+        rights:
+          title: Your rights
+          paragraphs:
+            - "You can access and update name, country, and language in My account."
+            - "You may request information, portability, or objection by emailing marketing@juntos-family.com."
+            - "Guests without an account can exercise rights via the email on the invite, through the organizer or our support."
+        account_deletion:
+          title: Account deletion
+          paragraphs:
+            - "In My account → Delete my account you can permanently delete your account."
+            - "Events you organized are removed with participants, draws, and wishlists. Invites in others' events remain by email, unlinked from your account."
+            - "Google integrations and Calendar tokens are revoked. Usage metrics are anonymized (user_id cleared)."
+        cookies:
+          title: Cookies and session
+          paragraphs:
+            - "We use essential cookies to keep you signed in and remember language preference."
+            - "We do not use third-party advertising cookies in the MVP."
+        analytics:
+          title: Analytics and visits
+          paragraphs:
+            - "We log product events (e.g. account created, event created) with a user id when signed in, without invite tokens or wishlist URLs."
+            - "We use Ahoy for aggregated page visits; we do not persist IP addresses on visits."
+            - "Administrators see totals and aggregates only — not your private event content."
+        google_oauth:
+          title: Google Sign-In and Calendar
+          paragraphs:
+            - "When you sign in with Google, we receive verified email and Google account id to link or create your user."
+            - "If you authorize Calendar, we store encrypted tokens only to create or update Meet events you request. You can revoke in My account."
+        changes:
+          title: Changes to this policy
+          paragraphs:
+            - "We may update this text for new features. The date at the top shows the current version. Material changes will be communicated in the product or by email when appropriate."
+        contact:
+          title: Contact
+          paragraphs:
+            - "Privacy questions: marketing@juntos-family.com"

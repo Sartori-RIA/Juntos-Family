@@ -35,6 +35,8 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 | BL-005 | OAuth Calendar + Meet automático | planejado | P2 | [05b](./05-google-meet-calendar-api/05b-calendar-oauth.md) → [05c](./05-google-meet-calendar-api/05c-meet-create-on-event.md) |
 | BL-052 | Wishlist: URL opcional + loja física | planejado | P1 | [09a](./09-wishlist-flexibility/09a-optional-url-store-items.md) |
 | BL-053 | Evento: teto por presente | planejado | P1 | [09b](./09-wishlist-flexibility/09b-event-gift-budget-cap.md) |
+| BL-054 | Template de e-mail transacional | em andamento | P2 | [10](./10-email-templates.md) |
+| BL-055 | Exclusão de conta (LGPD) | entregue | P1 | [11](./11-account-deletion/README.md) |
 
 ---
 
@@ -69,6 +71,7 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 | BL-031 | Login Microsoft | ideia | P4 | Times remotos |
 | BL-032 | Co-organizador do evento | ideia | P4 | Fora do CanCanCan atual |
 | BL-033 | Merge manual de contas (e-mails diferentes) | ideia | P4 | Suporte humano |
+| BL-056 | Melhorar `validates` nos forms | ideia | P2 | Caso real: `gift_budget_max` `9999999999,99` estoura `decimal(10,2)` sem mensagem no form (`Event`). Revisar também `WishlistItem` preços, `title`/`name` (varchar 255), `meeting_url` e `url` (validador aceita 2048, coluna 255) |
 
 ---
 
@@ -78,7 +81,7 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 |----|--------|--------|------------|-------|
 | BL-040 | Blog/CMS na landing | ideia | P4 | i18n estático basta na v1 |
 | BL-041 | Social proof (contador eventos) | ideia | P3 | Dados agregados, LGPD |
-| BL-042 | Termos + política de privacidade publicados | validar | P1 | Bloqueia OAuth prod em alguns casos |
+| BL-042 | Termos + política de privacidade publicados | entregue | P1 | `/terms` + `/privacy` — links em Minha conta, footer e exclusão de conta |
 
 ---
 

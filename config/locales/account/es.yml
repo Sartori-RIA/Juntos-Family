@@ -1,0 +1,9 @@
+es:
+  account:
+    deletions:
+      confirmation_phrase: ELIMINAR
+      danger_zone:
+        title: Zona de peligro
+        hint: Eliminar tu cuenta borra permanentemente tus datos y los eventos que organizaste.
+        delete_account: Eliminar mi cuenta
+        admin_blocked: Las cuentas de administrador no se pueden eliminar desde la interfaz. Contacta al soporte.

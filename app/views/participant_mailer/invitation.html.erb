@@ -1,12 +1,11 @@
+<% content_for :mailer_footer_reason, t("mailers.shared.footer_reason.event_invite", event: @event.title) %>
+
 <h1><%= t(".heading", event: @event.title) %></h1>
 
-<p><%= t(".body", name: @participant.name) %></p>
+<p><%= t(".body") %></p>
 
 <% if @event.online_meeting? %>
-  <% meeting_label = @event.meet_auto_created? ? t("participant_mailer.shared.meeting_auto_created") : t("participant_mailer.shared.meeting_label") %>
-  <p><%= meeting_label %> <%= link_to @event.meeting_url, @event.meeting_url %></p>
+  <%= render "mailers/shared/online_meeting", event: @event %>
 <% end %>
 
-<p>
-  <%= link_to t(".cta"), invite_url(@participant.invite_token) %>
-</p>
+<%= render "mailers/shared/button", label: t(".cta"), url: invite_url(@participant.invite_token) %>

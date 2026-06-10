@@ -31,9 +31,6 @@ Rails.application.configure do
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
 
-  # Don't care if the mailer can't send.
-  config.action_mailer.raise_delivery_errors = ENV["MAILCATCHER"] == "1"
-
   # Make template changes take effect immediately.
   config.action_mailer.perform_caching = false
 
@@ -41,16 +38,13 @@ Rails.application.configure do
   config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
   config.action_mailer.perform_deliveries = true
 
-  if ENV["SMTP_ADDRESS"].present?
-    config.action_mailer.delivery_method = :smtp
-    config.action_mailer.smtp_settings = {
-      address: ENV.fetch("SMTP_ADDRESS"),
-      port: ENV.fetch("SMTP_PORT", 587),
-      user_name: ENV["SMTP_USERNAME"],
-      password: ENV["SMTP_PASSWORD"],
-      authentication: ENV.fetch("SMTP_AUTHENTICATION", "plain").to_sym,
-      enable_starttls_auto: ENV.fetch("SMTP_ENABLE_STARTTLS", "true") == "true"
-    }
+  require "juntos/mail_delivery"
+
+  config.action_mailer.raise_delivery_errors =
+    Juntos::MailDelivery.configured? || ENV["MAILCATCHER"] == "1"
+
+  if Juntos::MailDelivery.configured?
+    Juntos::MailDelivery.configure!(config)
   elsif ENV["MAILCATCHER"] == "1"
     config.action_mailer.delivery_method = :smtp
     config.action_mailer.smtp_settings = {
@@ -65,7 +59,12 @@ Rails.application.configure do
     config.action_mailer.file_settings = { location: Rails.root.join("tmp/mail") }
   end
 
-  config.active_job.queue_adapter = ENV["MAILCATCHER"] == "1" ? :inline : :async
+  config.active_job.queue_adapter =
+    if Juntos::MailDelivery.configured? || ENV["MAILCATCHER"] == "1"
+      :inline
+    else
+      :async
+    end
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log

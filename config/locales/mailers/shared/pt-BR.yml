@@ -1,0 +1,16 @@
+pt-BR:
+  mailers:
+    shared:
+      admin_dashboard_cta: Abrir painel admin
+      footer:
+        sent_by: "Enviado por %{app}."
+      footer_reason:
+        account: Você recebeu este e-mail por causa da sua conta no Juntos.
+        welcome: Você recebeu este e-mail porque acabou de criar sua conta no Juntos.
+        admin_alert: Você recebeu este alerta por ser administrador da plataforma.
+        draw_notification: Você recebeu este e-mail porque participa de %{event}.
+        event_invite: Você recebeu este convite para %{event}.
+        event_reminder: Você recebeu este lembrete sobre %{event}.
+        rsvp_reminder: Você recebeu este lembrete de confirmação para %{event}.
+      text:
+        cta_label: "%{action}:"

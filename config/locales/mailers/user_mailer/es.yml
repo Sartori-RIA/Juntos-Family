@@ -1,0 +1,7 @@
+es:
+  user_mailer:
+    welcome:
+      subject: "Bienvenido a Juntos, %{name}!"
+      heading: "Hola, %{name}!"
+      body: "Tu cuenta está lista. Crea un evento, invita a tu familia y organiza el amigo invisible con wishlist en un solo lugar."
+      cta: Crear mi primer evento

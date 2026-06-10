@@ -1,0 +1,89 @@
+pt-BR:
+  legal:
+    terms:
+      title: Termos de Uso
+      meta_description: Regras para usar o Juntos — eventos, convites, amigo secreto e listas de desejos.
+      last_updated: "Última atualização: junho de 2026"
+      intro: Ao criar uma conta ou usar o Juntos (juntos-family.com), você concorda com estes Termos de Uso. Leia também nossa Política de Privacidade sobre como tratamos dados pessoais.
+      sections:
+        acceptance:
+          title: Aceitação
+          paragraphs:
+            - "Estes termos formam um acordo entre você e o Juntos. Se não concordar, não utilize o serviço."
+            - "Ao se cadastrar, organizar um evento ou abrir um convite, você declara ter capacidade legal e idade mínima para contratar conforme a lei aplicável."
+        service:
+          title: O serviço
+          paragraphs:
+            - "O Juntos permite organizar eventos privados: convites por link, RSVP, listas de desejos e sorteio de amigo secreto, inclusive com encontros remotos."
+            - "O produto está em fase de validação gratuita; funcionalidades e disponibilidade podem mudar conforme evoluímos o serviço."
+        account:
+          title: Conta de usuário
+          paragraphs:
+            - "Você é responsável por manter a confidencialidade da senha e pela atividade na sua conta."
+            - "Informações de cadastro devem ser verdadeiras. É proibido criar contas em nome de terceiros sem autorização."
+            - "Você pode encerrar sua conta a qualquer momento em Minha conta → Excluir minha conta, conforme a Política de Privacidade."
+        organizer:
+          title: Organizadores de evento
+          paragraphs:
+            - "Ao criar um evento, você é responsável por convidar participantes, comunicar regras do encontro e usar o sorteio de forma justa."
+            - "Só adicione e-mails de pessoas com consentimento para receber convites do Juntos."
+            - "Excluir um evento ou sua conta remove dados do evento; avise participantes quando relevante."
+        participants:
+          title: Convidados e participantes
+          paragraphs:
+            - "Links de convite são pessoais — não os republique em canais públicos sem consentimento do grupo."
+            - "Participantes podem usar o convite sem criar conta; quem criar conta vincula convites ao mesmo e-mail."
+            - "Conteúdo da wishlist (links, descrições) deve ser lícito e respeitar direitos de terceiros."
+        acceptable_use:
+          title: Uso aceitável
+          paragraphs:
+            - "É proibido usar o Juntos para spam, assédio, fraude, discriminação, conteúdo ilegal ou que viole direitos de terceiros."
+            - "Não tente acessar dados de outros usuários, contornar segurança, automatizar abuso ou sobrecarregar a plataforma."
+            - "Podemos suspender ou encerrar contas que violem estes termos, sem prejuízo de medidas legais."
+        content:
+          title: Conteúdo enviado por você
+          paragraphs:
+            - "Você mantém os direitos sobre textos, imagens de capa e itens de wishlist que enviar."
+            - "Ao usar o serviço, você nos concede licença limitada para hospedar, exibir e enviar esse conteúdo apenas para operar o evento (ex.: e-mail de convite, página do convidado)."
+        intellectual_property:
+          title: Propriedade do Juntos
+          paragraphs:
+            - "Marca, interface, código e materiais do Juntos são nossos ou de licenciadores. Estes termos não transferem propriedade intelectual do produto."
+        free_phase:
+          title: Gratuidade e fase de validação
+          paragraphs:
+            - "Durante a validação do MVP, o uso principal é gratuito. Podemos introduzir planos pagos no futuro com aviso prévio."
+            - "O serviço é oferecido \"como está\", sem garantia de disponibilidade ininterrupta durante a fase beta."
+        third_party:
+          title: Serviços de terceiros
+          paragraphs:
+            - "Login Google, Google Calendar/Meet, envio de e-mail (Resend) e links de lojas na wishlist são regidos também pelos termos desses provedores."
+            - "O Juntos não controla sites externos vinculados em listas de desejos."
+        disclaimer:
+          title: Isenções
+          paragraphs:
+            - "Não somos parte das trocas de presentes nem responsáveis por entregas, pagamentos ou disputas entre participantes."
+            - "Resultados do sorteio dependem das regras e exclusões definidas pelo organizador; verifique antes de confirmar."
+        liability:
+          title: Limitação de responsabilidade
+          paragraphs:
+            - "Na extensão permitida pela lei, o Juntos não responde por danos indiretos, lucros cessantes ou perda de dados decorrentes do uso do serviço."
+            - "Nossa responsabilidade agregada por reclamações relacionadas ao serviço gratuito limita-se ao máximo permitido pela legislação brasileira aplicável."
+        termination:
+          title: Encerramento
+          paragraphs:
+            - "Você pode parar de usar o serviço e excluir sua conta conforme descrito na Política de Privacidade."
+            - "Podemos descontinuar o serviço ou recursos com aviso razoável quando possível."
+        privacy_changes:
+          title: Privacidade e alterações destes termos
+          paragraphs:
+            - "O tratamento de dados pessoais está na Política de Privacidade, parte integrante deste acordo."
+            - "Podemos atualizar estes termos; a data no topo indica a versão vigente. Uso continuado após mudanças relevantes implica aceitação."
+        governing_law:
+          title: Lei aplicável
+          paragraphs:
+            - "Estes termos são regidos pelas leis da República Federativa do Brasil. Foro competente, quando necessário, será o do domicílio do consumidor conforme o Código de Defesa do Consumidor."
+        contact:
+          title: Contato
+          paragraphs:
+            - "Dúvidas sobre estes termos: marketing@juntos-family.com"

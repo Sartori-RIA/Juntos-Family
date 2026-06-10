@@ -1,3 +1,4 @@
+# Account deletion in production must go through Users::DeleteAccount (cascade + analytics anonymization).
 class User < ApplicationRecord
   DEVISE_ARGON2_OPTIONS = {}.tap do |options|
     options[:secret] = ENV["ARGON2_SECRET_KEY"] if ENV["ARGON2_SECRET_KEY"].present?

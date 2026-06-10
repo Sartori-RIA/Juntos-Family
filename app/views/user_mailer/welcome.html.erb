@@ -1,0 +1,7 @@
+<% content_for :mailer_footer_reason, t("mailers.shared.footer_reason.welcome") %>
+
+<h1><%= t(".heading", name: @user.name) %></h1>
+
+<p><%= t(".body") %></p>
+
+<%= render "mailers/shared/button", label: t(".cta"), url: new_event_url %>

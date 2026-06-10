@@ -1,0 +1,89 @@
+en:
+  legal:
+    terms:
+      title: Terms of Use
+      meta_description: Rules for using Juntos — events, invites, Secret Santa, and wishlists.
+      last_updated: "Last updated: June 2026"
+      intro: By creating an account or using Juntos (juntos-family.com), you agree to these Terms of Use. Please also read our Privacy Policy on how we handle personal data.
+      sections:
+        acceptance:
+          title: Acceptance
+          paragraphs:
+            - "These terms are an agreement between you and Juntos. If you do not agree, do not use the service."
+            - "By signing up, organizing an event, or opening an invite, you represent that you have legal capacity and minimum age to contract under applicable law."
+        service:
+          title: The service
+          paragraphs:
+            - "Juntos lets you organize private events: invite links, RSVP, wishlists, and Secret Santa draws, including remote gatherings."
+            - "The product is in a free validation phase; features and availability may change as we evolve the service."
+        account:
+          title: User account
+          paragraphs:
+            - "You are responsible for keeping your password confidential and for activity on your account."
+            - "Registration information must be accurate. Creating accounts on behalf of others without authorization is prohibited."
+            - "You may close your account anytime in My account → Delete my account, as described in the Privacy Policy."
+        organizer:
+          title: Event organizers
+          paragraphs:
+            - "When you create an event, you are responsible for inviting participants, communicating event rules, and running the draw fairly."
+            - "Only add emails of people who consent to receive Juntos invites."
+            - "Deleting an event or your account removes event data; notify participants when relevant."
+        participants:
+          title: Guests and participants
+          paragraphs:
+            - "Invite links are personal — do not republish them on public channels without the group's consent."
+            - "Guests may use the invite without an account; creating an account links invites to the same email."
+            - "Wishlist content (links, descriptions) must be lawful and respect third-party rights."
+        acceptable_use:
+          title: Acceptable use
+          paragraphs:
+            - "You may not use Juntos for spam, harassment, fraud, discrimination, illegal content, or violations of others' rights."
+            - "Do not attempt to access other users' data, bypass security, automate abuse, or overload the platform."
+            - "We may suspend or terminate accounts that violate these terms, without prejudice to legal remedies."
+        content:
+          title: Content you submit
+          paragraphs:
+            - "You retain rights to text, cover images, and wishlist items you submit."
+            - "By using the service, you grant us a limited license to host, display, and transmit that content only to operate the event (e.g. invite email, guest page)."
+        intellectual_property:
+          title: Juntos intellectual property
+          paragraphs:
+            - "Brand, interface, code, and Juntos materials are ours or our licensors'. These terms do not transfer product intellectual property."
+        free_phase:
+          title: Free validation phase
+          paragraphs:
+            - "During MVP validation, core use is free. We may introduce paid plans in the future with prior notice."
+            - "The service is provided \"as is\", without guarantee of uninterrupted availability during the beta phase."
+        third_party:
+          title: Third-party services
+          paragraphs:
+            - "Google Sign-In, Google Calendar/Meet, email delivery (Resend), and store links in wishlists are also governed by those providers' terms."
+            - "Juntos does not control external websites linked in wishlists."
+        disclaimer:
+          title: Disclaimers
+          paragraphs:
+            - "We are not party to gift exchanges nor responsible for deliveries, payments, or disputes between participants."
+            - "Draw outcomes depend on rules and exclusions set by the organizer; review before confirming."
+        liability:
+          title: Limitation of liability
+          paragraphs:
+            - "To the extent permitted by law, Juntos is not liable for indirect damages, lost profits, or data loss arising from use of the service."
+            - "Our aggregate liability for claims related to the free service is limited to the maximum permitted by applicable Brazilian law."
+        termination:
+          title: Termination
+          paragraphs:
+            - "You may stop using the service and delete your account as described in the Privacy Policy."
+            - "We may discontinue the service or features with reasonable notice when possible."
+        privacy_changes:
+          title: Privacy and changes to these terms
+          paragraphs:
+            - "Personal data processing is in the Privacy Policy, which is part of this agreement."
+            - "We may update these terms; the date at the top shows the current version. Continued use after material changes implies acceptance."
+        governing_law:
+          title: Governing law
+          paragraphs:
+            - "These terms are governed by the laws of Brazil. When required, venue shall follow consumer protection rules applicable to the user's domicile."
+        contact:
+          title: Contact
+          paragraphs:
+            - "Questions about these terms: marketing@juntos-family.com"

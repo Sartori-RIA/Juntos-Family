@@ -7,6 +7,10 @@ FactoryBot.define do
     password { "password123" }
     password_confirmation { "password123" }
 
+    trait :admin do
+      admin { true }
+    end
+
     trait :oauth_only do
       password { nil }
       password_confirmation { nil }

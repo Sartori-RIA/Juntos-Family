@@ -1,0 +1,16 @@
+<% content_for :title, t(".title") %>
+<% content_for :meta_description, t(".meta_description") %>
+
+<article class="space-y-8">
+  <header class="space-y-2 border-b border-stone-200 pb-6">
+    <h1 class="text-3xl font-semibold text-stone-900"><%= t(".title") %></h1>
+    <p class="text-sm text-stone-500"><%= t(".last_updated") %></p>
+    <p class="text-base leading-relaxed text-stone-700"><%= t(".intro") %></p>
+  </header>
+
+  <% %w[controller data_collected purposes legal_basis sharing retention rights account_deletion cookies analytics google_oauth changes contact].each do |section| %>
+    <%= render "legal/section",
+          title: t(".sections.#{section}.title"),
+          paragraphs: t(".sections.#{section}.paragraphs") %>
+  <% end %>
+</article>

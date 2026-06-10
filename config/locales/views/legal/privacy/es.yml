@@ -1,0 +1,83 @@
+es:
+  legal:
+    privacy:
+      title: Política de Privacidad
+      meta_description: Cómo Juntos recopila, usa y protege tus datos personales — OAuth, analítica y eliminación de cuenta.
+      last_updated: "Última actualización: junio de 2026"
+      intro: Juntos (juntos-family.com) es una plataforma para eventos privados, invitaciones, listas de deseos y amigo invisible. Esta política explica qué datos tratamos, por qué y cuáles son tus derechos.
+      sections:
+        controller:
+          title: Responsable del tratamiento
+          paragraphs:
+            - "El responsable es Juntos, operador de juntos-family.com. Para consultas de privacidad, escribe a marketing@juntos-family.com."
+        data_collected:
+          title: Datos que recopilamos
+          paragraphs:
+            - "Cuenta: nombre, correo, contraseña (hash Argon2), país (opcional), idioma preferido y última actividad."
+            - "Eventos que organizas: título, fecha, descripción, ajustes de reunión remota, portada (si subes) y participantes (nombre y correo)."
+            - "Como invitado: RSVP, lista de deseos, enlaces o descripciones de regalos — accesibles por tu enlace único."
+            - "Inicio con Google (opcional): correo verificado, identificador de Google y tokens cifrados de Calendar si autorizas enlaces Meet."
+            - "No recopilamos datos sensibles (salud, biometría, etc.) en el uso normal del producto."
+        purposes:
+          title: Finalidades del tratamiento
+          paragraphs:
+            - "Crear y autenticar tu cuenta, organizar eventos y enviar invitaciones por correo."
+            - "Realizar el sorteo de amigo invisible y mostrar listas a participantes autorizados."
+            - "Integrar opcionalmente Google Calendar para enlaces Meet automáticos."
+            - "Medir uso agregado del producto (registros, eventos, invitaciones) para mejorar el servicio durante la validación."
+            - "Proteger la plataforma contra abuso (límites de tasa, monitoreo de errores en producción)."
+        legal_basis:
+          title: Bases legales
+          paragraphs:
+            - "Ejecución de contrato: cuenta, eventos, invitaciones y sorteos que solicitas al usar Juntos."
+            - "Consentimiento: inicio con Google, autorización de Calendar y cookies de analítica cuando aplique."
+            - "Interés legítimo: seguridad, prevención de fraude y métricas agregadas sin identificar directamente al visitante."
+        sharing:
+          title: Compartir con terceros
+          paragraphs:
+            - "Proveedores de infraestructura (hosting, base de datos, almacenamiento) procesan datos por encargo contractual."
+            - "Resend envía correos transaccionales (invitaciones, sorteo, recordatorios) en nuestro nombre."
+            - "Google procesa datos cuando usas inicio con Google o autorizas Calendar — sujeto a la política de Google."
+            - "No vendemos tus datos personales."
+        retention:
+          title: Conservación
+          paragraphs:
+            - "Conservamos los datos mientras tu cuenta esté activa o sean necesarios para los eventos que organizas o en los que participas."
+            - "Métricas agregadas (conteos diarios) pueden conservarse sin identificación personal para historial del producto."
+            - "Tras eliminar la cuenta, los datos personales se eliminan según la sección Eliminación de cuenta."
+        rights:
+          title: Tus derechos
+          paragraphs:
+            - "Puedes acceder y corregir nombre, país e idioma en Mi cuenta."
+            - "Puedes solicitar información, portabilidad u oposición escribiendo a marketing@juntos-family.com."
+            - "Invitados sin cuenta pueden ejercer derechos con el correo del invitación, vía el organizador o nuestro soporte."
+        account_deletion:
+          title: Eliminación de cuenta
+          paragraphs:
+            - "En Mi cuenta → Eliminar mi cuenta puedes borrar permanentemente tu cuenta."
+            - "Los eventos que organizaste se eliminan con participantes, sorteos y listas. Las invitaciones en eventos ajenos permanecen por correo, sin vínculo a tu cuenta."
+            - "Las integraciones Google y tokens de Calendar se revocan. Las métricas de uso se anonimizan (sin user_id)."
+        cookies:
+          title: Cookies y sesión
+          paragraphs:
+            - "Usamos cookies esenciales para mantener la sesión y la preferencia de idioma."
+            - "No usamos cookies de publicidad de terceros en el MVP."
+        analytics:
+          title: Analítica y visitas
+          paragraphs:
+            - "Registramos eventos de producto (ej. cuenta creada, evento creado) con identificador de usuario si has iniciado sesión, sin tokens de invitación ni URLs de wishlist."
+            - "Usamos Ahoy para visitas agregadas; no persistimos direcciones IP en las visitas."
+            - "Los administradores ven solo totales y agregados — no el contenido privado de tus eventos."
+        google_oauth:
+          title: Google y Calendar
+          paragraphs:
+            - "Al iniciar con Google, recibimos correo verificado e identificador de cuenta Google para vincular o crear tu usuario."
+            - "Si autorizas Calendar, guardamos tokens cifrados solo para crear o actualizar eventos Meet que solicites. Puedes revocar en Mi cuenta."
+        changes:
+          title: Cambios en esta política
+          paragraphs:
+            - "Podemos actualizar este texto por nuevas funciones. La fecha arriba indica la versión vigente. Los cambios relevantes se comunicarán en el producto o por correo cuando corresponda."
+        contact:
+          title: Contacto
+          paragraphs:
+            - "Consultas de privacidad: marketing@juntos-family.com"

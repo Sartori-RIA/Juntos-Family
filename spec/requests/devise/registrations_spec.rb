@@ -1,6 +1,7 @@
 require "rails_helper"
 
 RSpec.describe "Devise registrations", type: :request do
+  include ActiveJob::TestHelper
   describe "GET /users/sign_up" do
     it "renders the sign up page" do
       get new_user_registration_path
@@ -20,6 +21,7 @@ RSpec.describe "Devise registrations", type: :request do
           }
         }
       }.to change(User, :count).by(1)
+        .and have_enqueued_job(SendWelcomeEmailJob)
 
       expect(response).to redirect_to(events_path)
     end

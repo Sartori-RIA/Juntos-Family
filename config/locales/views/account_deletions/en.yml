@@ -1,0 +1,26 @@
+en:
+  account_deletions:
+    show:
+      title: Delete account
+      subtitle: This action is permanent and cannot be undone.
+      warning_heading: What happens when you delete
+      organized_events_warning:
+        zero: No organized events will be deleted.
+        one: "%{count} organized event will be deleted with all participants, draws, and wishlists."
+        other: "%{count} organized events will be deleted with all participants, draws, and wishlists."
+      guest_invites_warning:
+        zero: You are not a guest in someone else's events.
+        one: "%{count} invite in someone else's event stays via email — you lose the shortcut in My invites."
+        other: "%{count} invites in others' events stay via email — you lose the shortcut in My invites."
+      permanent_warning: Your account, password, and Google connections will be removed.
+      confirmation_label: Type %{phrase} to confirm
+      current_password_label: Current password
+      submit: Permanently delete account
+      confirm: Are you sure? This cannot be undone.
+      cancel: Back to My account
+    destroy:
+      destroyed: Your account has been deleted.
+      invalid_password: Current password is incorrect.
+      invalid_confirmation: Type the confirmation phrase exactly as shown.
+      admin_cannot_delete: Admin accounts cannot be deleted.
+      destroy_failed: Could not delete your account. Try again or contact support.
