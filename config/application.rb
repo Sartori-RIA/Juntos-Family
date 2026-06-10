@@ -22,7 +22,7 @@ module JuntosFamily
 
     config.exceptions_app = routes
 
-    config.middleware.use Rack::Attack
+    # Rack::Attack is inserted by the rack-attack railtie.
 
     config.generators do |g|
       g.test_framework :rspec

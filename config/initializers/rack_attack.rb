@@ -2,6 +2,10 @@
 
 Rack::Attack.enabled = !Rails.env.test?
 
+if Rails.env.test?
+  Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new
+end
+
 module RackAttack
   module_function
 
