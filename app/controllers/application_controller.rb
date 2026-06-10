@@ -105,7 +105,7 @@ class ApplicationController < ActionController::Base
   end
 
   def track_visit_analytics
-    return unless request.get?
+    return unless request.get? || request.head?
 
     ahoy.authenticate(current_user) if user_signed_in?
     ahoy.track "$view", path: request.path, controller: controller_name, action: action_name
