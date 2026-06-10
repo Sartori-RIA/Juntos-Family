@@ -6,7 +6,7 @@ class GoogleAccountLinksController < ApplicationController
     return redirect_to(new_user_session_path, alert: t(".session_expired")) if @pending.blank?
 
     @user = User.find_by(email: @pending["email"])
-    return redirect_to(new_user_session_path, alert: t(".session_expired")) if @user.blank?
+    redirect_to(new_user_session_path, alert: t(".session_expired")) if @user.blank?
   end
 
   def create

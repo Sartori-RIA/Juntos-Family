@@ -102,7 +102,7 @@ docs/plans/
 | 09 | [Wishlist flexível + teto](./09-wishlist-flexibility/README.md) | completo |
 | ↳ 09a | [URL opcional / loja física](./09-wishlist-flexibility/09a-optional-url-store-items.md) | completo |
 | ↳ 09b | [Teto por presente](./09-wishlist-flexibility/09b-event-gift-budget-cap.md) | completo |
-| 10 | [Template de e-mail](./10-email-templates.md) | aguardando |
+| 10 | [Template de e-mail](./10-email-templates.md) | em andamento |
 | 11 | [Exclusão de conta](./11-account-deletion/README.md) | completo |
 | ↳ 11a | [Política de cascata + serviço](./11-account-deletion/11a-deletion-policy-and-service.md) | completo |
 | ↳ 11b | [UI Minha conta](./11-account-deletion/11b-delete-account-ui.md) | completo |

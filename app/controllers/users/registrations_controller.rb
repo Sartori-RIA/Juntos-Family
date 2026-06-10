@@ -9,6 +9,7 @@ module Users
         next unless resource.persisted?
 
         PlatformAnalytics.track("user.registered", user: resource, request: request)
+        SendWelcomeEmailJob.perform_later(resource.id)
       end
     end
 

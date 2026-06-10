@@ -1,7 +1,7 @@
+<% content_for :mailer_footer_reason, t("mailers.shared.footer_reason.rsvp_reminder", event: @event.title) %>
+
 <h1><%= t(".heading", event: @event.title) %></h1>
 
 <p><%= t(".body", date: l(@event.event_on, format: :long)) %></p>
 
-<p>
-  <%= link_to t(".cta"), invite_url(@participant.invite_token) %>
-</p>
+<%= render "mailers/shared/button", label: t(".cta"), url: invite_url(@participant.invite_token) %>

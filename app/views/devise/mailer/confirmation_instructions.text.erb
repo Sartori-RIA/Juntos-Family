@@ -1,0 +1,8 @@
+<%= t("devise.mailer.confirmation_instructions.greeting", recipient: @resource.email) %>
+
+<%= t("devise.mailer.confirmation_instructions.instruction") %>
+
+<%= t("mailers.shared.text.cta_label", action: t("devise.mailer.confirmation_instructions.action")) %>
+<%= confirmation_url(@resource, confirmation_token: @token) %>
+
+<%= t("mailers.shared.footer_reason.account") %>

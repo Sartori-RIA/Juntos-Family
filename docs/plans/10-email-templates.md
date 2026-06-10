@@ -2,7 +2,7 @@
 
 **Nº:** 10  
 **Arquivo:** `10-email-templates.md`  
-**Status:** aguardando  
+**Status:** em andamento (código pronto — falta smoke manual em staging/MailCatcher)  
 **Prioridade:** P2  
 **Depende de:** [01 — MVP Produto](./01-mvp-product.md) (mailers existentes)  
 **Branch:** `feature/email-templates`  
@@ -59,14 +59,14 @@ Mailers ativos: `ParticipantMailer` (invitation, draw_notification, rsvp_reminde
 
 ## Fase 1 — Fundação do layout
 
-- [ ] Adicionar gem `premailer-rails` (e lock no `Gemfile.lock`)
-- [ ] Refatorar `layouts/mailer.html.erb` — estrutura tabela-based (600px), header com logo, área de conteúdo, footer
-- [ ] Criar partials em `app/views/mailers/shared/`:
+- [x] Adicionar gem `premailer-rails` (e lock no `Gemfile.lock`)
+- [x] Refatorar `layouts/mailer.html.erb` — estrutura tabela-based (600px), header com logo, área de conteúdo, footer
+- [x] Criar partials em `app/views/mailers/shared/`:
   - `_header.html.erb`
   - `_footer.html.erb`
   - `_button.html.erb` (label + url)
-- [ ] `layouts/mailer.text.erb` — yield + footer textual
-- [ ] Helper `MailerHelper` (se necessário): `mailer_logo_url`, `mailer_primary_color`
+- [x] `layouts/mailer.text.erb` — yield + footer textual
+- [x] Helper `MailerHelper` (se necessário): `mailer_logo_url`, `mailer_primary_color`
 
 **Aceite:** mailer de smoke test renderiza HTML válido com CTA e logo; premailer inline aplicado.
 
@@ -76,11 +76,11 @@ Mailers ativos: `ParticipantMailer` (invitation, draw_notification, rsvp_reminde
 
 Migrar views existentes para usar partials; manter mesmas chaves i18n (`participant_mailer.*`).
 
-- [ ] `invitation` — html + text
-- [ ] `draw_notification` — html + text
-- [ ] `rsvp_reminder` — html + text
-- [ ] `event_reminder` — html + text
-- [ ] Revisar subjects e preview text (primeira linha do texto)
+- [x] `invitation` — html + text
+- [x] `draw_notification` — html + text
+- [x] `rsvp_reminder` — html + text
+- [x] `event_reminder` — html + text
+- [x] Revisar subjects e preview text (primeira linha do texto)
 
 **Aceite:** os quatro e-mails exibem layout de marca; links de convite/sorteio como botão no HTML e URL no texto.
 
@@ -88,9 +88,9 @@ Migrar views existentes para usar partials; manter mesmas chaves i18n (`particip
 
 ## Fase 3 — Devise mailers
 
-- [ ] Estilizar `app/views/devise/mailer/*` com o mesmo layout (via `config.to_prepare` ou layout explícito no `Devise::Mailer`)
-- [ ] Garantir copy em pt-BR/en/es via locales existentes
-- [ ] Reset password e email changed com CTA destacado
+- [x] Estilizar `app/views/devise/mailer/*` com o mesmo layout (via `config.parent_mailer = ApplicationMailer`)
+- [x] Garantir copy em pt-BR/en/es via locales existentes (`devise-i18n`)
+- [x] Reset password e email changed com CTA destacado
 
 **Aceite:** fluxo “esqueci minha senha” envia e-mail com template Juntos.
 
@@ -98,16 +98,26 @@ Migrar views existentes para usar partials; manter mesmas chaves i18n (`particip
 
 ## Fase 4 — AdminMailer
 
-- [ ] `dau_drop_alert` — html + text no layout compartilhado
+- [x] `dau_drop_alert` — html + text no layout compartilhado
 
 **Aceite:** alerta operacional legível em mobile e desktop.
 
 ---
 
+## Fase 4b — Welcome (onboarding)
+
+- [x] `UserMailer#welcome` — html + text no layout compartilhado
+- [x] `SendWelcomeEmailJob` — cadastro e-mail/senha + primeiro login Google
+- [x] Preview, i18n pt-BR/en/es, specs
+
+**Aceite:** novo usuário recebe e-mail com CTA “Criar meu primeiro evento”; login Google de conta existente não dispara.
+
+---
+
 ## Fase 5 — Previews e testes
 
-- [ ] `spec/mailers/previews/` — preview de cada mailer (dev: `/rails/mailers`)
-- [ ] Atualizar specs existentes de mailer (assertions de corpo HTML com fragmentos chave, não snapshot frágil)
+- [x] `spec/mailers/previews/` — preview de cada mailer (dev: `/rails/mailers`)
+- [x] Atualizar specs existentes de mailer (assertions de corpo HTML com fragmentos chave, não snapshot frágil)
 - [ ] Verificar entrega com MailCatcher (`MAILCATCHER=1`) e Resend em staging
 
 **Aceite:** previews acessíveis; suite verde; visual smoke em MailCatcher documentado no PR.
@@ -116,7 +126,7 @@ Migrar views existentes para usar partials; manter mesmas chaves i18n (`particip
 
 ## Passos manuais
 
-- [ ] `bundle install` (premailer-rails)
+- [x] `bundle install` (premailer-rails)
 - [ ] Conferir `MAIL_FROM` e URL do logo em produção (Railway env)
 - [ ] Enviar um e-mail real em staging antes de merge
 
@@ -124,11 +134,11 @@ Migrar views existentes para usar partials; manter mesmas chaves i18n (`particip
 
 ## Definição de pronto
 
-- [ ] Todos os mailers transacionais usam layout compartilhado
-- [ ] Multipart html+text em ParticipantMailer e AdminMailer
-- [ ] Previews registrados
-- [ ] i18n pt-BR, en, es para novos partials/footer
-- [ ] [README.md](./README.md) e [BL-054](./99-backlog.md) atualizados
+- [x] Todos os mailers transacionais usam layout compartilhado
+- [x] Multipart html+text em ParticipantMailer e AdminMailer
+- [x] Previews registrados
+- [x] i18n pt-BR, en, es para novos partials/footer (`config/locales/mailers/shared/`)
+- [x] [README.md](./README.md) e [BL-054](./99-backlog.md) atualizados
 
 ---
 
