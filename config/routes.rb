@@ -4,6 +4,10 @@ Rails.application.routes.draw do
     registrations: "users/registrations"
   }
 
+  resource :account, controller: "account_deletions", only: :destroy do
+    get :delete, on: :member, action: :show, as: :delete
+  end
+
   resource :google_account_link, only: %i[new create]
   resource :user_google_identity, only: :destroy
   resource :google_calendar_authorization, only: :destroy
@@ -13,6 +17,9 @@ Rails.application.routes.draw do
   match "/404", to: "errors#not_found", via: :all
   match "/422", to: "errors#unprocessable_entity", via: :all
   match "/500", to: "errors#internal_server_error", via: :all
+
+  get "privacy", to: "legal#privacy", as: :privacy_policy
+  get "terms", to: "legal#terms", as: :terms_of_service
 
   root "landing#show"
 

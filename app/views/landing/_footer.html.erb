@@ -7,6 +7,10 @@
       </div>
 
       <nav class="flex flex-wrap items-center gap-4 text-sm">
+        <%= link_to t("legal.terms.link"), terms_of_service_path, class: "font-medium text-stone-700 hover:text-stone-900" %>
+        <span class="hidden text-stone-300 sm:inline" aria-hidden="true">·</span>
+        <%= link_to t("legal.privacy.link"), privacy_policy_path, class: "font-medium text-stone-700 hover:text-stone-900" %>
+        <span class="hidden text-stone-300 sm:inline" aria-hidden="true">·</span>
         <%= link_to new_user_session_path, class: "font-medium text-stone-700 hover:text-stone-900" do %>
           <%= t("devise.shared.sign_in") %>
         <% end %>

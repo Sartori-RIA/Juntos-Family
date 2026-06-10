@@ -1,0 +1,9 @@
+en:
+  account:
+    deletions:
+      confirmation_phrase: DELETE
+      danger_zone:
+        title: Danger zone
+        hint: Deleting your account permanently removes your data and organized events.
+        delete_account: Delete my account
+        admin_blocked: Admin accounts cannot be deleted from the UI. Contact support.

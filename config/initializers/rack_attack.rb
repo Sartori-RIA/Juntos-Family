@@ -64,6 +64,12 @@ Rack::Attack.throttle("wishlist_items/ip", limit: 30, period: 1.minute) do |requ
   end
 end
 
+Rack::Attack.throttle("account_deletions/ip", limit: 3, period: 1.hour) do |request|
+  if request.delete? && request.path == "/account"
+    RackAttack.throttle_key_for_ip(request)
+  end
+end
+
 Rack::Attack.blocklist("bad_user_agents") do |request|
   request.user_agent.present? && request.user_agent.match?(/sqlmap|nikto|masscan/i)
 end

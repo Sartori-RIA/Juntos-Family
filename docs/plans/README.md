@@ -37,6 +37,8 @@ docs/plans/
 ├── 07-admin-analytics-dashboard/
 ├── 08-wishlist-affiliate-mvp.md
 ├── 09-wishlist-flexibility/
+├── 10-email-templates.md
+├── 11-account-deletion/
 ├── 99-backlog.md
 └── 99-future-enhancements.md
 ```
@@ -92,7 +94,7 @@ docs/plans/
 | 07d | [Tráfego](./07-admin-analytics-dashboard/07d-admin-traffic.md) | completo |
 | 07e | [Export/alertas](./07-admin-analytics-dashboard/07e-admin-ops-exports.md) | completo |
 
-### 08–99
+### 08–11
 
 | Nº | Plano | Status |
 |----|-------|--------|
@@ -100,6 +102,15 @@ docs/plans/
 | 09 | [Wishlist flexível + teto](./09-wishlist-flexibility/README.md) | completo |
 | ↳ 09a | [URL opcional / loja física](./09-wishlist-flexibility/09a-optional-url-store-items.md) | completo |
 | ↳ 09b | [Teto por presente](./09-wishlist-flexibility/09b-event-gift-budget-cap.md) | completo |
+| 10 | [Template de e-mail](./10-email-templates.md) | aguardando |
+| 11 | [Exclusão de conta](./11-account-deletion/README.md) | completo |
+| ↳ 11a | [Política de cascata + serviço](./11-account-deletion/11a-deletion-policy-and-service.md) | completo |
+| ↳ 11b | [UI Minha conta](./11-account-deletion/11b-delete-account-ui.md) | completo |
+
+### 99
+
+| Nº | Plano | Status |
+|----|-------|--------|
 | 99 | [Backlog](./99-backlog.md) · [Roadmap](./99-future-enhancements.md) | índice |
 
 ## Ordem sugerida (épicos)
@@ -112,8 +123,10 @@ docs/plans/
 | 07 | P0 | 01, deploy |
 | 08 | P3 | 01, validação |
 | 09 | P1 | 01 (Fase 5) |
+| 10 | P2 | 01 (mailers) |
+| 11 | P1 | 01, 04, 05 |
 
-**Próximo produto:** 06 (pós-sorteio) ou 08 (afiliados)
+**Próximo produto:** 06 (pós-sorteio), 10 (e-mail) ou 08 (afiliados)
 
 **Operacional (fora de plano):** deploy Railway ou Kamal — [deploy-railway.md](../guidelines/deploy-railway.md) · [AGENTS.md](../../AGENTS.md#deploy)
 

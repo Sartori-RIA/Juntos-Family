@@ -1,0 +1,14 @@
+<section class="<%= page_section %> space-y-3 border-red-200 bg-red-50/30">
+  <header>
+    <h2 class="text-lg font-semibold text-red-900"><%= t("account.deletions.danger_zone.title") %></h2>
+    <p class="mt-1 text-sm text-red-800"><%= t("account.deletions.danger_zone.hint") %></p>
+  </header>
+
+  <% if resource.admin? %>
+    <p class="text-sm text-red-800"><%= t("account.deletions.danger_zone.admin_blocked") %></p>
+  <% else %>
+    <%= link_to t("account.deletions.danger_zone.delete_account"),
+          delete_account_path,
+          class: "inline-flex min-h-11 items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-800 hover:bg-red-100" %>
+  <% end %>
+</section>

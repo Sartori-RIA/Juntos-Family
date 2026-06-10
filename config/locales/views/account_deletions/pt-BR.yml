@@ -1,0 +1,26 @@
+pt-BR:
+  account_deletions:
+    show:
+      title: Excluir conta
+      subtitle: Esta ação é permanente e não pode ser desfeita.
+      warning_heading: O que acontece ao excluir
+      organized_events_warning:
+        zero: Nenhum evento organizado será apagado.
+        one: "%{count} evento organizado será apagado com todos os participantes, sorteios e listas."
+        other: "%{count} eventos organizados serão apagados com todos os participantes, sorteios e listas."
+      guest_invites_warning:
+        zero: Você não participa de eventos de outras pessoas.
+        one: "%{count} convite em evento de outra pessoa permanece pelo e-mail — você perde o atalho em Meus convites."
+        other: "%{count} convites em eventos de outras pessoas permanecem pelo e-mail — você perde o atalho em Meus convites."
+      permanent_warning: Sua conta, senha e conexões Google serão removidas.
+      confirmation_label: Digite %{phrase} para confirmar
+      current_password_label: Senha atual
+      submit: Excluir conta permanentemente
+      confirm: Tem certeza? Esta ação não pode ser desfeita.
+      cancel: Voltar para Minha conta
+    destroy:
+      destroyed: Sua conta foi excluída.
+      invalid_password: Senha atual incorreta.
+      invalid_confirmation: Digite a frase de confirmação exatamente como indicado.
+      admin_cannot_delete: Contas de administrador não podem ser excluídas.
+      destroy_failed: Não foi possível excluir a conta. Tente novamente ou fale com o suporte.

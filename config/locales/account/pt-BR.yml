@@ -1,0 +1,9 @@
+pt-BR:
+  account:
+    deletions:
+      confirmation_phrase: EXCLUIR
+      danger_zone:
+        title: Zona de perigo
+        hint: Excluir sua conta remove permanentemente seus dados e eventos organizados.
+        delete_account: Excluir minha conta
+        admin_blocked: Contas de administrador não podem ser excluídas pela interface. Fale com o suporte.

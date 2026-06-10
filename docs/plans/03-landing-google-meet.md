@@ -87,7 +87,7 @@ Alternativa futura: subdomínio `www` vs. `app` — **fora do escopo inicial** (
 5. **Destaques** — mobile-first, gratuito na validação, convites por link, wishlist com qualquer loja
 6. **Social proof** (quando houver) — depoimentos, contador de eventos (opcional, dados agregados)
 7. **FAQ** — gratuito?, privacidade do sorteio, convidado precisa de conta?, idiomas
-8. **Footer** — login, termos/privacidade (quando existirem), locale switcher
+8. **Footer** — login, [termos](/terms), [privacidade](/privacy), locale switcher
 
 ### UX / visual
 

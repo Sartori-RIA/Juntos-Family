@@ -1,0 +1,53 @@
+<% content_for :title, t(".title") %>
+
+<section class="mx-auto max-w-md space-y-6">
+  <header class="space-y-2 text-center">
+    <h1 class="text-2xl font-semibold text-stone-900"><%= t(".title") %></h1>
+    <p class="text-sm text-stone-600"><%= t(".subtitle") %></p>
+  </header>
+
+  <div id="account-deletion-warnings" class="<%= page_section %> space-y-3 border-red-200 bg-red-50/40" role="alert">
+    <p class="text-sm font-medium text-red-900"><%= t(".warning_heading") %></p>
+    <ul class="list-disc space-y-1 pl-5 text-sm text-red-800">
+      <li><%= t(".organized_events_warning", count: @organized_events_count) %></li>
+      <li><%= t(".guest_invites_warning", count: @guest_invites_count) %></li>
+      <li><%= t(".permanent_warning") %></li>
+    </ul>
+  </div>
+
+  <%= simple_form_for :account_deletion,
+        url: account_path,
+        method: :delete,
+        html: {
+          class: page_section,
+          data: { turbo_confirm: t(".confirm") },
+          "aria-describedby": "account-deletion-warnings"
+        } do |f| %>
+
+    <% if current_user.oauth_only? %>
+      <%= f.input :confirmation,
+            label: t(".confirmation_label", phrase: t("account.deletions.confirmation_phrase")),
+            required: true,
+            input_html: { autocomplete: "off", class: "uppercase" } %>
+    <% else %>
+      <%= f.input :current_password,
+            as: :password,
+            label: t(".current_password_label"),
+            required: true,
+            autocomplete: "current-password" %>
+    <% end %>
+
+    <%= f.button :submit, t(".submit"),
+          class: "inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-800 hover:bg-red-100" %>
+  <% end %>
+
+  <p class="text-center text-sm text-stone-600">
+    <%= link_to t("legal.terms.link"), terms_of_service_path, class: "font-medium text-stone-800 hover:underline" %>
+    <span aria-hidden="true"> · </span>
+    <%= link_to t("legal.privacy.link"), privacy_policy_path, class: "font-medium text-stone-800 hover:underline" %>
+  </p>
+
+  <div class="text-center">
+    <%= link_to t(".cancel"), edit_user_registration_path, class: "text-sm text-stone-600 hover:underline" %>
+  </div>
+</section>
