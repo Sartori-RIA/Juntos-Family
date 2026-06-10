@@ -6,6 +6,7 @@ es:
         sent_by: "Enviado por %{app}."
       footer_reason:
         account: Recibiste este correo por tu cuenta en Juntos.
+        welcome: Recibiste este correo porque acabas de crear tu cuenta en Juntos.
         admin_alert: Recibiste esta alerta porque eres administrador de la plataforma.
         draw_notification: Recibiste este correo porque participas en %{event}.
         event_invite: Recibiste esta invitación a %{event}.

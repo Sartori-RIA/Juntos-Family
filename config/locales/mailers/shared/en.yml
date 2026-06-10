@@ -6,6 +6,7 @@ en:
         sent_by: "Sent by %{app}."
       footer_reason:
         account: You received this email because of your Juntos account.
+        welcome: You received this email because you just created your Juntos account.
         admin_alert: You received this alert because you are a platform administrator.
         draw_notification: You received this email because you are part of %{event}.
         event_invite: You received this invitation to %{event}.

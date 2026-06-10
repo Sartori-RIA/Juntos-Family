@@ -104,6 +104,16 @@ Migrar views existentes para usar partials; manter mesmas chaves i18n (`particip
 
 ---
 
+## Fase 4b — Welcome (onboarding)
+
+- [x] `UserMailer#welcome` — html + text no layout compartilhado
+- [x] `SendWelcomeEmailJob` — cadastro e-mail/senha + primeiro login Google
+- [x] Preview, i18n pt-BR/en/es, specs
+
+**Aceite:** novo usuário recebe e-mail com CTA “Criar meu primeiro evento”; login Google de conta existente não dispara.
+
+---
+
 ## Fase 5 — Previews e testes
 
 - [x] `spec/mailers/previews/` — preview de cada mailer (dev: `/rails/mailers`)

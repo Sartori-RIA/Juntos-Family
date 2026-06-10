@@ -1,0 +1,7 @@
+en:
+  user_mailer:
+    welcome:
+      subject: "Welcome to Juntos, %{name}!"
+      heading: "Hi, %{name}!"
+      body: "Your account is ready. Create an event, invite your family, and run Secret Santa with a wishlist in one place."
+      cta: Create my first event
