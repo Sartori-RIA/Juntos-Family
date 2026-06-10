@@ -50,6 +50,10 @@ Requisitos:
 | Magic link para vincular conta | Mais complexo; senha atual basta no MVP |
 | Calendar + Meet na mesma entrega | Escopos extras, ADR e tokens — Fase 3b separada |
 
+## Branding (OAuth consent screen)
+
+Logo do app para upload no Google Cloud Console: `public/google-oauth-logo.png` (120×120 px, ~15 KB, &lt; 1 MB). Mesma arte de `public/icon.png`.
+
 ## Referências
 
 - [Plano Landing + Google + Meet](../plans/03-landing-google-meet.md)

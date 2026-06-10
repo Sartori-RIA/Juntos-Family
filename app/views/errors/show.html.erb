@@ -1,7 +1,10 @@
 <% content_for :title, t("errors.pages.#{@error_key}.title") %>
 
 <section class="w-full space-y-4 text-center">
-  <p class="text-sm font-medium text-amber-700"><%= t("app.name") %></p>
+  <div class="flex items-center justify-center gap-2">
+    <%= app_logo_image_tag size: 32, class: "rounded-lg" %>
+    <p class="text-sm font-medium text-amber-700"><%= t("app.name") %></p>
+  </div>
   <h1 class="text-2xl font-semibold text-stone-900"><%= t("errors.pages.#{@error_key}.title") %></h1>
   <p class="text-stone-600 leading-relaxed"><%= t("errors.pages.#{@error_key}.description") %></p>
   <%= link_to t("errors.pages.#{@error_key}.back"), root_path,

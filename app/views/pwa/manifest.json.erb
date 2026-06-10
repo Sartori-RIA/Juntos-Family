@@ -1,22 +1,23 @@
 {
-  "name": "JuntosFamily",
+  "name": "<%= t("app.name") %>",
+  "short_name": "<%= t("app.name") %>",
   "icons": [
     {
-      "src": "/icon.png",
+      "src": "<%= app_logo_path %>",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "120x120"
     },
     {
-      "src": "/icon.png",
+      "src": "<%= app_logo_path %>",
       "type": "image/png",
-      "sizes": "512x512",
+      "sizes": "120x120",
       "purpose": "maskable"
     }
   ],
   "start_url": "/",
   "display": "standalone",
   "scope": "/",
-  "description": "JuntosFamily.",
-  "theme_color": "red",
-  "background_color": "red"
+  "description": "<%= t("app.meta_description") %>",
+  "theme_color": "#f59e0b",
+  "background_color": "#fafaf9"
 }
