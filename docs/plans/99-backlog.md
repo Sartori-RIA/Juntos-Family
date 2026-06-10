@@ -71,6 +71,7 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 | BL-031 | Login Microsoft | ideia | P4 | Times remotos |
 | BL-032 | Co-organizador do evento | ideia | P4 | Fora do CanCanCan atual |
 | BL-033 | Merge manual de contas (e-mails diferentes) | ideia | P4 | Suporte humano |
+| BL-056 | Melhorar `validates` nos forms | ideia | P2 | Caso real: `gift_budget_max` `9999999999,99` estoura `decimal(10,2)` sem mensagem no form (`Event`). Revisar também `WishlistItem` preços, `title`/`name` (varchar 255), `meeting_url` e `url` (validador aceita 2048, coluna 255) |
 
 ---
 
