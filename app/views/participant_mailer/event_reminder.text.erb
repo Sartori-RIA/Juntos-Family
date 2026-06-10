@@ -2,4 +2,7 @@
 
 <%= t(".body", date: l(@event.event_on, format: :long)) %>
 
+<%= t("mailers.shared.text.cta_label", action: t(".cta")) %>
 <%= invite_url(@participant.invite_token) %>
+
+<%= t("mailers.shared.footer_reason.event_reminder", event: @event.title) %>

@@ -1,4 +1,10 @@
+<% content_for :mailer_footer_reason, t("mailers.shared.footer_reason.admin_alert") %>
+
+<h1><%= t(".subject", day: l(@day, format: :long)) %></h1>
+
 <p><%= t(".intro", day: l(@day, format: :long)) %></p>
 <p><%= t(".current", count: @current) %></p>
 <p><%= t(".baseline", count: @baseline) %></p>
 <p><%= t(".drop", percent: @drop_percent) %></p>
+
+<%= render "mailers/shared/button", label: t("mailers.shared.admin_dashboard_cta"), url: admin_root_url %>

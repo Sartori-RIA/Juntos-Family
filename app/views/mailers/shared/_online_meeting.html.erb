@@ -1,0 +1,2 @@
+<% meeting_label = event.meet_auto_created? ? t("participant_mailer.shared.meeting_auto_created") : t("participant_mailer.shared.meeting_label") %>
+<p><%= meeting_label %> <a href="<%= event.meeting_url %>" style="color: <%= MailerHelper::MAILER_PRIMARY_COLOR_DARK %>;"><%= event.meeting_url %></a></p>

@@ -1,5 +1,8 @@
-<p>Welcome <%= @email %>!</p>
+<% content_for :mailer_footer_reason, t("mailers.shared.footer_reason.account") %>
 
-<p>You can confirm your account email through the link below:</p>
+<p><%= t("devise.mailer.confirmation_instructions.greeting", recipient: @resource.email) %></p>
+<p><%= t("devise.mailer.confirmation_instructions.instruction") %></p>
 
-<p><%= link_to 'Confirm my account', confirmation_url(@resource, confirmation_token: @token) %></p>
+<%= render "mailers/shared/button",
+      label: t("devise.mailer.confirmation_instructions.action"),
+      url: confirmation_url(@resource, confirmation_token: @token) %>
