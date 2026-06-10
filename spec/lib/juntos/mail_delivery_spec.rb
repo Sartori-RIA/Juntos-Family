@@ -33,7 +33,11 @@ RSpec.describe Juntos::MailDelivery do
   end
 
   describe ".configure!" do
-    let(:config) { ActiveSupport::InheritableOptions.new }
+    let(:config) do
+      ActiveSupport::OrderedOptions.new.tap do |rails_config|
+        rails_config.action_mailer = ActiveSupport::OrderedOptions.new
+      end
+    end
 
     it "configures Resend API delivery" do
       ENV.delete("SMTP_ADDRESS")
