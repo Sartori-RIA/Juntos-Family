@@ -11,7 +11,7 @@ module MetaTagsHelper
     if content_for?(:meta_image)
       content_for(:meta_image)
     else
-      absolute_url(AppLogoHelper::APP_LOGO_PATH)
+      absolute_url(AppLogoHelper::APP_LOGO_PNG_PATH)
     end
   end
 

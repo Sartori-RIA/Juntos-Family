@@ -52,7 +52,7 @@ Requisitos:
 
 ## Branding (OAuth consent screen)
 
-Logo do app para upload no Google Cloud Console: `public/google-oauth-logo.png` (120×120 px, ~15 KB, &lt; 1 MB). Mesma arte de `public/icon.png`.
+Logo do app para upload no Google Cloud Console: `public/google-oauth-logo.png` (120×120 px PNG transparente, ~9 KB, &lt; 1 MB). Favicon/UI usam `public/icon.svg` (sem fundo) com fallback `public/icon.png`.
 
 ## Referências
 

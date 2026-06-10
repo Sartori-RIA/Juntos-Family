@@ -9,7 +9,7 @@ module MailerHelper
   MAILER_SURFACE_COLOR = "#ffffff"
 
   def mailer_logo_url
-    absolute_mailer_url(AppLogoHelper::APP_LOGO_PATH)
+    absolute_mailer_url(AppLogoHelper::APP_LOGO_PNG_PATH)
   end
 
   def mailer_app_url
