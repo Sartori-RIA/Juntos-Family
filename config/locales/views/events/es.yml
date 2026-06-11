@@ -43,16 +43,21 @@ es:
     organizer_action_banner:
       title: Alguien desistió después del sorteo
       body: Un participante rechazó después de definir los pares. Elige cómo continuar.
-      redraw_suggestion: "Con más de 7 días hasta el evento, puedes rehacer el sorteo o transferir el par localmente."
-      redraw_unavailable: "Faltan menos de 7 días — transferencia local o resolver fuera de la app."
-      transfer_label: "Reemplazar a %{name} por"
-      transfer_submit: Transferir par
+      chain_repair_title: Reparar cadena
+      chain_repair_body: "Solo ajusta el eslabón afectado: quien sorteó al ausente ahora sortea a quien sorteaba el ausente. Los demás pares no cambian."
+      chain_repair_hint: "Conserva el máximo del sorteo original. El organizador no ve quién sorteó a quién."
+      chain_repair_submit: Reparar automáticamente
+      redraw_title: Rehacer sorteo
+      redraw_body: "Nuevo sorteo aleatorio para todos los participantes elegibles. Cada uno recibe un nuevo par."
+      redraw_hint_recommended: "Recomendado con tiempo antes del evento — todos los pares cambian de forma justa."
+      redraw_hint_soon: "El evento está cerca — todos recibirán nuevos pares por correo."
       redraw_submit: Rehacer sorteo
       confirm_redraw: ¿Rehacer el sorteo? Todos recibirán nuevos pares por email.
       dismiss_submit: Mantener como está
+      dismiss_hint: "Úsalo si ya lo resolviste fuera de la app. Quita la alerta sin cambiar los pares."
     draw_reassignments:
       redrawn: Sorteo rehecho. Los participantes serán notificados por email.
-      transferred: Par transferido con éxito.
+      chain_repaired: Cadena reparada. Los participantes afectados serán notificados por correo.
       dismissed: Situación marcada como resuelta.
       errors:
         generic: No se pudo completar la acción.

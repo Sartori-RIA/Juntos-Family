@@ -2,53 +2,52 @@
   <section class="<%= page_section %> space-y-4 border-red-200 bg-red-50/50" role="alert">
     <div class="flex items-start gap-3">
       <%= fa_icon "triangle-exclamation", class: "mt-0.5 text-red-600" %>
-      <div class="min-w-0 flex-1 space-y-2">
-        <h2 class="text-lg font-semibold text-red-900"><%= t(".title") %></h2>
-        <p class="text-sm text-red-800"><%= t(".body") %></p>
-        <% if event.redraw_suggestion_available? %>
-          <p class="text-sm text-red-700"><%= t(".redraw_suggestion") %></p>
-        <% else %>
-          <p class="text-sm text-red-700"><%= t(".redraw_unavailable") %></p>
-        <% end %>
-
-        <ul class="text-sm text-red-800">
-          <% event.post_draw_declined_participants.order(:name).each do |participant| %>
-            <li><%= participant.name %> — <%= t("models.participant.rsvp_status.declined") %></li>
-          <% end %>
-        </ul>
-
-        <div class="flex flex-wrap gap-3 pt-2">
-          <% event.post_draw_declined_participants.each do |declined| %>
-            <% replacements = event.participants.where.not(id: declined.id).where.not(rsvp_status: :declined).order(:name) %>
-            <% if replacements.any? %>
-              <%= form_with url: transfer_event_draw_reassignment_path(event), method: :post, class: "flex flex-wrap items-end gap-2 rounded-xl border border-red-200 bg-white p-3" do |f| %>
-                <%= hidden_field_tag :declined_participant_id, declined.id %>
-                <div>
-                  <label class="block text-xs font-medium text-stone-600" for="replacement_<%= declined.id %>">
-                    <%= t(".transfer_label", name: declined.name) %>
-                  </label>
-                  <%= select_tag :replacement_participant_id,
-                                 options_from_collection_for_select(replacements, :id, :name),
-                                 id: "replacement_#{declined.id}",
-                                 class: "mt-1 rounded-lg border-stone-300 text-sm" %>
-                </div>
-                <%= f.submit t(".transfer_submit"), class: "inline-flex min-h-11 cursor-pointer items-center rounded-lg bg-amber-500 px-3 py-2 text-sm font-medium text-white hover:bg-amber-600" %>
-              <% end %>
+      <div class="min-w-0 flex-1 space-y-4">
+        <div class="space-y-2">
+          <h2 class="text-lg font-semibold text-red-900"><%= t(".title") %></h2>
+          <p class="text-sm text-red-800"><%= t(".body") %></p>
+          <ul class="text-sm text-red-800">
+            <% event.post_draw_declined_participants.order(:name).each do |participant| %>
+              <li><%= participant.name %> — <%= t("models.participant.rsvp_status.declined") %></li>
             <% end %>
-          <% end %>
+          </ul>
+        </div>
 
-          <% if event.redraw_suggestion_available? %>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <article class="flex flex-col rounded-xl border border-amber-200 bg-white p-4 shadow-sm">
+            <h3 class="text-base font-semibold text-stone-900"><%= t(".chain_repair_title") %></h3>
+            <p class="mt-2 flex-1 text-sm text-stone-600"><%= t(".chain_repair_body") %></p>
+            <p class="mt-2 text-xs text-amber-800"><%= t(".chain_repair_hint") %></p>
+            <%= button_to t(".chain_repair_submit"),
+                          chain_repair_event_draw_reassignment_path(event),
+                          method: :post,
+                          class: "mt-4 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" %>
+          </article>
+
+          <article class="flex flex-col rounded-xl border border-red-200 bg-white p-4 shadow-sm">
+            <h3 class="text-base font-semibold text-stone-900"><%= t(".redraw_title") %></h3>
+            <p class="mt-2 flex-1 text-sm text-stone-600"><%= t(".redraw_body") %></p>
+            <p class="mt-2 text-xs text-red-700">
+              <% if event.redraw_suggestion_available? %>
+                <%= t(".redraw_hint_recommended") %>
+              <% else %>
+                <%= t(".redraw_hint_soon") %>
+              <% end %>
+            </p>
             <%= button_to t(".redraw_submit"),
                           redraw_event_draw_reassignment_path(event),
                           method: :post,
                           form: { data: { turbo_confirm: t(".confirm_redraw") } },
-                          class: "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-800 hover:bg-red-50" %>
-          <% end %>
+                          class: "mt-4 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-800 hover:bg-red-50" %>
+          </article>
+        </div>
 
+        <div class="border-t border-red-200 pt-3">
           <%= button_to t(".dismiss_submit"),
                         dismiss_event_draw_reassignment_path(event),
                         method: :post,
                         class: "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50" %>
+          <p class="mt-2 text-xs text-stone-600"><%= t(".dismiss_hint") %></p>
         </div>
       </div>
     </div>

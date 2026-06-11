@@ -16,7 +16,7 @@ Ações do organizador após desistência — **não** automáticas no primeiro 
 | Ação | Descrição |
 |------|-----------|
 | Resorteio total | Invalida draw; novo sorteio |
-| Transferência local | Troca par do desistente respeitando exclusões |
+| Reparo de cadeia | Quem tirava o desistente passa a tirar quem ele tirava (automático) |
 | Manter | Organizador resolve fora do app |
 
 ---
@@ -24,7 +24,7 @@ Ações do organizador após desistência — **não** automáticas no primeiro 
 ## Tarefas
 
 - [x] Banner “Ação necessária” no evento sorteado (`_organizer_action_banner`)
-- [x] Serviço `Events::LocalPairTransfer` (validação exclusões)
+- [x] Serviço `Events::ChainRepair` (reparo automático da cadeia + exclusões)
 - [x] Serviço `Events::Redraw` (reutilizar draw existente)
 - [x] E-mails aos pares afetados após ação (`NotifyPairReassignmentJob`)
 - [x] Specs: exclusões respeitadas; redraw e dismiss

@@ -48,15 +48,16 @@ RSpec.describe "Post-draw notifications", type: :request do
       expect(response.body).to include(I18n.t("events.organizer_action_banner.title"))
     end
 
-    it "does not suggest redraw when event is within 7 days" do
+    it "shows both reassignment options when the event is within 7 days" do
       event.update!(event_on: 3.days.from_now.to_date)
       receiver.update!(rsvp_status: :confirmed)
       receiver.update!(post_draw_declined_at: Time.current, rsvp_status: :declined)
 
       get event_path(event)
 
-      expect(response.body).to include(I18n.t("events.organizer_action_banner.redraw_unavailable"))
-      expect(response.body).not_to include(I18n.t("events.organizer_action_banner.redraw_submit"))
+      expect(response.body).to include(I18n.t("events.organizer_action_banner.chain_repair_submit"))
+      expect(response.body).to include(I18n.t("events.organizer_action_banner.redraw_submit"))
+      expect(response.body).to include(I18n.t("events.organizer_action_banner.redraw_hint_soon"))
     end
   end
 
@@ -93,6 +94,20 @@ RSpec.describe "Post-draw notifications", type: :request do
 
       expect(response).to redirect_to(event_path(event))
       expect(event.reload.draw.assignments.count).to eq(3)
+    end
+
+    it "repairs the chain without revealing pairs to the organizer" do
+      event, participants = four_person_event!
+      declined = participants[2]
+      declined.update!(post_draw_declined_at: Time.current, rsvp_status: :declined)
+
+      post chain_repair_event_draw_reassignment_path(event)
+
+      expect(response).to redirect_to(event_path(event))
+      draw = event.reload.draw
+      expect(draw.assignments.find_by(giver: participants[1]).receiver).to eq(participants[3])
+      expect(draw.assignments.find_by(giver: declined)).to be_nil
+      expect(event).not_to be_needs_organizer_action
     end
   end
 end

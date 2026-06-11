@@ -15,17 +15,12 @@ module Events
       redirect_to event_path(@event), alert: t("events.draws.create.errors.#{e.code}")
     end
 
-    def transfer
+    def chain_repair
       authorize! :update, @event
-      declined = @event.participants.find(params[:declined_participant_id])
-      replacement = @event.participants.find(params[:replacement_participant_id])
-
-      Events::LocalPairTransfer.new(@event, declined: declined, replacement: replacement).call
-      redirect_to event_path(@event), notice: t("events.draw_reassignments.transferred")
-    rescue Events::LocalPairTransfer::Error => e
+      Events::ChainRepair.new(@event).call
+      redirect_to event_path(@event), notice: t("events.draw_reassignments.chain_repaired")
+    rescue Events::ChainRepair::Error => e
       redirect_to event_path(@event), alert: draw_reassignment_error(e.code)
-    rescue ActiveRecord::RecordNotFound
-      redirect_to event_path(@event), alert: t("events.draw_reassignments.errors.generic")
     end
 
     def dismiss

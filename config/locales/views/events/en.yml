@@ -43,16 +43,21 @@ en:
     organizer_action_banner:
       title: Someone declined after the draw
       body: A participant declined after pairs were assigned. Choose how to proceed.
-      redraw_suggestion: "With more than 7 days until the event, you can redraw or transfer the pair locally."
-      redraw_unavailable: "Less than 7 days until the event — use local transfer or resolve outside the app."
-      transfer_label: "Replace %{name} with"
-      transfer_submit: Transfer pair
+      chain_repair_title: Repair chain
+      chain_repair_body: "Only fixes the affected link: whoever drew the person who left now draws who they drew. All other pairs stay the same."
+      chain_repair_hint: "Keeps as much of the original draw as possible. The organizer never sees who drew whom."
+      chain_repair_submit: Repair automatically
+      redraw_title: Redraw everyone
+      redraw_body: "A new random draw for all eligible participants. Everyone gets a new match."
+      redraw_hint_recommended: "Recommended when there is time before the event — all pairs change fairly."
+      redraw_hint_soon: "The event is soon — everyone will receive new pairings by email."
       redraw_submit: Redraw
       confirm_redraw: Redraw? Everyone will receive new pairings by email.
       dismiss_submit: Keep as is
+      dismiss_hint: "Use if you already resolved this outside the app. Dismisses the alert without changing pairs."
     draw_reassignments:
       redrawn: Draw completed again. Participants will be notified by email.
-      transferred: Pair transferred successfully.
+      chain_repaired: Chain repaired. Affected participants will be notified by email.
       dismissed: Marked as resolved.
       errors:
         generic: Could not complete the action.
