@@ -51,6 +51,7 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 | BL-011 | Alertas desistência pós-sorteio | entregue | [06b](./06-post-draw-rsvp-wishlist-notifications/06b-rsvp-decline-alerts.md) |
 | BL-012 | UI resorteio / transferência de par | entregue | [06c](./06-post-draw-rsvp-wishlist-notifications/06c-draw-reassignment-ui.md) |
 | BL-056 | Melhorar `validates` nos forms | entregue | `Event`, `WishlistItem`, `Participant` — limites decimal/varchar |
+| BL-058 | Limite 3 eventos ativos (anti-abuso pré-Stripe) | entregue | `Users::EventEntitlement` — base [12a](./12-stripe-billing/12a-freemium-entitlements.md) |
 
 ---
 

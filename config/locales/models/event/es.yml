@@ -33,3 +33,5 @@ es:
               too_long: es demasiado largo (máximo %{count} caracteres)
             meeting_url:
               too_long: es demasiado larga (máximo %{count} caracteres)
+            base:
+              event_limit_reached: Ya tienes 3 eventos activos. Elimina uno para crear otro.

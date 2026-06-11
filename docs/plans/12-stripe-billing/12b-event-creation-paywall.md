@@ -21,9 +21,9 @@ Bloquear criação do 4º+ evento com mensagem clara e CTAs para **pagar R$ 10**
 
 | Onde | Comportamento |
 |------|---------------|
-| `EventsController#new` / `#create` | `authorize!` ou early return se entitlement negado |
-| Dashboard / lista de eventos | Banner informativo quando 2/3 ou 3/3 eventos usados |
-| Botão "Novo evento" | Desabilitar ou link para paywall quando bloqueado |
+| `EventsController#new` / `#create` | [x] early return + entitlement _(paywall Stripe em 12b)_ |
+| Dashboard / lista de eventos | [x] Banner quando 3/3 eventos ativos _(contador 2/3 em 12b)_ |
+| Botão "Novo evento" | [x] Desabilitado no limite _(link paywall em 12b)_ |
 | Landing / pricing | Seção na landing — ver [12e](./12e-landing-pricing.md) |
 
 ---
@@ -43,7 +43,7 @@ Bloquear criação do 4º+ evento com mensagem clara e CTAs para **pagar R$ 10**
 
 ## CanCanCan
 
-- [ ] Ability `:create, Event` condicionada a entitlement (ou check no controller + spec IDOR)
+- [x] Ability `:create, Event` condicionada a `Users::EventEntitlement` (+ specs)
 
 ---
 

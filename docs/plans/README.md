@@ -103,9 +103,9 @@ docs/plans/
 | 11 | [Exclusão de conta](./11-account-deletion/README.md) | completo |
 | ↳ 11a | [Política de cascata + serviço](./11-account-deletion/11a-deletion-policy-and-service.md) | completo |
 | ↳ 11b | [UI Minha conta](./11-account-deletion/11b-delete-account-ui.md) | completo |
-| 12 | [Cobrança Stripe](./12-stripe-billing/README.md) | aguardando |
-| ↳ 12a | [Entitlements freemium](./12-stripe-billing/12a-freemium-entitlements.md) | aguardando |
-| ↳ 12b | [Paywall criação evento](./12-stripe-billing/12b-event-creation-paywall.md) | aguardando |
+| 12 | [Cobrança Stripe](./12-stripe-billing/README.md) | em progresso |
+| ↳ 12a | [Entitlements freemium](./12-stripe-billing/12a-freemium-entitlements.md) | em progresso |
+| ↳ 12b | [Paywall criação evento](./12-stripe-billing/12b-event-creation-paywall.md) | em progresso _(limite UX; paywall Stripe pendente)_ |
 | ↳ 12c | [Checkout R$ 10 / evento](./12-stripe-billing/12c-stripe-pay-per-event.md) | aguardando |
 | ↳ 12d | [Assinatura anual R$ 100 + webhooks](./12-stripe-billing/12d-stripe-subscription.md) | aguardando |
 | ↳ 12e | [Planos na landing](./12-stripe-billing/12e-landing-pricing.md) | aguardando |

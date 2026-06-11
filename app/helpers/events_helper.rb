@@ -22,6 +22,14 @@ module EventsHelper
     STATUS_STYLES.fetch(status)
   end
 
+  def event_creation_allowed?(user)
+    Users::EventEntitlement.new(user).can_create_event?
+  end
+
+  def event_creation_at_limit?(user)
+    Users::EventEntitlement.new(user).at_limit?
+  end
+
   def rsvp_status_badge(participant)
     color = case participant.rsvp_status
     when "confirmed" then "bg-emerald-50 text-emerald-800"

@@ -18,6 +18,7 @@ class Event < ApplicationRecord
   validate :meeting_url_must_be_safe, if: -> { remote? && meeting_url.present? }
   validate :calendar_required_for_google_meet, if: :create_google_meet?
   validate :cover_must_be_valid, if: :cover_upload_pending?
+  validate :organizer_within_active_event_limit, on: :create
 
   before_validation :clear_remote_fields_unless_remote
 
@@ -79,6 +80,13 @@ class Event < ApplicationRecord
   end
 
   private
+
+  def organizer_within_active_event_limit
+    return unless user
+    return if Users::EventEntitlement.new(user).can_create_event?
+
+    errors.add(:base, :event_limit_reached)
+  end
 
   def clear_remote_fields_unless_remote
     return if remote?

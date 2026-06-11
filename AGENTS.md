@@ -47,7 +47,10 @@ Plataforma para eventos privados e amigo secreto — social, mobile-first.
 bundle exec rspec    # testes (SimpleCov → coverage/index.html)
 bin/ci               # pipeline local
 bin/dev              # servidor + tailwind (local)
+bin/rails demo:seed  # contas e eventos de demonstração (development only)
 ```
+
+Limite de eventos: máx. **3 ativos** por organizador (`Users::EventEntitlement`). Em dev local, `EVENT_LIMIT_DISABLED=1` no `.env` remove o teto.
 
 ### Docker (dev)
 

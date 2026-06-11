@@ -17,7 +17,7 @@ class Ability
   private
 
   def organizer_abilities(user)
-    can :create, Event
+    can :create, Event if Users::EventEntitlement.new(user).can_create_event?
     can :manage, Event, user_id: user.id
     can :manage, Participant, event: { user_id: user.id }
     can :manage, Draw, event: { user_id: user.id }

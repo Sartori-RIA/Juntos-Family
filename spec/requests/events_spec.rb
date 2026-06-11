@@ -59,6 +59,50 @@ RSpec.describe "Events", type: :request do
 
       expect(response).to redirect_to(event_path(Event.last))
     end
+
+    it "redirects when the organizer already has three active events" do
+      sign_in_as user
+      2.times { create(:event, user: user) }
+
+      expect {
+        post events_path, params: {
+          event: {
+            title: "Quarto evento",
+            event_on: Date.current + 30
+          }
+        }
+      }.not_to change(Event, :count)
+
+      expect(response).to redirect_to(events_path)
+      expect(flash[:alert]).to eq(
+        I18n.t("events.create.event_limit_reached", limit: Users::EventEntitlement::FREE_EVENT_LIMIT)
+      )
+    end
+  end
+
+  describe "GET /events/new" do
+    it "redirects when the organizer is at the active event limit" do
+      sign_in_as user
+      2.times { create(:event, user: user) }
+
+      get new_event_path
+
+      expect(response).to redirect_to(events_path)
+      expect(flash[:alert]).to be_present
+    end
+  end
+
+  describe "GET /events" do
+    it "shows the event limit banner when the organizer is at capacity" do
+      sign_in_as user
+      2.times { create(:event, user: user) }
+
+      get events_path
+
+      expect(response.body).to include(
+        I18n.t("events.index.event_limit_reached", limit: Users::EventEntitlement::FREE_EVENT_LIMIT)
+      )
+    end
   end
 
   describe "PATCH /events/:id" do

@@ -14,6 +14,7 @@ es:
       empty: Aún no has creado ningún evento.
       empty_hint: Crea el primero en minutos — título, fecha e invitaciones.
       create_first: Crear primer evento
+      event_limit_reached: "Ya tienes %{limit} eventos activos. Elimina uno para crear otro."
     show:
       edit: Editar
       destroy: Eliminar
@@ -90,6 +91,7 @@ es:
       cancel: Cancelar
     create:
       created: Evento creado con éxito.
+      event_limit_reached: "Ya tienes %{limit} eventos activos. Elimina uno para crear otro."
       meet_sync_failed: Evento guardado, pero no se pudo crear el enlace de Meet. Pega un enlace manualmente.
     update:
       updated: Evento actualizado con éxito.

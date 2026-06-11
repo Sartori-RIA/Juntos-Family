@@ -6,13 +6,24 @@
       <h1 class="text-2xl font-semibold text-stone-900"><%= t(".title") %></h1>
       <p class="mt-1 text-sm text-stone-600"><%= t(".subtitle") %></p>
     </div>
-    <% if can?(:create, Event) %>
+    <% if event_creation_allowed?(current_user) %>
       <%= link_to new_event_path, class: "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" do %>
         <%= fa_icon "plus" %>
         <%= t(".new") %>
       <% end %>
+    <% elsif event_creation_at_limit?(current_user) %>
+      <span class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-4 py-2 text-sm text-stone-500" aria-disabled="true">
+        <%= fa_icon "plus" %>
+        <%= t(".new") %>
+      </span>
     <% end %>
   </header>
+
+  <% if event_creation_at_limit?(current_user) %>
+    <p class="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900" role="status">
+      <%= t(".event_limit_reached", limit: Users::EventEntitlement::FREE_EVENT_LIMIT) %>
+    </p>
+  <% end %>
 
   <% if @events.any? %>
     <ul class="space-y-3">
@@ -41,9 +52,11 @@
     <div class="rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center">
       <p class="text-stone-600"><%= t(".empty") %></p>
       <p class="mt-2 text-sm text-stone-500"><%= t(".empty_hint") %></p>
-      <%= link_to new_event_path, class: "mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" do %>
-        <%= fa_icon "plus" %>
-        <%= t(".create_first") %>
+      <% if event_creation_allowed?(current_user) %>
+        <%= link_to new_event_path, class: "mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" do %>
+          <%= fa_icon "plus" %>
+          <%= t(".create_first") %>
+        <% end %>
       <% end %>
     </div>
   <% end %>
