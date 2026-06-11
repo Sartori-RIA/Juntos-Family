@@ -45,12 +45,25 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
       <h2 class="text-lg font-semibold text-stone-900"><%= t(".participants_title") %></h2>
       <% if can?(:manage, @event) %>
-        <%= link_to new_event_participant_path(@event), class: "inline-flex min-h-11 items-center gap-2 rounded-lg bg-amber-500 px-3 py-2 text-sm font-medium text-white hover:bg-amber-600" do %>
-          <%= fa_icon "user-plus" %>
-          <%= t(".add_participant") %>
+        <% if @event.can_add_participant? %>
+          <%= link_to new_event_participant_path(@event), class: "inline-flex min-h-11 items-center gap-2 rounded-lg bg-amber-500 px-3 py-2 text-sm font-medium text-white hover:bg-amber-600" do %>
+            <%= fa_icon "user-plus" %>
+            <%= t(".add_participant") %>
+          <% end %>
+        <% else %>
+          <span class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-stone-500" aria-disabled="true">
+            <%= fa_icon "user-plus" %>
+            <%= t(".add_participant") %>
+          </span>
         <% end %>
       <% end %>
     </div>
+
+    <% if can?(:manage, @event) && @event.participant_limit_reached? %>
+      <p class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+        <%= t(".participant_limit_reached", limit: Event::MAX_PARTICIPANTS) %>
+      </p>
+    <% end %>
 
     <% if @event.participants.any? %>
       <ul class="divide-y divide-stone-100">

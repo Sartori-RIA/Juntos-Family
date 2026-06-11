@@ -22,6 +22,7 @@ pt-BR:
       meta_description: "Organize %{title} com convites, listas de desejos e amigo secreto no Juntos."
       participants_title: Participantes
       add_participant: Adicionar
+      participant_limit_reached: "Este evento atingiu o limite de %{limit} participantes."
       participants_empty: Nenhum participante ainda.
       send_invite: Enviar convite
       remove: Remover
@@ -109,6 +110,7 @@ pt-BR:
         submit: Salvar
       create:
         created: Participante adicionado.
+        participant_limit_reached: "Este evento atingiu o limite de %{limit} participantes."
       update:
         updated: Participante atualizado.
       destroy:

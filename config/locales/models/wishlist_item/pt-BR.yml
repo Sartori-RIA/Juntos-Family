@@ -22,3 +22,5 @@ pt-BR:
             price_max:
               less_than_or_equal_to: deve ser no máximo %{count}
               less_than_min: deve ser maior ou igual ao preço mínimo
+            base:
+              item_limit_reached: "Sua lista já atingiu o limite de %{count} itens."

@@ -31,6 +31,18 @@ RSpec.describe Participant, type: :model do
     expect(participant.wishlist).to be_present
   end
 
+  it "rejects creation when the event already has the participant limit" do
+    event = create(:event)
+    Event::MAX_PARTICIPANTS.times do |index|
+      create(:participant, event: event, email: "limit#{index}@example.com")
+    end
+
+    duplicate = build(:participant, event: event, email: "one-more@example.com")
+
+    expect(duplicate).not_to be_valid
+    expect(duplicate.errors[:base]).to be_present
+  end
+
   it "normalizes email on save" do
     participant = create(:participant, event: events(:natal), email: "  Mixed@Example.COM ")
     expect(participant.email).to eq("mixed@example.com")

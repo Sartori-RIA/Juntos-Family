@@ -22,6 +22,7 @@ en:
       meta_description: "Organize %{title} with invites, wishlists, and Secret Santa on Juntos."
       participants_title: Participants
       add_participant: Add
+      participant_limit_reached: "This event has reached the %{limit} participant limit."
       participants_empty: No participants yet.
       send_invite: Send invite
       remove: Remove
@@ -109,6 +110,7 @@ en:
         submit: Save
       create:
         created: Participant added.
+        participant_limit_reached: "This event has reached the %{limit} participant limit."
       update:
         updated: Participant updated.
       destroy:

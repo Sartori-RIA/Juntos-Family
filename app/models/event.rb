@@ -7,6 +7,7 @@ class Event < ApplicationRecord
 
   has_one_attached :cover
 
+  MAX_PARTICIPANTS = 30
   MAX_STRING_LENGTH = 255
   MAX_DECIMAL = WishlistItem::MAX_DECIMAL
 
@@ -24,6 +25,14 @@ class Event < ApplicationRecord
 
   def drawn?
     draw&.completed?
+  end
+
+  def participant_limit_reached?
+    participants.count >= MAX_PARTICIPANTS
+  end
+
+  def can_add_participant?
+    !participant_limit_reached?
   end
 
   def drawable_participants

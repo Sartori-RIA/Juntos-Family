@@ -4,9 +4,11 @@ class Events::ParticipantsController < ApplicationController
   load_and_authorize_resource :participant, through: :event
 
   def new
+    return if participant_creation_blocked?
   end
 
   def create
+    return if participant_creation_blocked?
     if @participant.save
       redirect_to event_path(@event), notice: t(".created")
     else
@@ -45,5 +47,14 @@ class Events::ParticipantsController < ApplicationController
 
   def participant_params
     params.require(:participant).permit(:name, :email)
+  end
+
+  def participant_creation_blocked?
+    return false if @event.can_add_participant?
+
+    redirect_to event_path(@event),
+                alert: t("events.participants.create.participant_limit_reached",
+                         limit: Event::MAX_PARTICIPANTS)
+    true
   end
 end

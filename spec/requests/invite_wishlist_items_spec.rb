@@ -49,6 +49,21 @@ RSpec.describe "InviteWishlistItems", type: :request do
       expect(response).to have_http_status(:unprocessable_content)
       expect(WishlistItem.count).to eq(0)
     end
+
+    it "rejects items when the wishlist is at capacity" do
+      wishlist = participant.wishlist
+      (Wishlist::MAX_ITEMS - wishlist.items.count).times do |index|
+        wishlist.items.create!(description: "Item #{index}")
+      end
+
+      expect {
+        post invite_wishlist_items_path(participant.invite_token), params: {
+          wishlist_item: { description: "Item extra" }
+        }
+      }.not_to change(WishlistItem, :count)
+
+      expect(response).to have_http_status(:unprocessable_content)
+    end
   end
 
   describe "DELETE /invites/:token/wishlist_items/:id" do

@@ -56,4 +56,16 @@ RSpec.describe WishlistItem, type: :model do
     expect(item).not_to be_valid
     expect(item.errors[:url]).to be_present
   end
+
+  it "rejects creation when the wishlist already has the item limit" do
+    wishlist = item.wishlist
+    (Wishlist::MAX_ITEMS - wishlist.items.count).times do |index|
+      wishlist.items.create!(description: "Item #{index}")
+    end
+
+    extra = build(:wishlist_item, wishlist: wishlist, url: nil, description: "Um a mais")
+
+    expect(extra).not_to be_valid
+    expect(extra.errors[:base]).to be_present
+  end
 end

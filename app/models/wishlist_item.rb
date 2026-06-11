@@ -11,6 +11,7 @@ class WishlistItem < ApplicationRecord
             numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: MAX_DECIMAL, allow_nil: true }
   validate :url_must_be_safe, if: -> { url.present? }
   validate :price_range_valid
+  validate :wishlist_item_limit_not_exceeded, on: :create
 
   after_commit :schedule_wishlist_update_notification, on: %i[create destroy]
 
@@ -29,6 +30,13 @@ class WishlistItem < ApplicationRecord
     return if giver.blank?
 
     Wishlists::NotifyUpdate.schedule(giver: giver, receiver: participant, event: event)
+  end
+
+  def wishlist_item_limit_not_exceeded
+    return unless wishlist
+    return unless wishlist.item_limit_reached?
+
+    errors.add(:base, :item_limit_reached, count: Wishlist::MAX_ITEMS)
   end
 
   def price_range_valid

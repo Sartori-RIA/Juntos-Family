@@ -21,6 +21,7 @@ pt-BR:
       description_placeholder: "Ex.: Camiseta regata — loja Descontão, tamanho M"
       url_hint: Link opcional — use a descrição para loja física.
       budget_banner: "Presentes até %{amount}"
+      item_limit_reached: "Sua lista atingiu o limite de %{limit} itens."
       over_budget: "Acima do teto do evento (%{amount})"
       created: Item adicionado.
       destroyed: Item removido.

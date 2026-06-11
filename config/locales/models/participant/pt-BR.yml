@@ -16,6 +16,10 @@ pt-BR:
         notes: Observações
     errors:
       models:
+        participant:
+          attributes:
+            base:
+              participant_limit_reached: "Este evento já atingiu o limite de %{count} participantes."
         draw_exclusion:
           attributes:
             base:

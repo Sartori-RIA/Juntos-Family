@@ -53,6 +53,18 @@ RSpec.describe Event, type: :model do
     end
   end
 
+  describe "participant limits" do
+    it "reports when the participant cap is reached" do
+      event = create(:event)
+      Event::MAX_PARTICIPANTS.times do |index|
+        create(:participant, event: event, email: "max#{index}@example.com")
+      end
+
+      expect(event).to be_participant_limit_reached
+      expect(event).not_to be_can_add_participant
+    end
+  end
+
   describe "#ready_to_exclude?" do
     it "is false with fewer than two eligible participants" do
       event = create(:event)

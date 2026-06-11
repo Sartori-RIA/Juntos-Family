@@ -21,6 +21,7 @@
     <p class="mt-3 text-sm text-stone-500"><%= t("invites.wishlist.empty") %></p>
   <% end %>
 
+  <% if wishlist.can_add_item? %>
   <%= simple_form_for (local_assigns[:item] || WishlistItem.new),
         url: invite_wishlist_items_path(participant.invite_token),
         html: { class: "mt-5 space-y-4 border-t border-stone-100 pt-5" } do |f| %>
@@ -42,5 +43,10 @@
     <%= f.input :notes, as: :text, input_html: { rows: 2 } %>
 
     <%= f.button :submit, t("invites.wishlist.add_item") %>
+  <% end %>
+  <% else %>
+    <p class="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+      <%= t("invites.wishlist.item_limit_reached", limit: Wishlist::MAX_ITEMS) %>
+    </p>
   <% end %>
 </section>

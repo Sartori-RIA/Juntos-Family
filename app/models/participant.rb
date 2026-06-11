@@ -18,6 +18,7 @@ class Participant < ApplicationRecord
   validates :email, presence: true, length: { maximum: 255 }, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :email, uniqueness: { scope: :event_id, case_sensitive: false }
   validates :invite_token, presence: true, uniqueness: true
+  validate :event_participant_limit_not_exceeded, on: :create
 
   before_validation :ensure_invite_token, on: :create
   after_create :create_wishlist!
@@ -37,6 +38,13 @@ class Participant < ApplicationRecord
   end
 
   private
+
+  def event_participant_limit_not_exceeded
+    return unless event
+    return unless event.participant_limit_reached?
+
+    errors.add(:base, :participant_limit_reached, count: Event::MAX_PARTICIPANTS)
+  end
 
   def ensure_invite_token
     self.invite_token ||= loop do
