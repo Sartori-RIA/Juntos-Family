@@ -16,7 +16,7 @@ class EventsController < ApplicationController
   end
 
   def new
-    return if event_creation_blocked?
+    nil if event_creation_blocked?
   end
 
   def create

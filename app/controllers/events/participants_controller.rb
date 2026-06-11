@@ -4,7 +4,7 @@ class Events::ParticipantsController < ApplicationController
   load_and_authorize_resource :participant, through: :event
 
   def new
-    return if participant_creation_blocked?
+    nil if participant_creation_blocked?
   end
 
   def create

@@ -163,7 +163,7 @@ module Demo
 
       puts "\n#{'=' * 72}"
       puts "JUNTOS — dados de demonstração carregados"
-      puts '=' * 72
+      puts "=" * 72
       puts "\nSenha de todas as contas: #{PASSWORD}\n"
 
       ACCOUNTS.each_value do |account|
@@ -172,7 +172,7 @@ module Demo
 
       puts "\n#{'-' * 72}"
       puts "1) Painel do organizador — evento com 12 participantes (pré-sorteio)"
-      puts '-' * 72
+      puts "-" * 72
       puts "  Login: #{users[:organizer].email}"
       puts "  URL:   #{base}/events/#{natal_2026.id}"
       puts "  Tela:  #{natal_2026.title} · #{natal_2026.participants.count} participantes"
@@ -180,20 +180,20 @@ module Demo
 
       puts "\n#{'-' * 72}"
       puts "2) Convite público — 15 participantes, ainda sem RSVP"
-      puts '-' * 72
+      puts "-" * 72
       puts "  Convidado: Pedro Mendes (sem login)"
       puts "  URL:       #{base}/invites/#{pedro.invite_token}"
 
       puts "\n#{'-' * 72}"
       puts "3) Wishlist do Lucas"
-      puts '-' * 72
+      puts "-" * 72
       puts "  Login: #{users[:organizer].email}  →  Meus convites  →  #{familia.title}"
       puts "  URL:   #{base}/invites/#{lucas.invite_token}"
       puts "  Itens: #{WISHLIST_ITEMS.join(' · ')}"
 
       puts "\n#{'-' * 72}"
       puts "4) Resultado do sorteio — Maria tirou Lucas"
-      puts '-' * 72
+      puts "-" * 72
       puts "  Login: #{users[:maria].email}"
       puts "  URL:   #{base}/invites/#{maria.invite_token}"
       puts "  Meus convites: #{base}/my/invites"
