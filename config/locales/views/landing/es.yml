@@ -3,7 +3,6 @@ es:
     header:
       sign_up: Registrarse
     footer:
-      copyright: "© %{year} Juntos. Todos los derechos reservados."
       locales:
         pt_BR: PT
         en: EN

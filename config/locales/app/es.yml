@@ -7,3 +7,8 @@ es:
     name: Juntos
     tagline: Juntos, incluso a distancia
     meta_description: Organiza amigo invisible y celebraciones familiares con invitaciones, wishlists y sorteos.
+    footer:
+      copyright: "© %{year} Juntos. Todos los derechos reservados."
+      company_name: CookieCode
+      company_url: https://cookiecode.com.br
+      developed_by: "Desarrollado por %{company}."

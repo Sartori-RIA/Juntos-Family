@@ -7,3 +7,8 @@ en:
     name: Juntos
     tagline: Together, even when apart
     meta_description: Organize Secret Santa and family celebrations with invites, wishlists, and draws.
+    footer:
+      copyright: "© %{year} Juntos. All rights reserved."
+      company_name: CookieCode
+      company_url: https://cookiecode.com.br
+      developed_by: "Built by %{company}."

@@ -23,8 +23,12 @@
     <%= render "shared/header" %>
     <%= render "shared/flash" %>
 
-    <main class="mx-auto w-full max-w-3xl <%= page_gutter %> pb-12 pt-8">
+    <main class="mx-auto w-full max-w-3xl <%= page_gutter %> pb-8 pt-8">
       <%= yield %>
     </main>
+
+    <footer class="mx-auto w-full max-w-3xl <%= page_gutter %> pb-10 pt-4 text-center">
+      <%= render "shared/copyright" %>
+    </footer>
   </body>
 </html>

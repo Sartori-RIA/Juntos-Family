@@ -27,13 +27,19 @@ module Demo
     def call
       raise "demo:seed only runs in development" unless Rails.env.development?
 
+      users = nil
+      natal_2026 = nil
+      familia = nil
+
       ActiveRecord::Base.transaction do
         users = create_users!
         reset_demo_events!(users[:organizer])
         natal_2026 = create_natal_2026_event!(users)
         familia = create_familia_event!(users)
-        print_cheatsheet(users, natal_2026, familia)
       end
+
+      seed_wishlist!(familia.participants.find_by!(email: users[:organizer].email))
+      print_cheatsheet(users, natal_2026, familia)
     end
 
     private
@@ -107,17 +113,16 @@ module Demo
       ]
 
       participants = roster.map { |attrs| create_participant!(event, **attrs) }
-      lucas = participants.find { |participant| participant.email == users[:organizer].email }
-      seed_wishlist!(lucas)
 
       draw = event.create_draw!
       pairs = DrawServices::AssignmentGenerator.new(event).call
-      pairs.each do |giver, receiver|
-        draw.assignments.create!(giver: giver, receiver: receiver)
+      pairs.each do |pair|
+        draw.assignments.create!(giver: pair[:giver], receiver: pair[:receiver])
       end
       draw.complete!
 
       maria = participants.find { |participant| participant.email == users[:maria].email }
+      lucas = participants.find { |participant| participant.email == users[:organizer].email }
       ensure_giver_draws_receiver!(draw, giver: maria, receiver: lucas)
 
       event
@@ -133,12 +138,18 @@ module Demo
     end
 
     def seed_wishlist!(participant)
+      # Items may be created before draw completes; after_commit runs at transaction
+      # end when the event is already drawn, which would enqueue debounced jobs.
+      WishlistItem.skip_callback(:commit, :after, :schedule_wishlist_update_notification)
+
       wishlist = participant.wishlist || participant.create_wishlist!
       wishlist.items.destroy_all
 
       WISHLIST_ITEMS.each do |description|
         wishlist.items.create!(description: description)
       end
+    ensure
+      WishlistItem.set_callback(:commit, :after, :schedule_wishlist_update_notification)
     end
 
     def ensure_giver_draws_receiver!(draw, giver:, receiver:)

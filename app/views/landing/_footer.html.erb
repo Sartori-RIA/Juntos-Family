@@ -30,6 +30,8 @@
       </nav>
     </div>
 
-    <p class="mt-8 text-xs text-stone-400"><%= t("landing.footer.copyright", year: Time.current.year) %></p>
+    <div class="mt-8">
+      <%= render "shared/copyright" %>
+    </div>
   </div>
 </footer>

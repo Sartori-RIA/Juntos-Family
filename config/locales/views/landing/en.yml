@@ -3,7 +3,6 @@ en:
     header:
       sign_up: Sign up
     footer:
-      copyright: "© %{year} Juntos. All rights reserved."
       locales:
         pt_BR: PT
         en: EN

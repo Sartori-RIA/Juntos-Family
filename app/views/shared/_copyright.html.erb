@@ -1,0 +1,15 @@
+<div class="<%= local_assigns.fetch(:wrapper_class, "text-xs text-stone-400") %>">
+  <p><%= t("app.footer.copyright", year: Time.current.year) %></p>
+  <p class="mt-1">
+    <%= t(
+          "app.footer.developed_by",
+          company: link_to(
+            t("app.footer.company_name"),
+            t("app.footer.company_url"),
+            class: "underline decoration-stone-300 underline-offset-2 hover:text-stone-600",
+            target: "_blank",
+            rel: "noopener noreferrer"
+          )
+        ).html_safe %>
+  </p>
+</div>
