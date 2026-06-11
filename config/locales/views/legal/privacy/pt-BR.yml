@@ -15,7 +15,7 @@ pt-BR:
           paragraphs:
             - "Conta: nome, e-mail, senha (criptografada com Argon2), país (opcional), idioma preferido e data de último acesso."
             - "Eventos que você organiza: título, data, descrição, configurações de encontro remoto, capa (se enviada) e participantes (nome e e-mail)."
-            - "Como convidado: RSVP, lista de desejos, links ou descrições de presentes — acessíveis pelo link único do convite."
+            - "Como convidado: confirmação de presença, lista de desejos, links ou descrições de presentes — acessíveis pelo link único do convite."
             - "Login com Google (opcional): e-mail verificado, identificador Google e, se você autorizar, tokens criptografados para criar links Meet no Google Calendar."
             - "Não coletamos dados sensíveis (saúde, biometria, etc.) no uso normal do produto."
         purposes:

@@ -11,6 +11,6 @@ en:
         draw_notification: You received this email because you are part of %{event}.
         event_invite: You received this invitation to %{event}.
         event_reminder: You received this reminder about %{event}.
-        rsvp_reminder: You received this RSVP reminder for %{event}.
+        rsvp_reminder: You received this attendance reminder for %{event}.
       text:
         cta_label: "%{action}:"

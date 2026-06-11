@@ -7,7 +7,7 @@ en:
       participant:
         name: Name
         email: Email
-        rsvp_status: RSVP status
+        rsvp_status: Attendance
       wishlist_item:
         url: Link
         description: Description

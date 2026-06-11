@@ -3,7 +3,7 @@ en:
     status:
       drawn: Drawn
       ready_to_draw: Ready to draw
-      pending_rsvps: Pending RSVPs
+      pending_rsvps: Pending confirmations
       needs_participants: Needs participants
     not_found: Event not found.
     index:
@@ -25,11 +25,11 @@ en:
       remove: Remove
       confirm_remove: Remove this participant?
       draw_title: Secret Santa
-      draw_hint: When RSVPs look good, run the draw.
+      draw_hint: When everyone has confirmed attendance, run the draw.
       manage_exclusions: Exclusions
       run_draw: Run draw
       confirm_draw: Confirm draw? This cannot be undone.
-      draw_unavailable: Add participants and wait for RSVPs before drawing.
+      draw_unavailable: Add participants and wait for confirmations before drawing.
       draw_completed: Draw completed. Participants were notified by email.
       remote_badge: Online event
       gift_budget: "Gifts up to %{amount}"

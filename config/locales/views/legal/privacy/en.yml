@@ -15,7 +15,7 @@ en:
           paragraphs:
             - "Account: name, email, password (Argon2-hashed), country (optional), preferred language, and last activity timestamp."
             - "Events you organize: title, date, description, remote meeting settings, cover image (if uploaded), and participants (name and email)."
-            - "As a guest: RSVP, wishlist, gift links or descriptions — accessible via your unique invite link."
+            - "As a guest: attendance confirmation, wishlist, gift links or descriptions — accessible via your unique invite link."
             - "Google Sign-In (optional): verified email, Google identifier, and encrypted Calendar tokens if you authorize Meet link creation."
             - "We do not collect sensitive data (health, biometrics, etc.) in normal product use."
         purposes:

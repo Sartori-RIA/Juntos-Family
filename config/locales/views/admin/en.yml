@@ -26,10 +26,10 @@ en:
           events: Events created
         funnel:
           title: Funnel (30 days)
-          hint: Aggregated counts from invite → RSVP → draw → wishlist.
+          hint: Aggregated counts from invite → attendance confirmation → draw → wishlist.
           invite_sent: Invites sent
           invite_opened: Invites opened
-          rsvp_updated: RSVPs updated
+          rsvp_updated: Attendance confirmations
           draw_completed: Draws completed
           wishlist_item_added: Wishlist items added
         activity:
@@ -47,6 +47,16 @@ en:
           draws_completed: Completed draws
           wishlists: Wishlists
           wishlist_items: Wishlist items
+      recent_signups:
+        title: Recent sign-ups
+        hint: The 10 most recent emails on the platform. Cached for ~10 minutes — admins only.
+        name: Name
+        email: Email
+        signed_up_at: Signed up
+        auth: Sign-in
+        oauth_only: Google
+        email_password: Email and password
+        empty: No registered users yet.
     geography:
       show:
         title: Geography and locale

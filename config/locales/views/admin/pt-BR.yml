@@ -26,10 +26,10 @@ pt-BR:
           events: Eventos criados
         funnel:
           title: Funil (30 dias)
-          hint: Contagens agregadas de convite → RSVP → sorteio → lista de desejos.
+          hint: Contagens agregadas de convite → confirmação de presença → sorteio → lista de desejos.
           invite_sent: Convites enviados
           invite_opened: Convites abertos
-          rsvp_updated: RSVPs atualizados
+          rsvp_updated: Confirmações de presença
           draw_completed: Sorteios concluídos
           wishlist_item_added: Itens na lista de desejos
         activity:
@@ -47,6 +47,16 @@ pt-BR:
           draws_completed: Sorteios concluídos
           wishlists: Listas de desejos
           wishlist_items: Itens na lista de desejos
+      recent_signups:
+        title: Últimos cadastros
+        hint: Os 10 e-mails mais recentes na plataforma. Dados em cache por ~10 min — apenas para admins.
+        name: Nome
+        email: E-mail
+        signed_up_at: Cadastro
+        auth: Acesso
+        oauth_only: Google
+        email_password: E-mail e senha
+        empty: Nenhum usuário cadastrado ainda.
     geography:
       show:
         title: Geografia e idioma

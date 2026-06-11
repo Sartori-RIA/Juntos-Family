@@ -6,7 +6,7 @@ en:
     invitation:
       subject: "Invitation: %{event}"
       heading: "You're invited to %{event}"
-      body: "RSVP and build your wishlist using the link below."
+      body: "Confirm your attendance and build your wishlist using the link below."
       cta: View invitation
     draw_notification:
       subject: "Draw completed: %{event}"
@@ -14,8 +14,8 @@ en:
       body: "Use your personal link to see who you drew."
       cta: View my match
     rsvp_reminder:
-      subject: "RSVP reminder: %{event}"
-      heading: "Haven't RSVP'd to %{event} yet?"
+      subject: "Reminder: confirm attendance for %{event}"
+      heading: "Haven't confirmed attendance for %{event} yet?"
       body: "Respond using the link below. The event is on %{date}."
       cta: Respond to invitation
     event_reminder:

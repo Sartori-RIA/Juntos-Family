@@ -3,9 +3,11 @@ module Admin
     def show
       authorize! :manage, :admin_dashboard
 
-      @metrics = Admin::OverviewMetrics.call
-      @trends = Admin::OverviewMetrics.trends
-      @funnel = Admin::OverviewMetrics.funnel
+      dashboard = Admin::DashboardData.call
+      @metrics = dashboard[:metrics]
+      @trends = dashboard[:trends]
+      @funnel = dashboard[:funnel]
+      @recent_signups = dashboard[:recent_signups]
     end
   end
 end

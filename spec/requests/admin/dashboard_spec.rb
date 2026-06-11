@@ -29,6 +29,16 @@ RSpec.describe "Admin dashboard", type: :request do
       expect(response.body).to include(I18n.t("admin.dashboard.show.users.total"))
     end
 
+    it "shows recent sign-up emails for admins" do
+      sign_in_as admin
+
+      get admin_root_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(I18n.t("admin.dashboard.recent_signups.title"))
+      expect(response.body).to include(users(:ana).email)
+    end
+
     it "shows geography page" do
       sign_in_as admin
 

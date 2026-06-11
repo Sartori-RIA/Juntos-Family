@@ -1,4 +1,5 @@
 module MetaTagsHelper
+  include AppLogoHelper
   def page_title
     content_for?(:title) ? "#{content_for(:title)} · #{t('app.name')}" : t("app.name")
   end
@@ -11,7 +12,7 @@ module MetaTagsHelper
     if content_for?(:meta_image)
       content_for(:meta_image)
     else
-      absolute_url(AppLogoHelper::APP_LOGO_PNG_PATH)
+      absolute_url(app_logo_png_path)
     end
   end
 

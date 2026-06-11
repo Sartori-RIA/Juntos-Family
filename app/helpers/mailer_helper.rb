@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module MailerHelper
+  include AppLogoHelper
   MAILER_PRIMARY_COLOR = "#f59e0b"
   MAILER_PRIMARY_COLOR_DARK = "#d97706"
   MAILER_TEXT_COLOR = "#1c1917"
@@ -9,7 +10,7 @@ module MailerHelper
   MAILER_SURFACE_COLOR = "#ffffff"
 
   def mailer_logo_url
-    absolute_mailer_url(AppLogoHelper::APP_LOGO_PNG_PATH)
+    absolute_mailer_url(app_logo_png_path)
   end
 
   def mailer_app_url

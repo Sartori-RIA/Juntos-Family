@@ -1,0 +1,39 @@
+<section class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+  <h2 class="text-lg font-semibold text-stone-900"><%= t(".title") %></h2>
+  <p class="mt-1 text-sm text-stone-600"><%= t(".hint") %></p>
+
+  <% if recent_signups.any? %>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full min-w-[32rem] text-left text-sm">
+        <thead>
+          <tr class="border-b border-stone-200 text-stone-500">
+            <th class="pb-2 pr-4 font-medium"><%= t(".name") %></th>
+            <th class="pb-2 pr-4 font-medium"><%= t(".email") %></th>
+            <th class="pb-2 pr-4 font-medium"><%= t(".signed_up_at") %></th>
+            <th class="pb-2 font-medium"><%= t(".auth") %></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-100">
+          <% recent_signups.each do |signup| %>
+            <tr>
+              <td class="py-3 pr-4 font-medium text-stone-900"><%= signup.name %></td>
+              <td class="py-3 pr-4 text-stone-700"><%= signup.email %></td>
+              <td class="py-3 pr-4 tabular-nums text-stone-600">
+                <time datetime="<%= signup.created_at.iso8601 %>"><%= l(signup.created_at, format: :short) %></time>
+              </td>
+              <td class="py-3 text-stone-600">
+                <% if signup.oauth_only %>
+                  <span class="inline-flex rounded-full bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-800"><%= t(".oauth_only") %></span>
+                <% else %>
+                  <span class="text-stone-500"><%= t(".email_password") %></span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="mt-4 text-sm text-stone-500"><%= t(".empty") %></p>
+  <% end %>
+</section>

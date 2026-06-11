@@ -14,7 +14,7 @@ pt-BR:
         service:
           title: O serviço
           paragraphs:
-            - "O Juntos permite organizar eventos privados: convites por link, RSVP, listas de desejos e sorteio de amigo secreto, inclusive com encontros remotos."
+            - "O Juntos permite organizar eventos privados: convites por link, confirmação de presença, listas de desejos e sorteio de amigo secreto, inclusive com encontros remotos."
             - "O produto está em fase de validação gratuita; funcionalidades e disponibilidade podem mudar conforme evoluímos o serviço."
         account:
           title: Conta de usuário

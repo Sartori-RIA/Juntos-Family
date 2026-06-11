@@ -3,7 +3,7 @@ en:
     not_found: Invitation not found or expired.
     show:
       invited_by: "Hi, %{name}!"
-      rsvp_title: RSVP
+      rsvp_title: Confirm your attendance
       rsvp_hint: Let the organizer know if you can make it.
       rsvp_submit: Submit response
       assignment_title: Your Secret Santa match

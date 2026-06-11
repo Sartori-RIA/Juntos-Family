@@ -14,7 +14,7 @@ es:
         service:
           title: El servicio
           paragraphs:
-            - "Juntos permite organizar eventos privados: enlaces de invitación, RSVP, listas de deseos y sorteos de amigo invisible, incluidos encuentros remotos."
+            - "Juntos permite organizar eventos privados: enlaces de invitación, confirmación de asistencia, listas de deseos y sorteos de amigo invisible, incluidos encuentros remotos."
             - "El producto está en fase de validación gratuita; las funciones y la disponibilidad pueden cambiar a medida que evolucionamos el servicio."
         account:
           title: Cuenta de usuario

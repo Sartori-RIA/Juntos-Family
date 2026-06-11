@@ -14,7 +14,7 @@ es:
       body: "Usa tu enlace personal para ver a quién te tocó."
       cta: Ver mi sorteado
     rsvp_reminder:
-      subject: "Recordatorio RSVP: %{event}"
+      subject: "Recordatorio: confirma asistencia en %{event}"
       heading: "¿Aún no confirmaste en %{event}?"
       body: "Responde con el enlace abajo. El evento es el %{date}."
       cta: Responder invitación

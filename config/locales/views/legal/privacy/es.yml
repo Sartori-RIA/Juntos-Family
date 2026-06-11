@@ -15,7 +15,7 @@ es:
           paragraphs:
             - "Cuenta: nombre, correo, contraseña (hash Argon2), país (opcional), idioma preferido y última actividad."
             - "Eventos que organizas: título, fecha, descripción, ajustes de reunión remota, portada (si subes) y participantes (nombre y correo)."
-            - "Como invitado: RSVP, lista de deseos, enlaces o descripciones de regalos — accesibles por tu enlace único."
+            - "Como invitado: confirmación de asistencia, lista de deseos, enlaces o descripciones de regalos — accesibles por tu enlace único."
             - "Inicio con Google (opcional): correo verificado, identificador de Google y tokens cifrados de Calendar si autorizas enlaces Meet."
             - "No recopilamos datos sensibles (salud, biometría, etc.) en el uso normal del producto."
         purposes:

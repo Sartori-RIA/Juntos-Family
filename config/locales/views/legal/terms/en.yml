@@ -14,7 +14,7 @@ en:
         service:
           title: The service
           paragraphs:
-            - "Juntos lets you organize private events: invite links, RSVP, wishlists, and Secret Santa draws, including remote gatherings."
+            - "Juntos lets you organize private events: invite links, attendance confirmation, wishlists, and Secret Santa draws, including remote gatherings."
             - "The product is in a free validation phase; features and availability may change as we evolve the service."
         account:
           title: User account

@@ -3,7 +3,7 @@ es:
     status:
       drawn: Sorteado
       ready_to_draw: Listo para sortear
-      pending_rsvps: RSVPs pendientes
+      pending_rsvps: Confirmaciones pendientes
       needs_participants: Faltan participantes
     not_found: Evento no encontrado.
     index:
@@ -25,11 +25,11 @@ es:
       remove: Quitar
       confirm_remove: ¿Quitar este participante?
       draw_title: Amigo invisible
-      draw_hint: Cuando los RSVPs estén listos, lanza el sorteo.
+      draw_hint: Cuando todos confirmen asistencia, lanza el sorteo.
       manage_exclusions: Exclusiones
       run_draw: Sortear
       confirm_draw: ¿Confirmar sorteo? Esta acción no se puede deshacer.
-      draw_unavailable: Añade participantes y espera RSVPs antes de sortear.
+      draw_unavailable: Añade participantes y espera las confirmaciones antes de sortear.
       draw_completed: Sorteo completado. Los participantes fueron notificados por email.
       remote_badge: Encuentro online
       gift_budget: "Regalos hasta %{amount}"

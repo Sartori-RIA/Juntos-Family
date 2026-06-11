@@ -18,6 +18,8 @@
     <%= render "admin/dashboard/metric_card", label: t(".activity.dau_all"), value: @metrics[:activity][:dau_all_users] %>
   </div>
 
+  <%= render "admin/dashboard/recent_signups", recent_signups: @recent_signups %>
+
   <section class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
     <h2 class="text-lg font-semibold text-stone-900"><%= t(".trends.title") %></h2>
     <p class="mt-1 text-sm text-stone-600"><%= t(".trends.hint") %></p>

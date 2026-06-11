@@ -22,7 +22,7 @@ en:
         title: No more chaotic group chats
         before: Spreadsheets, screenshots, lost links, and last-minute manual draws. Organizing Secret Santa or a family celebration becomes a marathon of messages.
         solution_label: With Juntos
-        after: Link invites, clear RSVPs, wishlists from any store, and automatic draws with your rules — all in one place, mobile-first.
+        after: Link invites, simple attendance confirmation, wishlists from any store, and automatic draws with your rules — all in one place, mobile-first.
       steps:
         title: How it works
         subtitle: Four steps from invite to the right gift.
@@ -49,7 +49,7 @@ en:
         items:
           family: Long-distance families — grandparents, cousins, and relatives in different cities or countries.
           friends: Friend groups — Christmas, baby showers, farewells, or surprise birthdays.
-          remote: Remote teams — online celebrations with RSVP and wishlists.
+          remote: Remote teams — online celebrations with attendance confirmation and wishlists.
           seasonal: Holiday seasons — plan ahead with email reminders.
           casual: People who don't want another app — works in the browser, mobile-first.
           organizers: First-time organizers — guided flow, no spreadsheet required.
@@ -67,7 +67,7 @@ en:
           links:
             icon: link
             title: Link-based invites
-            description: Each guest accesses RSVP and wishlist through a secure, unique link.
+            description: Each guest confirms attendance and builds a wishlist through a secure, unique link.
           stores:
             icon: bag-shopping
             title: Open wishlist
@@ -80,10 +80,10 @@ en:
             answer: Yes, during the validation phase. We want real feedback before considering paid plans.
           privacy:
             question: Is the draw private?
-            answer: Yes. Each participant only sees who they drew. The organizer does not see pairs — only RSVP status.
+            answer: Yes. Each participant only sees who they drew. The organizer does not see pairs — only who confirmed or declined.
           account:
             question: Do guests need an account?
-            answer: No. The invite link is enough for RSVP and wishlist. Guests can sign up later to see all their invites in one place.
+            answer: No. The invite link is enough to confirm attendance and build a wishlist. Guests can sign up later to see all their invites in one place.
           languages:
             question: Which languages are available?
             answer: Portuguese (Brazil), English, and Spanish. Use the footer switcher to change language.

@@ -26,10 +26,10 @@ es:
           events: Eventos creados
         funnel:
           title: Embudo (30 días)
-          hint: Conteos agregados de invitación → RSVP → sorteo → wishlist.
+          hint: Conteos agregados de invitación → confirmación de asistencia → sorteo → wishlist.
           invite_sent: Invitaciones enviadas
           invite_opened: Invitaciones abiertas
-          rsvp_updated: RSVPs actualizados
+          rsvp_updated: Confirmaciones de asistencia
           draw_completed: Sorteos completados
           wishlist_item_added: Ítems en wishlist
         activity:
@@ -47,6 +47,16 @@ es:
           draws_completed: Sorteos completados
           wishlists: Wishlists
           wishlist_items: Ítems en wishlist
+      recent_signups:
+        title: Últimos registros
+        hint: Los 10 correos más recientes en la plataforma. En caché ~10 min — solo admins.
+        name: Nombre
+        email: Correo
+        signed_up_at: Registro
+        auth: Acceso
+        oauth_only: Google
+        email_password: Correo y contraseña
+        empty: Aún no hay usuarios registrados.
     geography:
       show:
         title: Geografía e idioma

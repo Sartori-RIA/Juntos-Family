@@ -22,7 +22,7 @@ pt-BR:
         title: Chega de grupos caóticos no WhatsApp
         before: Planilhas, prints, links perdidos e sorteios na mão de última hora. Organizar um amigo secreto ou uma celebração em família vira uma maratona de mensagens.
         solution_label: Com o Juntos
-        after: Convites por link, RSVP claro, lista de desejos com qualquer loja e sorteio automático respeitando as regras — tudo em um lugar, pensado para o celular.
+        after: Convites por link, confirmação de presença simples, lista de desejos com qualquer loja e sorteio automático respeitando as regras — tudo em um lugar, pensado para o celular.
       steps:
         title: Como funciona
         subtitle: Quatro passos do convite ao presente certo.
@@ -49,7 +49,7 @@ pt-BR:
         items:
           family: Famílias à distância — avós, primos e parentes em cidades ou países diferentes.
           friends: Grupos de amigos — Natal, chá de bebê, despedida ou aniversário surpresa.
-          remote: Times remotos — confraternizações online com RSVP e lista de desejos.
+          remote: Times remotos — confraternizações online com confirmação de presença e lista de desejos.
           seasonal: Temporadas festivas — organize com antecedência e lembrete por e-mail.
           casual: Quem não quer instalar mais um app — funciona no navegador, mobile-first.
           organizers: Organizadores de primeira viagem — fluxo guiado, sem planilha.
@@ -67,7 +67,7 @@ pt-BR:
           links:
             icon: link
             title: Convites por link
-            description: Cada convidado acessa RSVP e lista de desejos com um link seguro e único.
+            description: Cada convidado confirma presença e monta a lista de desejos com um link seguro e único.
           stores:
             icon: bag-shopping
             title: Lista de desejos aberta
@@ -83,7 +83,7 @@ pt-BR:
             answer: Sim. Cada participante vê apenas quem sorteou. O organizador não vê os pares — só quem confirmou ou recusou.
           account:
             question: Convidados precisam criar conta?
-            answer: Não. O link do convite basta para RSVP e lista de desejos. Quem quiser pode criar conta depois para ver todos os convites em um lugar.
+            answer: Não. O link do convite basta para confirmar presença e montar a lista de desejos. Quem quiser pode criar conta depois para ver todos os convites em um lugar.
           languages:
             question: Quais idiomas estão disponíveis?
             answer: Português (Brasil), inglês e espanhol. Use o seletor no rodapé para trocar.
