@@ -39,7 +39,7 @@ Plataforma para eventos privados e amigo secreto — social, mobile-first.
 
 1. [`docs/README.md`](docs/README.md)
 2. ADRs **0005–0008**
-3. Planos: [`docs/plans/README.md`](docs/plans/README.md) · backlog: [`99-backlog.md`](docs/plans/99-backlog.md) · próximo: [`06`](docs/plans/06-post-draw-rsvp-wishlist-notifications/README.md) · monetização: [`12`](docs/plans/12-stripe-billing/README.md)
+3. Planos: [`docs/plans/README.md`](docs/plans/README.md) · backlog: [`99-backlog.md`](docs/plans/99-backlog.md) · próximo: [`12`](docs/plans/12-stripe-billing/README.md) · afiliados: [`08`](docs/plans/08-wishlist-affiliate-mvp.md)
 
 ## Comandos
 
@@ -97,7 +97,7 @@ Redirect URI (dev): `http://localhost:3000/users/auth/google_oauth2/callback` �
 
 ## Fase atual
 
-MVP gratuito — Fases 1–7 **completo**. Épicos **02**, **04**, **05**, **07**, **09**, **10** e **11** completos. Próximo: [06 — pós-sorteio](docs/plans/06-post-draw-rsvp-wishlist-notifications/README.md), [12 — Stripe](docs/plans/12-stripe-billing/README.md) ou deploy MVP.
+MVP gratuito — Fases 1–7 **completo**. Épicos **02**–**07**, **09**–**11** e **06** completos. Próximo: [12 — Stripe](docs/plans/12-stripe-billing/README.md), [08 — afiliados](docs/plans/08-wishlist-affiliate-mvp.md) ou deploy MVP.
 
 Planos e status: [`docs/plans/README.md`](docs/plans/README.md)
 

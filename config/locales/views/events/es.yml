@@ -2,6 +2,7 @@ es:
   events:
     status:
       drawn: Sorteado
+      needs_organizer_action: Acción necesaria
       ready_to_draw: Listo para sortear
       pending_rsvps: Confirmaciones pendientes
       needs_participants: Faltan participantes
@@ -27,6 +28,7 @@ es:
       draw_title: Amigo invisible
       draw_hint: Cuando todos confirmen asistencia, lanza el sorteo.
       manage_exclusions: Exclusiones
+      exclusions_unavailable: Añade al menos 2 participantes para configurar exclusiones.
       run_draw: Sortear
       confirm_draw: ¿Confirmar sorteo? Esta acción no se puede deshacer.
       draw_unavailable: Añade participantes y espera las confirmaciones antes de sortear.
@@ -36,6 +38,30 @@ es:
     meeting:
       join: Entrar a la videoconferencia
       auto_created: Enlace creado automáticamente por Google
+    organizer_action_banner:
+      title: Alguien desistió después del sorteo
+      body: Un participante rechazó después de definir los pares. Elige cómo continuar.
+      redraw_suggestion: "Con más de 7 días hasta el evento, puedes rehacer el sorteo o transferir el par localmente."
+      redraw_unavailable: "Faltan menos de 7 días — transferencia local o resolver fuera de la app."
+      transfer_label: "Reemplazar a %{name} por"
+      transfer_submit: Transferir par
+      redraw_submit: Rehacer sorteo
+      confirm_redraw: ¿Rehacer el sorteo? Todos recibirán nuevos pares por email.
+      dismiss_submit: Mantener como está
+    draw_reassignments:
+      redrawn: Sorteo rehecho. Los participantes serán notificados por email.
+      transferred: Par transferido con éxito.
+      dismissed: Situación marcada como resuelta.
+      errors:
+        generic: No se pudo completar la acción.
+        not_drawn: El evento aún no fue sorteado.
+        declined_not_flagged: Este participante no está marcado como desistente post-sorteo.
+        same_participant: Elige un participante diferente.
+        replacement_declined: El sustituto también rechazó.
+        wrong_event: Participantes inválidos para este evento.
+        invalid_assignments: No se pudieron localizar los pares actuales.
+        self_pair: Este intercambio crearía un par inválido.
+        excluded_pair: Este intercambio viola una exclusión del sorteo.
     status_banner:
       needs_participants: Añade al menos 2 participantes elegibles para habilitar el sorteo.
       pending_rsvps:
@@ -108,6 +134,7 @@ es:
         empty: Sin exclusiones configuradas.
         back: Volver al evento
         already_drawn: El sorteo ya fue realizado.
+        insufficient_participants: Se necesitan al menos 2 participantes para configurar exclusiones.
       create:
         created: Exclusión añadida.
       destroy:

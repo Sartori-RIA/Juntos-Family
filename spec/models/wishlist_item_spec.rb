@@ -37,4 +37,23 @@ RSpec.describe WishlistItem, type: :model do
     item.description = "Livro na livraria do shopping"
     expect(item).to be_valid
   end
+
+  it "rejects prices above decimal limit" do
+    item.price_max = 100_000_000
+    expect(item).not_to be_valid
+    expect(item.errors[:price_max]).to be_present
+  end
+
+  it "rejects price_max below price_min" do
+    item.price_min = 50
+    item.price_max = 10
+    expect(item).not_to be_valid
+    expect(item.errors[:price_max]).to be_present
+  end
+
+  it "rejects URLs longer than the column limit" do
+    item.url = "https://example.com/#{'a' * 250}"
+    expect(item).not_to be_valid
+    expect(item.errors[:url]).to be_present
+  end
 end

@@ -10,7 +10,7 @@ module Events
     ].freeze
 
     BLOCKED_SCHEMES = Wishlists::UrlSafetyValidator::BLOCKED_SCHEMES
-    MAX_LENGTH = 2048
+    MAX_LENGTH = 255
 
     attr_reader :error_key
 

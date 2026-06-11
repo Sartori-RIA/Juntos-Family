@@ -5,13 +5,17 @@ class Participant < ApplicationRecord
   has_one :wishlist, dependent: :destroy
   has_one :assignment_as_giver, class_name: "DrawAssignment", foreign_key: :giver_id, dependent: :destroy
   has_one :assignment_as_receiver, class_name: "DrawAssignment", foreign_key: :receiver_id, dependent: :destroy
+  has_many :draw_exclusions_as_from, class_name: "DrawExclusion", foreign_key: :from_participant_id,
+           dependent: :destroy, inverse_of: :from_participant
+  has_many :draw_exclusions_as_to, class_name: "DrawExclusion", foreign_key: :to_participant_id,
+           dependent: :destroy, inverse_of: :to_participant
 
   enum :rsvp_status, { pending: 0, confirmed: 1, declined: 2, maybe: 3 }, default: :pending
 
   normalizes :email, with: ->(email) { email.strip.downcase }
 
-  validates :name, presence: true
-  validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
+  validates :name, presence: true, length: { maximum: 255 }
+  validates :email, presence: true, length: { maximum: 255 }, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :email, uniqueness: { scope: :event_id, case_sensitive: false }
   validates :invite_token, presence: true, uniqueness: true
 

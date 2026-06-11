@@ -27,3 +27,9 @@ pt-BR:
               invalid_content_type: deve ser JPEG, PNG ou WebP
               file_too_large: deve ter no máximo 5 MB
               invalid_image: não é uma imagem válida
+            gift_budget_max:
+              less_than_or_equal_to: deve ser no máximo %{count}
+            title:
+              too_long: é longo demais (máximo %{count} caracteres)
+            meeting_url:
+              too_long: é longa demais (máximo %{count} caracteres)

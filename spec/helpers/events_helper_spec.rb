@@ -19,6 +19,7 @@ RSpec.describe EventsHelper, type: :helper do
   describe "#event_status_classes" do
     it "returns css classes for each status" do
       expect(helper.event_status_classes(:drawn)).to include("green")
+      expect(helper.event_status_classes(:needs_organizer_action)).to include("red")
       expect(helper.event_status_classes(:needs_participants)).to include("stone")
     end
   end

@@ -1,0 +1,13 @@
+<% content_for :mailer_footer_reason, t("mailers.shared.footer_reason.organizer_decline", event: @event.title) %>
+
+<h1><%= t(".heading", event: @event.title) %></h1>
+
+<p><%= t(".body", name: @declined.name) %></p>
+
+<% if @redraw_suggested %>
+  <p><%= t(".redraw_suggestion") %></p>
+<% else %>
+  <p><%= t(".redraw_unavailable") %></p>
+<% end %>
+
+<%= render "mailers/shared/button", label: t(".cta"), url: event_url(@event) %>

@@ -6,6 +6,8 @@ RSpec.describe Participant, type: :model do
   it { is_expected.to belong_to(:event) }
   it { is_expected.to belong_to(:user).optional }
   it { is_expected.to have_one(:wishlist).dependent(:destroy) }
+  it { is_expected.to have_many(:draw_exclusions_as_from).class_name("DrawExclusion").dependent(:destroy) }
+  it { is_expected.to have_many(:draw_exclusions_as_to).class_name("DrawExclusion").dependent(:destroy) }
   it { is_expected.to validate_presence_of(:name) }
   it { is_expected.to validate_presence_of(:email) }
 

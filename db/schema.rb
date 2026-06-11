@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_09_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_10_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -157,12 +157,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_09_170000) do
     t.integer "event_id", null: false
     t.string "invite_token", null: false
     t.string "name", null: false
+    t.datetime "post_draw_declined_at"
     t.integer "rsvp_status", default: 0, null: false
     t.datetime "updated_at", null: false
     t.integer "user_id"
     t.index ["event_id", "email"], name: "index_participants_on_event_id_and_email", unique: true
     t.index ["event_id"], name: "index_participants_on_event_id"
     t.index ["invite_token"], name: "index_participants_on_invite_token", unique: true
+    t.index ["post_draw_declined_at"], name: "index_participants_on_post_draw_declined_at"
     t.index ["user_id"], name: "index_participants_on_user_id"
   end
 

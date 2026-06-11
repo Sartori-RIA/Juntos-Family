@@ -40,6 +40,11 @@ Rails.application.routes.draw do
     end
 
     resource :draw, module: :events, only: [ :create ]
+    resource :draw_reassignment, module: :events, only: [] do
+      post :redraw
+      post :transfer
+      post :dismiss
+    end
     resources :draw_exclusions, module: :events, only: %i[ index create destroy ]
   end
 

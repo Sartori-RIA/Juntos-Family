@@ -1,0 +1,9 @@
+es:
+  organizer_mailer:
+    rsvp_declined_after_draw:
+      subject: "Desistencia post-sorteo: %{event}"
+      heading: "Alguien desistió de %{event}"
+      body: "%{name} rechazó después del sorteo. Abre el evento para transferir el par, rehacer el sorteo o mantener como está."
+      redraw_suggestion: "Aún hay tiempo antes del evento — rehacer el sorteo es una opción."
+      redraw_unavailable: "El evento está cerca — considera transferencia local o resolver manualmente."
+      cta: Ver evento

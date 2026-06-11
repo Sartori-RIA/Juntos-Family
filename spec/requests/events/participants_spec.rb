@@ -30,6 +30,23 @@ RSpec.describe "Events::Participants", type: :request do
     end
   end
 
+  describe "DELETE /events/:event_id/participants/:id" do
+    it "removes the participant and related draw exclusions" do
+      sign_in_as user
+      participant = participants(:guest)
+      event.draw_exclusions.create!(
+        from_participant: participant,
+        to_participant: participants(:ana_participant)
+      )
+
+      expect {
+        delete event_participant_path(event, participant)
+      }.to change(Participant, :count).by(-1).and change(DrawExclusion, :count).by(-1)
+
+      expect(response).to redirect_to(event_path(event))
+    end
+  end
+
   describe "POST /events/:event_id/participants/:id/send_invite" do
     include ActiveJob::TestHelper
 

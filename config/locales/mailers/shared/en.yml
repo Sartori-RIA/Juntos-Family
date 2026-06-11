@@ -12,5 +12,9 @@ en:
         event_invite: You received this invitation to %{event}.
         event_reminder: You received this reminder about %{event}.
         rsvp_reminder: You received this attendance reminder for %{event}.
+        wishlist_updated: You received this email because %{name} updated the wishlist for %{event}.
+        affected_by_decline: You received this notice about a decline in %{event}.
+        pair_reassigned: You received this email because pairings were adjusted for %{event}.
+        organizer_decline: You received this email as the organizer of %{event}.
       text:
         cta_label: "%{action}:"

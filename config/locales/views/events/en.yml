@@ -2,6 +2,7 @@ en:
   events:
     status:
       drawn: Drawn
+      needs_organizer_action: Action required
       ready_to_draw: Ready to draw
       pending_rsvps: Pending confirmations
       needs_participants: Needs participants
@@ -27,6 +28,7 @@ en:
       draw_title: Secret Santa
       draw_hint: When everyone has confirmed attendance, run the draw.
       manage_exclusions: Exclusions
+      exclusions_unavailable: Add at least 2 participants to configure exclusions.
       run_draw: Run draw
       confirm_draw: Confirm draw? This cannot be undone.
       draw_unavailable: Add participants and wait for confirmations before drawing.
@@ -36,6 +38,30 @@ en:
     meeting:
       join: Join video meeting
       auto_created: Link created automatically by Google
+    organizer_action_banner:
+      title: Someone declined after the draw
+      body: A participant declined after pairs were assigned. Choose how to proceed.
+      redraw_suggestion: "With more than 7 days until the event, you can redraw or transfer the pair locally."
+      redraw_unavailable: "Less than 7 days until the event — use local transfer or resolve outside the app."
+      transfer_label: "Replace %{name} with"
+      transfer_submit: Transfer pair
+      redraw_submit: Redraw
+      confirm_redraw: Redraw? Everyone will receive new pairings by email.
+      dismiss_submit: Keep as is
+    draw_reassignments:
+      redrawn: Draw completed again. Participants will be notified by email.
+      transferred: Pair transferred successfully.
+      dismissed: Marked as resolved.
+      errors:
+        generic: Could not complete the action.
+        not_drawn: This event has not been drawn yet.
+        declined_not_flagged: This participant is not flagged as a post-draw decline.
+        same_participant: Choose a different participant.
+        replacement_declined: The replacement also declined.
+        wrong_event: Invalid participants for this event.
+        invalid_assignments: Could not locate current pairings.
+        self_pair: This swap would create an invalid pair.
+        excluded_pair: This swap violates a draw exclusion.
     status_banner:
       needs_participants: Add at least 2 eligible participants to enable the draw.
       pending_rsvps:
@@ -108,6 +134,7 @@ en:
         empty: No exclusions configured.
         back: Back to event
         already_drawn: The draw has already been completed.
+        insufficient_participants: At least 2 participants are required to configure exclusions.
       create:
         created: Exclusion added.
       destroy:
