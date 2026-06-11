@@ -11,7 +11,10 @@ class InvitesController < ApplicationController
   end
 
   def update
+    previous_status = @participant.rsvp_status
+
     if @participant.update(rsvp_params)
+      Participants::RsvpChangeHandler.new(@participant, previous_status: previous_status).call
       PlatformAnalytics.track("rsvp.updated", user: current_user, request: request,
                               participant_id: @participant.id, event_id: @participant.event_id,
                               rsvp_status: @participant.rsvp_status)

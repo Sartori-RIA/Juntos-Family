@@ -71,14 +71,14 @@ docs/plans/
 | 05c | [Criar Meet](./05-google-meet-calendar-api/05c-meet-create-on-event.md) | completo |
 | 05d | [Ciclo de vida](./05-google-meet-calendar-api/05d-meet-calendar-lifecycle.md) | completo |
 
-### 06 — Pós-sorteio
+### 06 — Pós-sorteio (completo)
 
 | Nº | Sub-plano | Status |
 |----|-----------|--------|
-| 06 | [Épico](./06-post-draw-rsvp-wishlist-notifications/README.md) | aguardando |
-| 06a | [E-mail wishlist](./06-post-draw-rsvp-wishlist-notifications/06a-wishlist-update-email.md) | aguardando |
-| 06b | [Alertas RSVP](./06-post-draw-rsvp-wishlist-notifications/06b-rsvp-decline-alerts.md) | aguardando |
-| 06c | [UI resorteio](./06-post-draw-rsvp-wishlist-notifications/06c-draw-reassignment-ui.md) | aguardando |
+| 06 | [Épico](./06-post-draw-rsvp-wishlist-notifications/README.md) | completo |
+| 06a | [E-mail wishlist](./06-post-draw-rsvp-wishlist-notifications/06a-wishlist-update-email.md) | completo |
+| 06b | [Alertas RSVP](./06-post-draw-rsvp-wishlist-notifications/06b-rsvp-decline-alerts.md) | completo |
+| 06c | [UI resorteio](./06-post-draw-rsvp-wishlist-notifications/06c-draw-reassignment-ui.md) | completo |
 
 ### 07 — Admin analytics (completo)
 
@@ -103,9 +103,9 @@ docs/plans/
 | 11 | [Exclusão de conta](./11-account-deletion/README.md) | completo |
 | ↳ 11a | [Política de cascata + serviço](./11-account-deletion/11a-deletion-policy-and-service.md) | completo |
 | ↳ 11b | [UI Minha conta](./11-account-deletion/11b-delete-account-ui.md) | completo |
-| 12 | [Cobrança Stripe](./12-stripe-billing/README.md) | aguardando |
-| ↳ 12a | [Entitlements freemium](./12-stripe-billing/12a-freemium-entitlements.md) | aguardando |
-| ↳ 12b | [Paywall criação evento](./12-stripe-billing/12b-event-creation-paywall.md) | aguardando |
+| 12 | [Cobrança Stripe](./12-stripe-billing/README.md) | em progresso |
+| ↳ 12a | [Entitlements freemium](./12-stripe-billing/12a-freemium-entitlements.md) | em progresso |
+| ↳ 12b | [Paywall criação evento](./12-stripe-billing/12b-event-creation-paywall.md) | em progresso _(limite UX; paywall Stripe pendente)_ |
 | ↳ 12c | [Checkout R$ 10 / evento](./12-stripe-billing/12c-stripe-pay-per-event.md) | aguardando |
 | ↳ 12d | [Assinatura anual R$ 100 + webhooks](./12-stripe-billing/12d-stripe-subscription.md) | aguardando |
 | ↳ 12e | [Planos na landing](./12-stripe-billing/12e-landing-pricing.md) | aguardando |
@@ -121,13 +121,13 @@ docs/plans/
 
 | Nº | Prioridade | Depende de |
 |----|------------|------------|
-| 06 | P2 | 01 |
+| 06 | P2 | 01 _(completo)_ |
 | 10 | P2 | 01 _(código entregue)_ |
 | 12 | P2 | 01, 03, 07, 11, deploy, ADR 0014 |
 | 08 | P3 | 01, validação |
 | 09 | P1 | 01 _(completo)_ |
 
-**Próximo produto:** 06 (pós-sorteio), 12 (Stripe) ou 08 (afiliados)
+**Próximo produto:** 12 (Stripe) ou 08 (afiliados)
 
 **Operacional (fora de plano):** deploy Railway ou Kamal — [deploy-railway.md](../guidelines/deploy-railway.md) · [AGENTS.md](../../AGENTS.md#deploy)
 

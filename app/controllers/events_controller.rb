@@ -16,9 +16,11 @@ class EventsController < ApplicationController
   end
 
   def new
+    nil if event_creation_blocked?
   end
 
   def create
+    return if event_creation_blocked?
     @event.user = current_user
 
     if @event.save
@@ -53,6 +55,14 @@ class EventsController < ApplicationController
       :title, :description, :event_on, :cover, :remote, :meeting_url,
       :create_google_meet, :gift_budget_max
     )
+  end
+
+  def event_creation_blocked?
+    return false if Users::EventEntitlement.new(current_user).can_create_event?
+
+    redirect_to events_path, alert: t("events.create.event_limit_reached",
+                                      limit: Users::EventEntitlement::FREE_EVENT_LIMIT)
+    true
   end
 
   def redirect_after_save(event, notice:)

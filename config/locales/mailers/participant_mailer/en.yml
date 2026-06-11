@@ -23,3 +23,18 @@ en:
       heading: "A few days until %{event}"
       body: "The event is on %{date}. Check details on your invitation."
       cta: View invitation
+    wishlist_updated:
+      subject: "Wishlist updated: %{name} in %{event}"
+      heading: "%{name} updated their wishlist"
+      body: "%{name} added or changed items after the draw. See the live list on your invitation."
+      cta: View updated list
+    affected_by_decline:
+      subject: "Declined: %{name} in %{event}"
+      heading: "%{name} declined the event"
+      body: "%{name} declined after the draw. The organizer was notified — watch for pairing updates."
+      cta: View my invitation
+    pair_reassigned:
+      subject: "Pairings updated: %{event}"
+      heading: "Your Secret Santa match changed"
+      body: "The organizer adjusted pairings after a decline. Open your invitation to see your new match."
+      cta: View my match

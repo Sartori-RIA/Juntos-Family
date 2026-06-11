@@ -2,7 +2,7 @@
 
 **Nº:** 06c  
 **Épico:** [06 — Notificações pós-sorteio](./README.md)  
-**Status:** aguardando  
+**Status:** completo  
 **Prioridade:** P3  
 **Depende de:** [06b — Alertas RSVP](./06b-rsvp-decline-alerts.md)  
 **Branch:** `feature/draw-reassignment-ui`
@@ -16,17 +16,17 @@ Ações do organizador após desistência — **não** automáticas no primeiro 
 | Ação | Descrição |
 |------|-----------|
 | Resorteio total | Invalida draw; novo sorteio |
-| Transferência local | Troca par do desistente respeitando exclusões |
+| Reparo de cadeia | Quem tirava o desistente passa a tirar quem ele tirava (automático) |
 | Manter | Organizador resolve fora do app |
 
 ---
 
 ## Tarefas
 
-- [ ] Tela/modal “Ação necessária” no evento sorteado
-- [ ] Serviço `Events::LocalPairTransfer` (validação exclusões)
-- [ ] Serviço `Events::Redraw` (reutilizar draw existente)
-- [ ] E-mails aos pares afetados após ação
-- [ ] Specs: exclusões respeitadas; audit trail mínimo
+- [x] Banner “Ação necessária” no evento sorteado (`_organizer_action_banner`)
+- [x] Serviço `Events::ChainRepair` (reparo automático da cadeia + exclusões)
+- [x] Serviço `Events::Redraw` (reutilizar draw existente)
+- [x] E-mails aos pares afetados após ação (`NotifyPairReassignmentJob`)
+- [x] Specs: exclusões respeitadas; redraw e dismiss
 
 **Aceite:** organizador escolhe ação explicitamente; sorteio permanece válido ou é refeito com consentimento.

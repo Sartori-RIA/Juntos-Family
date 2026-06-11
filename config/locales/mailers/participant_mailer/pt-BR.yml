@@ -23,3 +23,18 @@ pt-BR:
       heading: "Faltam poucos dias para %{event}"
       body: "O evento será em %{date}. Confira os detalhes no seu convite."
       cta: Ver convite
+    wishlist_updated:
+      subject: "Lista atualizada: %{name} em %{event}"
+      heading: "%{name} atualizou a lista de desejos"
+      body: "%{name} adicionou ou alterou itens após o sorteio. Veja a lista ao vivo no seu convite."
+      cta: Ver lista atualizada
+    affected_by_decline:
+      subject: "Desistência em %{event}: %{name}"
+      heading: "%{name} desistiu do evento"
+      body: "%{name} recusou o convite após o sorteio. O organizador foi avisado — aguarde novidades sobre os pares."
+      cta: Ver meu convite
+    pair_reassigned:
+      subject: "Pares atualizados: %{event}"
+      heading: "Seu par no amigo secreto mudou"
+      body: "O organizador ajustou os pares após uma desistência. Acesse seu convite para ver quem você sorteou agora."
+      cta: Ver meu sorteado

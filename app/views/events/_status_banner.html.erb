@@ -1,5 +1,5 @@
 <% status = event.organizer_status %>
-<% return if status == :drawn %>
+<% return if status.in?(%i[drawn needs_organizer_action]) %>
 
 <div class="rounded-2xl border px-5 py-4 text-sm <%= event_status_classes(status) %>" role="status">
   <% case status %>

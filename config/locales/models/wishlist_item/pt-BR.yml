@@ -1,0 +1,26 @@
+pt-BR:
+  activerecord:
+    models:
+      wishlist_item: Item da lista
+    attributes:
+      wishlist_item:
+        description: Descrição
+        url: Link
+        price_min: Preço mínimo
+        price_max: Preço máximo
+        notes: Observações
+    errors:
+      models:
+        wishlist_item:
+          attributes:
+            description:
+              too_long: é longa demais (máximo %{count} caracteres)
+            url:
+              too_long: é longa demais (máximo 255 caracteres)
+            price_min:
+              less_than_or_equal_to: deve ser no máximo %{count}
+            price_max:
+              less_than_or_equal_to: deve ser no máximo %{count}
+              less_than_min: deve ser maior ou igual ao preço mínimo
+            base:
+              item_limit_reached: "Sua lista já atingiu o limite de %{count} itens."

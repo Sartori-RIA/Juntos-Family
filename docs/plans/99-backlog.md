@@ -26,8 +26,6 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 
 | ID | Título | Status | Prioridade | Destino |
 |----|--------|--------|------------|---------|
-| BL-010 | E-mail wishlist atualizada pós-sorteio | planejado | P2 | [06a](./06-post-draw-rsvp-wishlist-notifications/06a-wishlist-update-email.md) |
-| BL-011 | Alertas desistência pós-sorteio | planejado | P2 | [06b](./06-post-draw-rsvp-wishlist-notifications/06b-rsvp-decline-alerts.md) |
 | BL-057 | Cobrança Stripe (planos landing · cupons admin · 3 grátis · R$ 10/evento · R$ 100/ano) | planejado | P2 | [12](./12-stripe-billing/README.md) |
 | BL-015 | Wishlist afiliados (MVP monetização) | ideia | P3 | [08](./08-wishlist-affiliate-mvp.md) |
 
@@ -49,14 +47,11 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 | BL-054 | Template de e-mail transacional | entregue | [10](./10-email-templates.md) _(smoke staging opcional)_ |
 | BL-055 | Exclusão de conta (LGPD) | entregue | [11](./11-account-deletion/README.md) |
 | BL-042 | Termos + política de privacidade | entregue | `/terms` + `/privacy` |
-
----
-
-## Produto — pós-validação
-
-| ID | Título | Status | Prioridade | Destino / notas |
-|----|--------|--------|------------|-----------------|
-| BL-012 | UI resorteio / transferência de par | ideia | P3 | [06c](./06-post-draw-rsvp-wishlist-notifications/06c-draw-reassignment-ui.md) |
+| BL-010 | E-mail wishlist atualizada pós-sorteio | entregue | [06a](./06-post-draw-rsvp-wishlist-notifications/06a-wishlist-update-email.md) |
+| BL-011 | Alertas desistência pós-sorteio | entregue | [06b](./06-post-draw-rsvp-wishlist-notifications/06b-rsvp-decline-alerts.md) |
+| BL-012 | UI resorteio / transferência de par | entregue | [06c](./06-post-draw-rsvp-wishlist-notifications/06c-draw-reassignment-ui.md) |
+| BL-056 | Melhorar `validates` nos forms | entregue | `Event`, `WishlistItem`, `Participant` — limites decimal/varchar |
+| BL-058 | Limite 3 eventos ativos (anti-abuso pré-Stripe) | entregue | `Users::EventEntitlement` — base [12a](./12-stripe-billing/12a-freemium-entitlements.md) |
 
 ---
 
@@ -79,7 +74,6 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 | BL-031 | Login Microsoft | ideia | P4 | Times remotos |
 | BL-032 | Co-organizador do evento | ideia | P4 | Fora do CanCanCan atual |
 | BL-033 | Merge manual de contas (e-mails diferentes) | ideia | P4 | Suporte humano |
-| BL-056 | Melhorar `validates` nos forms | ideia | P2 | Caso real: `gift_budget_max` estoura `decimal(10,2)` sem mensagem no form (`Event`). Revisar também `WishlistItem` preços, `title`/`name` (varchar 255), `meeting_url` e `url` (validador aceita 2048, coluna 255) |
 
 ---
 

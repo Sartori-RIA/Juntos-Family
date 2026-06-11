@@ -78,7 +78,7 @@
 | 03 | [Landing, Google Sign-In e Meet](plans/03-landing-google-meet.md) | completo | landing, OAuth, Meet manual |
 | 04 | [Vinculação conta Google](plans/04-google-account-linking/README.md) | completo | link / unlink / onboarding |
 | 05 | [Meet automático (Calendar API)](plans/05-google-meet-calendar-api/README.md) | completo | Meet via API |
-| 06 | [Notificações pós-sorteio](plans/06-post-draw-rsvp-wishlist-notifications/README.md) | aguardando | pós-MVP |
+| 06 | [Notificações pós-sorteio](plans/06-post-draw-rsvp-wishlist-notifications/README.md) | completo | wishlist + RSVP pós-sorteio |
 | 07 | [Painel admin & analytics](plans/07-admin-analytics-dashboard/README.md) | completo | métricas e ops |
 | 08 | [Wishlist com afiliados](plans/08-wishlist-affiliate-mvp.md) | aguardando | pós-validação |
 | 09 | [Wishlist flexível + teto](plans/09-wishlist-flexibility/README.md) | completo | URL opcional, teto presente |

@@ -42,6 +42,12 @@ RSpec.describe Ability do
     it "can create new events" do
       expect(ability).to be_able_to(:create, Event.new)
     end
+
+    it "cannot create events when at the active event limit" do
+      2.times { create(:event, user: user) }
+
+      expect(ability).not_to be_able_to(:create, Event.new)
+    end
   end
 
   describe "guest via invite token" do

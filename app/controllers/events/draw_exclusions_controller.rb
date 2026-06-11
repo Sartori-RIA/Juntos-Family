@@ -3,6 +3,7 @@ class Events::DrawExclusionsController < ApplicationController
   load_and_authorize_resource :event
   load_and_authorize_resource :draw_exclusion, through: :event, only: :destroy
   before_action :ensure_not_drawn!
+  before_action :ensure_ready_to_exclude!
 
   def index
     @exclusions = @event.draw_exclusions.includes(:from_participant, :to_participant)
@@ -37,5 +38,11 @@ class Events::DrawExclusionsController < ApplicationController
     return unless @event.drawn?
 
     redirect_to event_path(@event), alert: t(".already_drawn")
+  end
+
+  def ensure_ready_to_exclude!
+    return if @event.ready_to_exclude?
+
+    redirect_to event_path(@event), alert: t(".insufficient_participants")
   end
 end

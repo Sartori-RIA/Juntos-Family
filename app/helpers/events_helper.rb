@@ -1,6 +1,7 @@
 module EventsHelper
   STATUS_STYLES = {
     drawn: "border-green-200 bg-green-50 text-green-800",
+    needs_organizer_action: "border-red-200 bg-red-50 text-red-800",
     ready_to_draw: "border-amber-200 bg-amber-50 text-amber-900",
     pending_rsvps: "border-sky-200 bg-sky-50 text-sky-900",
     needs_participants: "border-stone-200 bg-stone-50 text-stone-700"
@@ -19,6 +20,14 @@ module EventsHelper
 
   def event_status_classes(status)
     STATUS_STYLES.fetch(status)
+  end
+
+  def event_creation_allowed?(user)
+    Users::EventEntitlement.new(user).can_create_event?
+  end
+
+  def event_creation_at_limit?(user)
+    Users::EventEntitlement.new(user).at_limit?
   end
 
   def rsvp_status_badge(participant)

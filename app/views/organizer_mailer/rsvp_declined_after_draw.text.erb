@@ -1,0 +1,14 @@
+<%= t(".heading", event: @event.title) %>
+
+<%= t(".body", name: @declined.name) %>
+
+<% if @redraw_suggested %>
+<%= t(".redraw_suggestion") %>
+<% else %>
+<%= t(".redraw_unavailable") %>
+<% end %>
+
+<%= t("mailers.shared.text.cta_label", action: t(".cta")) %>
+<%= event_url(@event) %>
+
+<%= t("mailers.shared.footer_reason.organizer_decline", event: @event.title) %>

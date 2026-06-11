@@ -1,7 +1,7 @@
 class DrawExclusion < ApplicationRecord
   belongs_to :event
-  belongs_to :from_participant, class_name: "Participant"
-  belongs_to :to_participant, class_name: "Participant"
+  belongs_to :from_participant, class_name: "Participant", inverse_of: :draw_exclusions_as_from
+  belongs_to :to_participant, class_name: "Participant", inverse_of: :draw_exclusions_as_to
 
   validate :participants_belong_to_event
   validate :cannot_exclude_self

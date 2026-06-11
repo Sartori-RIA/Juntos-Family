@@ -6,6 +6,8 @@ RSpec.describe Participant, type: :model do
   it { is_expected.to belong_to(:event) }
   it { is_expected.to belong_to(:user).optional }
   it { is_expected.to have_one(:wishlist).dependent(:destroy) }
+  it { is_expected.to have_many(:draw_exclusions_as_from).class_name("DrawExclusion").dependent(:destroy) }
+  it { is_expected.to have_many(:draw_exclusions_as_to).class_name("DrawExclusion").dependent(:destroy) }
   it { is_expected.to validate_presence_of(:name) }
   it { is_expected.to validate_presence_of(:email) }
 
@@ -27,6 +29,18 @@ RSpec.describe Participant, type: :model do
   it "creates a wishlist on create" do
     participant = create(:participant, event: events(:natal))
     expect(participant.wishlist).to be_present
+  end
+
+  it "rejects creation when the event already has the participant limit" do
+    event = create(:event)
+    Event::MAX_PARTICIPANTS.times do |index|
+      create(:participant, event: event, email: "limit#{index}@example.com")
+    end
+
+    duplicate = build(:participant, event: event, email: "one-more@example.com")
+
+    expect(duplicate).not_to be_valid
+    expect(duplicate.errors[:base]).to be_present
   end
 
   it "normalizes email on save" do

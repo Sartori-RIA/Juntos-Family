@@ -2,7 +2,7 @@
 
 **Nº:** 12  
 **Arquivo:** `12-stripe-billing/README.md`  
-**Status:** aguardando  
+**Status:** em progresso _(12a fundação anti-abuso; Stripe pendente)_  
 **Prioridade:** P2  
 **Depende de:** [01 — MVP Produto](../01-mvp-product.md), [03 — Landing](../03-landing-google-meet.md), [07 — Admin](../07-admin-analytics-dashboard/README.md), [11 — Exclusão de conta](../11-account-deletion/README.md), deploy em produção  
 **Branch:** `feature/stripe-billing`  
@@ -32,7 +32,7 @@ Funcionalidades do evento (sorteio, wishlist, convites, Meet) permanecem as mesm
 
 | Situação | Hoje |
 |----------|------|
-| Criar evento | Sem limite; 100% gratuito |
+| Criar evento | Máx. **3 eventos ativos** por organizador (`Users::EventEntitlement`); excluir libera vaga; admin isento; `EVENT_LIMIT_DISABLED=1` só em dev |
 | Pagamento | Inexistente |
 | Stripe | Não integrado |
 | Landing | Sem seção de preços |

@@ -1,0 +1,8 @@
+<%= t(".heading", event: @event.title) %>
+
+<%= t(".body") %>
+
+<%= t("mailers.shared.text.cta_label", action: t(".cta")) %>
+<%= invite_url(@participant.invite_token) %>
+
+<%= t("mailers.shared.footer_reason.pair_reassigned", event: @event.title) %>

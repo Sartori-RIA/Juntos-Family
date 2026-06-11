@@ -1,0 +1,9 @@
+en:
+  organizer_mailer:
+    rsvp_declined_after_draw:
+      subject: "Post-draw decline: %{event}"
+      heading: "Someone declined %{event}"
+      body: "%{name} declined after the draw. Open the event to repair the chain, redraw, or keep as is."
+      redraw_suggestion: "There is still time before the event — a full redraw is an option."
+      redraw_unavailable: "The event is soon — consider repairing the chain or redrawing."
+      cta: View event

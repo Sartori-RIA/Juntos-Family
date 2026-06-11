@@ -69,6 +69,20 @@ RSpec.describe ParticipantMailer, type: :mailer do
     end
   end
 
+  describe "#wishlist_updated" do
+    let(:drawn) { create(:event, :drawn) }
+    let(:giver) { drawn.participants.find_by(email: "alice@example.com") }
+    let(:receiver) { drawn.participants.find_by(email: "bob@example.com") }
+    let(:mail) { described_class.wishlist_updated(giver, receiver, drawn) }
+
+    include_examples "branded transactional email"
+
+    it "emails the giver with invite link" do
+      expect(mail.to).to eq([ giver.email ])
+      expect(mail.body.encoded).to include(giver.invite_token)
+    end
+  end
+
   describe "#event_reminder" do
     let(:mail) { described_class.event_reminder(participant) }
 

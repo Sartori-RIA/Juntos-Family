@@ -21,6 +21,7 @@ en:
       description_placeholder: "E.g. Tank top — Descontão store, size M"
       url_hint: Link optional — use description for physical stores.
       budget_banner: "Gifts up to %{amount}"
+      item_limit_reached: "Your wishlist has reached the %{limit} item limit."
       over_budget: "Above the event budget (%{amount})"
       created: Item added.
       destroyed: Item removed.

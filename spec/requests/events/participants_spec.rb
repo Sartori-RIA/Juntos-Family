@@ -30,6 +30,43 @@ RSpec.describe "Events::Participants", type: :request do
     end
   end
 
+  describe "POST /events/:event_id/participants when at capacity" do
+    it "redirects when the event already has the participant limit" do
+      sign_in_as user
+      (Event::MAX_PARTICIPANTS - event.participants.count).times do |index|
+        create(:participant, event: event, email: "cap#{index}@example.com")
+      end
+
+      expect {
+        post event_participants_path(event), params: {
+          participant: { name: "Extra", email: "extra@example.com" }
+        }
+      }.not_to change(Participant, :count)
+
+      expect(response).to redirect_to(event_path(event))
+      expect(flash[:alert]).to eq(
+        I18n.t("events.participants.create.participant_limit_reached", limit: Event::MAX_PARTICIPANTS)
+      )
+    end
+  end
+
+  describe "DELETE /events/:event_id/participants/:id" do
+    it "removes the participant and related draw exclusions" do
+      sign_in_as user
+      participant = participants(:guest)
+      event.draw_exclusions.create!(
+        from_participant: participant,
+        to_participant: participants(:ana_participant)
+      )
+
+      expect {
+        delete event_participant_path(event, participant)
+      }.to change(Participant, :count).by(-1).and change(DrawExclusion, :count).by(-1)
+
+      expect(response).to redirect_to(event_path(event))
+    end
+  end
+
   describe "POST /events/:event_id/participants/:id/send_invite" do
     include ActiveJob::TestHelper
 

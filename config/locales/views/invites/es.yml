@@ -21,6 +21,7 @@ es:
       description_placeholder: "Ej.: Camiseta regata — tienda Descontão, talla M"
       url_hint: Enlace opcional — usa la descripción para tienda física.
       budget_banner: "Regalos hasta %{amount}"
+      item_limit_reached: "Tu lista alcanzó el límite de %{limit} ítems."
       over_budget: "Por encima del tope del evento (%{amount})"
       created: Item añadido.
       destroyed: Item eliminado.

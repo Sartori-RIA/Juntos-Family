@@ -8,7 +8,7 @@ module Wishlists
       .apk .app .deb .rpm .dmg .pkg .iso .img .scr .pif .cpl
       .php .asp .aspx .jsp .cgi
     ].freeze
-    MAX_LENGTH = 2048
+    MAX_LENGTH = 255
 
     attr_reader :error_key
 

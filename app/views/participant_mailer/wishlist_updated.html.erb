@@ -1,0 +1,7 @@
+<% content_for :mailer_footer_reason, t("mailers.shared.footer_reason.wishlist_updated", event: @event.title, name: @receiver.name) %>
+
+<h1><%= t(".heading", event: @event.title, name: @receiver.name) %></h1>
+
+<p><%= t(".body", name: @receiver.name) %></p>
+
+<%= render "mailers/shared/button", label: t(".cta"), url: invite_url(@giver.invite_token) %>

@@ -122,6 +122,8 @@ O app usa `MAIL_FROM` ou o default i18n (`marketing@juntos-family.com`). Com `RE
 | `ADMIN_ALERT_EMAIL` | Alerta de queda de DAU |
 | `ARGON2_SECRET_KEY` | Pepper extra para senhas |
 
+**Limite de eventos:** produção aplica máx. **3 eventos ativos** por organizador (anti-abuso; ver [12a](../plans/12-stripe-billing/12a-freemium-entitlements.md)). Não defina `EVENT_LIMIT_DISABLED` no Railway.
+
 Referência completa: [`.env.example`](../../.env.example).
 
 ## 4. Google OAuth (produção)

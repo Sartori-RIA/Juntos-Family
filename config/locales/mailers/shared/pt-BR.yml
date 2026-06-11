@@ -12,5 +12,9 @@ pt-BR:
         event_invite: Você recebeu este convite para %{event}.
         event_reminder: Você recebeu este lembrete sobre %{event}.
         rsvp_reminder: Você recebeu este lembrete de confirmação para %{event}.
+        wishlist_updated: Você recebeu este e-mail porque %{name} atualizou a lista em %{event}.
+        affected_by_decline: Você recebeu este aviso sobre uma desistência em %{event}.
+        pair_reassigned: Você recebeu este e-mail porque os pares foram ajustados em %{event}.
+        organizer_decline: Você recebeu este e-mail como organizador de %{event}.
       text:
         cta_label: "%{action}:"

@@ -27,3 +27,11 @@ en:
               invalid_content_type: must be JPEG, PNG, or WebP
               file_too_large: must be 5 MB or smaller
               invalid_image: is not a valid image
+            gift_budget_max:
+              less_than_or_equal_to: must be less than or equal to %{count}
+            title:
+              too_long: is too long (maximum is %{count} characters)
+            meeting_url:
+              too_long: is too long (maximum is %{count} characters)
+            base:
+              event_limit_reached: You already have 3 active events. Delete one to create another.

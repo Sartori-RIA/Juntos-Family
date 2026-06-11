@@ -14,6 +14,17 @@ RSpec.describe "Events::DrawExclusions", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(I18n.t("events.draw_exclusions.index.title"))
     end
+
+    it "redirects when fewer than two eligible participants" do
+      sign_in_as user
+      solo_event = create(:event, user: user)
+      create(:participant, :confirmed, event: solo_event)
+
+      get event_draw_exclusions_path(solo_event)
+
+      expect(response).to redirect_to(event_path(solo_event))
+      expect(flash[:alert]).to eq(I18n.t("events.draw_exclusions.index.insufficient_participants"))
+    end
   end
 
   describe "POST /events/:event_id/draw_exclusions" do

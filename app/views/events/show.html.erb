@@ -4,7 +4,7 @@
 <section class="space-y-6">
   <header class="space-y-3">
     <% if @event.cover.attached? %>
-      <%= image_tag @event.cover.variant(resize_to_limit: [ 800, 400 ]), class: "w-full rounded-2xl object-cover", alt: "" %>
+      <%= image_tag @event.cover.variant(resize_to_limit: [800, 400]), class: "w-full rounded-2xl object-cover", alt: "" %>
     <% end %>
 
     <div class="flex flex-wrap items-start justify-between gap-3">
@@ -39,17 +39,31 @@
   </header>
 
   <%= render "status_banner", event: @event %>
+  <%= render "organizer_action_banner", event: @event %>
 
   <section class="<%= page_section %> space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <h2 class="text-lg font-semibold text-stone-900"><%= t(".participants_title") %></h2>
       <% if can?(:manage, @event) %>
-        <%= link_to new_event_participant_path(@event), class: "inline-flex min-h-11 items-center gap-2 rounded-lg bg-amber-500 px-3 py-2 text-sm font-medium text-white hover:bg-amber-600" do %>
-          <%= fa_icon "user-plus" %>
-          <%= t(".add_participant") %>
+        <% if @event.can_add_participant? %>
+          <%= link_to new_event_participant_path(@event), class: "inline-flex min-h-11 items-center gap-2 rounded-lg bg-amber-500 px-3 py-2 text-sm font-medium text-white hover:bg-amber-600" do %>
+            <%= fa_icon "user-plus" %>
+            <%= t(".add_participant") %>
+          <% end %>
+        <% else %>
+          <span class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-stone-500" aria-disabled="true">
+            <%= fa_icon "user-plus" %>
+            <%= t(".add_participant") %>
+          </span>
         <% end %>
       <% end %>
     </div>
+
+    <% if can?(:manage, @event) && @event.participant_limit_reached? %>
+      <p class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+        <%= t(".participant_limit_reached", limit: Event::MAX_PARTICIPANTS) %>
+      </p>
+    <% end %>
 
     <% if @event.participants.any? %>
       <ul class="divide-y divide-stone-100">
@@ -92,7 +106,7 @@
     <% end %>
   </section>
 
-  <% if @event.drawn? %>
+  <% if @event.drawn? && !@event.needs_organizer_action? %>
     <p class="flex items-center gap-2 rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-800" role="status">
       <%= fa_icon "circle-check" %>
       <%= t(".draw_completed") %>
@@ -102,9 +116,16 @@
       <h2 class="text-lg font-semibold text-stone-900"><%= t(".draw_title") %></h2>
       <p class="text-sm text-stone-600"><%= t(".draw_hint") %></p>
       <div class="flex flex-wrap gap-3">
-        <%= link_to event_draw_exclusions_path(@event), class: "inline-flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50" do %>
-          <%= fa_icon "user-slash" %>
-          <%= t(".manage_exclusions") %>
+        <% if @event.ready_to_exclude? %>
+          <%= link_to event_draw_exclusions_path(@event), class: "inline-flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50" do %>
+            <%= fa_icon "user-slash" %>
+            <%= t(".manage_exclusions") %>
+          <% end %>
+        <% else %>
+          <span class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-4 py-2 text-sm text-stone-500" aria-disabled="true">
+            <%= fa_icon "user-slash" %>
+            <%= t(".exclusions_unavailable") %>
+          </span>
         <% end %>
         <% if @event.ready_to_draw? %>
           <%= button_to event_draw_path(@event), method: :post, form: { data: { turbo_confirm: t(".confirm_draw") } }, class: "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" do %>

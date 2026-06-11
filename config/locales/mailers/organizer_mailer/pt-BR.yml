@@ -1,0 +1,9 @@
+pt-BR:
+  organizer_mailer:
+    rsvp_declined_after_draw:
+      subject: "Desistência pós-sorteio: %{event}"
+      heading: "Alguém desistiu de %{event}"
+      body: "%{name} recusou o convite depois do sorteio. Acesse o evento para reparar a cadeia, refazer o sorteio ou manter como está."
+      redraw_suggestion: "Há tempo até a data do evento — você pode refazer o sorteio com segurança."
+      redraw_unavailable: "O evento está próximo — considere reparar a cadeia ou refazer o sorteio."
+      cta: Ver evento

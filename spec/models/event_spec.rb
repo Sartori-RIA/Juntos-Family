@@ -53,6 +53,38 @@ RSpec.describe Event, type: :model do
     end
   end
 
+  describe "participant limits" do
+    it "reports when the participant cap is reached" do
+      event = create(:event)
+      Event::MAX_PARTICIPANTS.times do |index|
+        create(:participant, event: event, email: "max#{index}@example.com")
+      end
+
+      expect(event).to be_participant_limit_reached
+      expect(event).not_to be_can_add_participant
+    end
+  end
+
+  describe "#ready_to_exclude?" do
+    it "is false with fewer than two eligible participants" do
+      event = create(:event)
+      create(:participant, :confirmed, event: event)
+      expect(event).not_to be_ready_to_exclude
+    end
+
+    it "is false when only one participant is eligible" do
+      event = create(:event)
+      create(:participant, :confirmed, event: event)
+      create(:participant, :declined, event: event)
+      expect(event).not_to be_ready_to_exclude
+    end
+
+    it "is true with at least two eligible participants" do
+      event = create(:event, :ready_to_draw)
+      expect(event).to be_ready_to_exclude
+    end
+  end
+
   describe "#ready_to_draw?" do
     it "is false with fewer than two eligible participants" do
       event = create(:event)
@@ -87,6 +119,23 @@ RSpec.describe Event, type: :model do
     it "returns drawn when the draw is completed" do
       drawn = create(:event, :drawn)
       expect(drawn.organizer_status).to eq(:drawn)
+    end
+
+    it "returns needs_organizer_action after a post-draw decline" do
+      drawn = create(:event, :drawn)
+      drawn.participants.first.update!(post_draw_declined_at: Time.current, rsvp_status: :declined)
+
+      expect(drawn.organizer_status).to eq(:needs_organizer_action)
+      expect(drawn).to be_needs_organizer_action
+    end
+  end
+
+  describe "gift_budget_max validation" do
+    it "rejects values above the decimal column limit" do
+      event.gift_budget_max = 100_000_000
+
+      expect(event).not_to be_valid
+      expect(event.errors[:gift_budget_max]).to be_present
     end
   end
 
