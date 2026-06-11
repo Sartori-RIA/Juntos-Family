@@ -55,10 +55,11 @@ Opções a avaliar então:
 1. MVP produto completo (eventos, sorteio, wishlist simples) — **agora**
 2. Medir e validar
 3. Afiliados em wishlist — **primeira monetização sugerida** (baixa fricção)
-4. Premium / freemium — conforme demanda
+4. Premium / freemium — conforme demanda → [ADR 0014](0014-stripe-freemium-billing.md) + [plano 12](../plans/12-stripe-billing/README.md)
 
 ## Referências
 
 - [ADR 0001 — Afiliados](0001-affiliate-monetization-strategy.md) (futuro)
 - [ADR 0002 — Híbrido](0002-hybrid-revenue-model.md) (futuro)
+- [ADR 0014 — Stripe freemium](0014-stripe-freemium-billing.md) (implementação pós-validação)
 - [Plano — MVP Produto](../plans/01-mvp-product.md)

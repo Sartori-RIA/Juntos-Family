@@ -2,7 +2,7 @@
 
 **Nº:** 10  
 **Arquivo:** `10-email-templates.md`  
-**Status:** em andamento (código pronto — falta smoke manual em staging/MailCatcher)  
+**Status:** completo (código entregue — smoke manual em staging/MailCatcher opcional)  
 **Prioridade:** P2  
 **Depende de:** [01 — MVP Produto](./01-mvp-product.md) (mailers existentes)  
 **Branch:** `feature/email-templates`  

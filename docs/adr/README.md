@@ -32,6 +32,7 @@ Cada ADR segue a estrutura:
 | [0011](0011-google-oauth-sign-in.md) | Login com Google (OAuth 2.0) | Aceito |
 | [0012](0012-google-calendar-oauth-tokens.md) | Tokens OAuth Google Calendar (Meet) | Aceito |
 | [0013](0013-admin-analytics-policy.md) | Painel admin e analytics first-party | Aceito |
+| [0014](0014-stripe-freemium-billing.md) | Cobrança Stripe (freemium por eventos) | Aceito |
 
 ### Monetização (pós-validação)
 

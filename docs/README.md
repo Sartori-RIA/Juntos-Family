@@ -36,6 +36,8 @@
 | [0010](adr/0010-cancancan-authorization.md) | Autorização CanCanCan | Aceito |
 | [0011](adr/0011-google-oauth-sign-in.md) | Login com Google (OAuth 2.0) | Aceito |
 | [0012](adr/0012-google-calendar-oauth-tokens.md) | Tokens OAuth Google Calendar (Meet) | Aceito |
+| [0013](adr/0013-admin-analytics-policy.md) | Painel admin e analytics first-party | Aceito |
+| [0014](adr/0014-stripe-freemium-billing.md) | Cobrança Stripe (freemium por eventos) | Aceito |
 
 ### Monetização (pós-validação)
 
@@ -72,13 +74,17 @@
 | Nº | Plano | Status | Fase |
 |----|-------|--------|------|
 | 01 | [**MVP Produto**](plans/01-mvp-product.md) | completo | eventos, sorteio, wishlist, emails |
-| 02 | [CanCanCan](plans/02-cancancan-authorization/README.md) | em progresso | Fase E — hardening |
+| 02 | [CanCanCan](plans/02-cancancan-authorization/README.md) | completo | autorização + hardening |
 | 03 | [Landing, Google Sign-In e Meet](plans/03-landing-google-meet.md) | completo | landing, OAuth, Meet manual |
-| 04 | [Vinculação conta Google](plans/04-google-account-linking/README.md) | aguardando | link proativo |
-| 05 | [Meet automático (Calendar API)](plans/05-google-meet-calendar-api/README.md) | aguardando | Meet via API |
+| 04 | [Vinculação conta Google](plans/04-google-account-linking/README.md) | completo | link / unlink / onboarding |
+| 05 | [Meet automático (Calendar API)](plans/05-google-meet-calendar-api/README.md) | completo | Meet via API |
 | 06 | [Notificações pós-sorteio](plans/06-post-draw-rsvp-wishlist-notifications/README.md) | aguardando | pós-MVP |
-| 07 | [Painel admin & analytics](plans/07-admin-analytics-dashboard/README.md) | aguardando | pós-validação |
+| 07 | [Painel admin & analytics](plans/07-admin-analytics-dashboard/README.md) | completo | métricas e ops |
 | 08 | [Wishlist com afiliados](plans/08-wishlist-affiliate-mvp.md) | aguardando | pós-validação |
+| 09 | [Wishlist flexível + teto](plans/09-wishlist-flexibility/README.md) | completo | URL opcional, teto presente |
+| 10 | [Templates de e-mail](plans/10-email-templates.md) | completo | layout de marca |
+| 11 | [Exclusão de conta](plans/11-account-deletion/README.md) | completo | LGPD |
+| 12 | [Cobrança Stripe](plans/12-stripe-billing/README.md) | aguardando | landing · cupons admin · 3 grátis · R$ 10 · R$ 100/ano |
 | 99 | [Backlog](plans/99-backlog.md) · [Roadmap](plans/99-future-enhancements.md) | índice | fila + visão |
 
 **Valores de status:** `aguardando` · `em progresso` · `completo` — ver [plans/README.md](plans/README.md).

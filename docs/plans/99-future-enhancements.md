@@ -60,9 +60,9 @@ Temas além do MVP. Ordem **não comprometida**. Itens acionáveis com ID `BL-##
 
 ---
 
-## Premium
+## Premium & billing
 
-→ [BL-051](./99-backlog.md) — [ADR 0002](../adr/0002-hybrid-revenue-model.md)
+→ [BL-051](./99-backlog.md) · [BL-057](./99-backlog.md) — [12 — Stripe billing](./12-stripe-billing/README.md) · [ADR 0002](../adr/0002-hybrid-revenue-model.md)
 
 ---
 

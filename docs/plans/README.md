@@ -24,14 +24,10 @@
 ```
 docs/plans/
 ├── README.md
-├── 01-mvp-product.md          # plano único
+├── 01-mvp-product.md
 ├── 02-cancancan-authorization/
-│   ├── README.md              # épico
-│   └── 02e-authorization-hardening.md
 ├── 03-landing-google-meet.md
 ├── 04-google-account-linking/
-│   ├── README.md
-│   └── 04a-…md … 04d-…md
 ├── 05-google-meet-calendar-api/
 ├── 06-post-draw-rsvp-wishlist-notifications/
 ├── 07-admin-analytics-dashboard/
@@ -39,13 +35,14 @@ docs/plans/
 ├── 09-wishlist-flexibility/
 ├── 10-email-templates.md
 ├── 11-account-deletion/
+├── 12-stripe-billing/
 ├── 99-backlog.md
 └── 99-future-enhancements.md
 ```
 
 ## Épicos e sub-planos
 
-### 01–03 — Fundação (completo / em progresso)
+### 01–03 — Fundação (completo)
 
 | Nº | Plano | Status |
 |----|-------|--------|
@@ -54,7 +51,7 @@ docs/plans/
 | ↳ 02e | [Hardening](./02-cancancan-authorization/02e-authorization-hardening.md) | completo |
 | 03 | [Landing + Google + Meet manual](./03-landing-google-meet.md) | completo |
 
-### 04 — Vinculação Google
+### 04 — Vinculação Google (completo)
 
 | Nº | Sub-plano | Status |
 |----|-----------|--------|
@@ -64,7 +61,7 @@ docs/plans/
 | 04c | [Fluxo login](./04-google-account-linking/04c-google-link-login-flow.md) | completo |
 | 04d | [Copy onboarding](./04-google-account-linking/04d-google-link-onboarding-copy.md) | completo |
 
-### 05 — Meet Calendar API
+### 05 — Meet Calendar API (completo)
 
 | Nº | Sub-plano | Status |
 |----|-----------|--------|
@@ -83,7 +80,7 @@ docs/plans/
 | 06b | [Alertas RSVP](./06-post-draw-rsvp-wishlist-notifications/06b-rsvp-decline-alerts.md) | aguardando |
 | 06c | [UI resorteio](./06-post-draw-rsvp-wishlist-notifications/06c-draw-reassignment-ui.md) | aguardando |
 
-### 07 — Admin analytics
+### 07 — Admin analytics (completo)
 
 | Nº | Sub-plano | Status |
 |----|-----------|--------|
@@ -94,7 +91,7 @@ docs/plans/
 | 07d | [Tráfego](./07-admin-analytics-dashboard/07d-admin-traffic.md) | completo |
 | 07e | [Export/alertas](./07-admin-analytics-dashboard/07e-admin-ops-exports.md) | completo |
 
-### 08–11
+### 08–12
 
 | Nº | Plano | Status |
 |----|-------|--------|
@@ -102,10 +99,17 @@ docs/plans/
 | 09 | [Wishlist flexível + teto](./09-wishlist-flexibility/README.md) | completo |
 | ↳ 09a | [URL opcional / loja física](./09-wishlist-flexibility/09a-optional-url-store-items.md) | completo |
 | ↳ 09b | [Teto por presente](./09-wishlist-flexibility/09b-event-gift-budget-cap.md) | completo |
-| 10 | [Template de e-mail](./10-email-templates.md) | em andamento |
+| 10 | [Template de e-mail](./10-email-templates.md) | completo _(falta smoke manual staging)_ |
 | 11 | [Exclusão de conta](./11-account-deletion/README.md) | completo |
 | ↳ 11a | [Política de cascata + serviço](./11-account-deletion/11a-deletion-policy-and-service.md) | completo |
 | ↳ 11b | [UI Minha conta](./11-account-deletion/11b-delete-account-ui.md) | completo |
+| 12 | [Cobrança Stripe](./12-stripe-billing/README.md) | aguardando |
+| ↳ 12a | [Entitlements freemium](./12-stripe-billing/12a-freemium-entitlements.md) | aguardando |
+| ↳ 12b | [Paywall criação evento](./12-stripe-billing/12b-event-creation-paywall.md) | aguardando |
+| ↳ 12c | [Checkout R$ 10 / evento](./12-stripe-billing/12c-stripe-pay-per-event.md) | aguardando |
+| ↳ 12d | [Assinatura anual R$ 100 + webhooks](./12-stripe-billing/12d-stripe-subscription.md) | aguardando |
+| ↳ 12e | [Planos na landing](./12-stripe-billing/12e-landing-pricing.md) | aguardando |
+| ↳ 12f | [Cupons e presentes (admin)](./12-stripe-billing/12f-coupons-admin.md) | aguardando |
 
 ### 99
 
@@ -117,16 +121,13 @@ docs/plans/
 
 | Nº | Prioridade | Depende de |
 |----|------------|------------|
-| 02e | P1 | 02 A–D |
-| 05 | P2 | 03, 04 _(completo)_ |
 | 06 | P2 | 01 |
-| 07 | P0 | 01, deploy |
+| 10 | P2 | 01 _(código entregue)_ |
+| 12 | P2 | 01, 03, 07, 11, deploy, ADR 0014 |
 | 08 | P3 | 01, validação |
-| 09 | P1 | 01 (Fase 5) |
-| 10 | P2 | 01 (mailers) |
-| 11 | P1 | 01, 04, 05 |
+| 09 | P1 | 01 _(completo)_ |
 
-**Próximo produto:** 06 (pós-sorteio), 10 (e-mail) ou 08 (afiliados)
+**Próximo produto:** 06 (pós-sorteio), 12 (Stripe) ou 08 (afiliados)
 
 **Operacional (fora de plano):** deploy Railway ou Kamal — [deploy-railway.md](../guidelines/deploy-railway.md) · [AGENTS.md](../../AGENTS.md#deploy)
 

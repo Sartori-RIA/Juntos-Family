@@ -41,13 +41,16 @@ O objetivo UX é ajudar quem vai comprar o presente a abrir o produto certo — 
 - Evitar linguagem de vendas ("aproveite", "imperdível")
 - Manter tom caloroso do restante do app em copy social
 
-## Premium (futuro)
+## Premium e cobrança por evento
 
-Quando assinatura existir:
+Plano de implementação: [12 — Stripe billing](../plans/12-stripe-billing/README.md) · [ADR 0014](../adr/0014-stripe-freemium-billing.md) (3 eventos grátis · R$ 10/evento · R$ 100/ano ilimitado).
 
-- Separar visualmente benefícios premium de monetização por afiliado
+- Separar visualmente benefícios de assinatura de monetização por afiliado
 - Usuário free **não** deve sentir que wishlist é "versão degradada"
-- Afiliados sustentam free; premium adiciona **poder**, não **acesso básico**
+- Afiliados sustentam free; assinatura remove **limite de eventos**, não features básicas do evento
+- Paywall na criação do 4º evento — tom informativo, duas opções claras (R$ 10 avulso vs R$ 100/ano)
+- Landing com seção **Planos** antes do cadastro — mesma tabela de preços, sem urgência falsa
+- Cupons só via admin ou código no checkout — nunca pop-up de “oferta limitada”
 
 ## Checklist antes de ship
 
