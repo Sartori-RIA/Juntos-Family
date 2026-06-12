@@ -57,6 +57,7 @@ Funcionalidades do evento (sorteio, wishlist, convites, Meet) permanecem as mesm
 | Landing | Seção **#planos** com 3 colunas — [12e](./12e-landing-pricing.md) |
 | Cupons | Stripe Promotion Codes; CRUD no **admin**; campo no Checkout — [12f](./12f-coupons-admin.md) |
 | Presente | Cupom 100% no price anual, `max_redemptions: 1`, duração `once` (1º ano grátis) |
+| NFS-e | **Adaflow API** após pagamento Stripe — [12g](./12g-adaflow-invoicing.md) · [ADR 0015](../../adr/0015-adaflow-invoicing.md) |
 | Feature flag | `BILLING_ENABLED` (env) — desligado em dev/validação; `SHOW_PRICING_ON_LANDING=1` para preview |
 | Admin ops | Contas `admin?` **isentas** de cobrança; podem **criar cupons** |
 | ADR | [ADR 0014](../../adr/0014-stripe-freemium-billing.md) — aceito |
@@ -70,7 +71,6 @@ Funcionalidades do evento (sorteio, wishlist, convites, Meet) permanecem as mesm
 - Programa de indicação / referral
 - Cobrança por participante ou por sorteio
 - Múltiplos planos de assinatura (Pro / Team)
-- Faturamento NF-e / nota fiscal (consultar contador)
 - Apple/Google IAP (app nativo futuro)
 - Reembolso automático na UI (via suporte / Stripe Dashboard na v1)
 - Afiliados wishlist ([08](../08-wishlist-affiliate-mvp.md)) — épico separado
@@ -87,8 +87,9 @@ Funcionalidades do evento (sorteio, wishlist, convites, Meet) permanecem as mesm
 | [12d](./12d-stripe-subscription.md) | Assinatura anual R$ 100 + portal + webhooks | P2 | aguardando |
 | [12e](./12e-landing-pricing.md) | Seção de planos na landing | P2 | aguardando |
 | [12f](./12f-coupons-admin.md) | Cupons / presentes — painel admin + Stripe | P2 | aguardando |
+| [12g](./12g-adaflow-invoicing.md) | NFS-e via Adaflow API (pós-pagamento Stripe) | P2 | aguardando _(API)_ |
 
-**Ordem sugerida:** 12a → 12e (pode paralelizar com 12b) → 12c + 12d → 12f (cupons após checkout base)
+**Ordem sugerida:** 12a → 12e (pode paralelizar com 12b) → 12c + 12d → 12f (cupons após checkout base) → **12g** (quando credenciais Adaflow)
 
 ---
 

@@ -38,6 +38,7 @@
 | [0012](adr/0012-google-calendar-oauth-tokens.md) | Tokens OAuth Google Calendar (Meet) | Aceito |
 | [0013](adr/0013-admin-analytics-policy.md) | Painel admin e analytics first-party | Aceito |
 | [0014](adr/0014-stripe-freemium-billing.md) | Cobrança Stripe (freemium por eventos) | Aceito |
+| [0015](adr/0015-adaflow-invoicing.md) | NFS-e via Adaflow (pós-pagamento Stripe) | Aceito _(API pendente)_ |
 
 ### Monetização (pós-validação)
 

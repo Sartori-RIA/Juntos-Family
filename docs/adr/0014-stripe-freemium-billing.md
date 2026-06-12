@@ -107,7 +107,7 @@ Billing só entra em produção quando stakeholder desligar fase 1 do [ADR 0007]
 
 - Contador monotônico pode frustrar quem apaga eventos de teste — aceito anti-abuso
 - Dois fluxos de pagamento (avulso + assinatura) + cupons aumentam superfície de testes
-- Dependência de Stripe Brasil (conta, webhooks, impostos/NF fora do app)
+- Dependência de Stripe Brasil (conta, webhooks, impostos/NF fora do app — ver [ADR 0015](0015-adaflow-invoicing.md))
 - Sincronização webhook ↔ estado local exige idempotência e monitoramento (Sentry)
 - Afiliados ([ADR 0001](0001-affiliate-monetization-strategy.md)) permanecem épico separado — dois temas de receita para comunicar
 
