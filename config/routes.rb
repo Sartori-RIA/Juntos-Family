@@ -21,6 +21,8 @@ Rails.application.routes.draw do
   get "privacy", to: "legal#privacy", as: :privacy_policy
   get "terms", to: "legal#terms", as: :terms_of_service
 
+  get "manifest" => "pwa#manifest", as: :manifest
+
   root "landing#show"
 
   get "my/invites", to: "my_invites#index", as: :my_invites

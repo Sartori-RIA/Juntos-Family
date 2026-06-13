@@ -1,23 +1,11 @@
 {
-  "name": "<%= t("app.name") %>",
-  "short_name": "<%= t("app.name") %>",
-  "icons": [
-    {
-      "src": "<%= app_logo_png_path %>",
-      "type": "image/png",
-      "sizes": "120x120"
-    },
-    {
-      "src": "<%= app_logo_png_path %>",
-      "type": "image/png",
-      "sizes": "120x120",
-      "purpose": "maskable"
-    }
-  ],
-  "start_url": "/",
+  "name": "<%= t('app.name') %>",
+  "short_name": "<%= t('app.name') %>",
+  "icons": <%= raw pwa_manifest_icons.to_json %>,
+  "start_url": "<%= root_url %>",
   "display": "standalone",
   "scope": "/",
-  "description": "<%= t("app.meta_description") %>",
-  "theme_color": "#f59e0b",
-  "background_color": "#fafaf9"
+  "description": "<%= t('app.meta_description') %>",
+  "theme_color": "<%= PwaHelper::PWA_THEME_COLOR %>",
+  "background_color": "<%= PwaHelper::PWA_BACKGROUND_COLOR %>"
 }

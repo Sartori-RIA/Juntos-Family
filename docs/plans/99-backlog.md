@@ -26,7 +26,8 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 
 | ID | Título | Status | Prioridade | Destino |
 |----|--------|--------|------------|---------|
-| BL-057 | Cobrança Stripe (planos landing · cupons admin · 3 grátis · R$ 10/evento · R$ 100/ano) | planejado | P2 | [12](./12-stripe-billing/README.md) |
+| BL-057 | Cobrança Stripe (planos landing · cupons admin · 3 grátis · R$ 10/evento · R$ 100/ano) | planejado | P2 | [12](./12-stripe-billing/README.md) — PR #10 |
+| BL-059 | PWA mínimo (manifest + ícones + installability) | entregue | P3 | Branch `feature/pwa-minimum` |
 | BL-015 | Wishlist afiliados (MVP monetização) | ideia | P3 | [08](./08-wishlist-affiliate-mvp.md) |
 
 ---
