@@ -63,6 +63,11 @@ Rails.application.configure do
     protocol: ENV.fetch("APP_PROTOCOL", "https")
   }
 
+  config.action_controller.default_url_options = {
+    host: app_host,
+    protocol: ENV.fetch("APP_PROTOCOL", "https")
+  }
+
   # SMTP / Resend: config/initializers/mail_delivery.rb
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to

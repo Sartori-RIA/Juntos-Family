@@ -11,6 +11,11 @@ RSpec.describe "Landing", type: :request do
       expect(response.body).to include('hreflang="pt-BR"')
       expect(response.body).to include("og-image.png")
       expect(response.body).to include('name="twitter:card" content="summary_large_image"')
+      expect(response.body).to include('rel="canonical"')
+      expect(response.body).to include('property="og:url"')
+      expect(response.body).to include('type="application/ld+json"')
+      expect(response.body).to include('"@type":"FAQPage"')
+      expect(response.body).to include('"@type":"Organization"')
     end
 
     it "redirects signed-in users to events" do

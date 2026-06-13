@@ -20,16 +20,29 @@ module MetaTagsHelper
     content_for?(:twitter_card) ? content_for(:twitter_card) : "summary"
   end
 
+  def page_canonical_url
+    content_for(:canonical_url) if content_for?(:canonical_url)
+  end
+
   def meta_tags
-    safe_join([
+    tags = [
       tag.meta(name: "description", content: page_description),
       tag.meta(property: "og:title", content: page_title),
       tag.meta(property: "og:description", content: page_description),
       tag.meta(property: "og:type", content: "website"),
       tag.meta(property: "og:image", content: page_image),
       tag.meta(name: "twitter:card", content: twitter_card_type),
+      tag.meta(name: "twitter:title", content: page_title),
+      tag.meta(name: "twitter:description", content: page_description),
       tag.meta(name: "twitter:image", content: page_image)
-    ], "\n")
+    ]
+
+    if (canonical = page_canonical_url)
+      tags << tag.link(rel: "canonical", href: canonical)
+      tags << tag.meta(property: "og:url", content: canonical)
+    end
+
+    safe_join(tags, "\n")
   end
 
   def absolute_url(path)
