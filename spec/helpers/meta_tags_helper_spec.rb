@@ -30,6 +30,17 @@ RSpec.describe MetaTagsHelper, type: :helper do
       expect(html).to include('property="og:title"')
       expect(html).to include('property="og:image"')
       expect(html).to include('name="twitter:card"')
+      expect(html).to include('name="twitter:title"')
+      expect(html).to include('name="twitter:description"')
+    end
+
+    it "renders canonical and og:url when canonical is set" do
+      helper.content_for(:canonical_url, "https://example.com/terms")
+
+      html = helper.meta_tags
+
+      expect(html).to include('rel="canonical" href="https://example.com/terms"')
+      expect(html).to include('property="og:url" content="https://example.com/terms"')
     end
   end
 end

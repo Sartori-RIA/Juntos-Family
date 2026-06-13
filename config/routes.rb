@@ -23,6 +23,9 @@ Rails.application.routes.draw do
 
   get "manifest" => "pwa#manifest", as: :manifest
 
+  get "robots.txt", to: "seo#robots", as: :robots, format: false
+  get "sitemap.xml", to: "seo#sitemap", as: :sitemap, format: false
+
   root "landing#show"
 
   get "my/invites", to: "my_invites#index", as: :my_invites

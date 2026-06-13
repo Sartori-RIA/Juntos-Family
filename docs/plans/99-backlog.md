@@ -27,7 +27,7 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 | ID | Título | Status | Prioridade | Destino |
 |----|--------|--------|------------|---------|
 | BL-057 | Cobrança Stripe (planos landing · cupons admin · 3 grátis · R$ 10/evento · R$ 100/ano) | planejado | P2 | [12](./12-stripe-billing/README.md) — PR #10 |
-| BL-059 | PWA mínimo (manifest + ícones + installability) | entregue | P3 | Branch `feature/pwa-minimum` |
+| BL-066 | SEO básico (sitemap · robots · canonical · JSON-LD · noindex app) | em progresso | P3 | Branch `feature/seo-basics` |
 | BL-015 | Wishlist afiliados (MVP monetização) | ideia | P3 | [08](./08-wishlist-affiliate-mvp.md) |
 
 ---
@@ -53,6 +53,17 @@ Itens **sem** sub-plano dedicado ficam nesta fila até virarem épico (`NN-`) ou
 | BL-012 | UI resorteio / transferência de par | entregue | [06c](./06-post-draw-rsvp-wishlist-notifications/06c-draw-reassignment-ui.md) |
 | BL-056 | Melhorar `validates` nos forms | entregue | `Event`, `WishlistItem`, `Participant` — limites decimal/varchar |
 | BL-058 | Limite 3 eventos ativos (anti-abuso pré-Stripe) | entregue | `Users::EventEntitlement` — base [12a](./12-stripe-billing/12a-freemium-entitlements.md) |
+| BL-059 | PWA mínimo (manifest + ícones + installability) | entregue | PR #11 — `/manifest`, SW registro, layouts |
+
+---
+
+## SEO & descoberta orgânica
+
+| ID | Título | Status | Prioridade | Notas |
+|----|--------|--------|------------|-------|
+| BL-067 | Google Search Console + envio de sitemap | ideia | P3 | Operacional pós-deploy — verificar domínio, monitorar indexação |
+| BL-068 | Conteúdo SEO (landing pages / blog) | ideia | P4 | Long-tail “amigo secreto”, wishlist — ver [BL-040](#) |
+| BL-069 | OG image 1200×630 + `WebSite` schema | ideia | P4 | Preview social ideal; busca por nome da marca |
 
 ---
 

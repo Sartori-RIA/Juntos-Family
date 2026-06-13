@@ -1,4 +1,6 @@
 module LandingHelper
+  include AppLogoHelper
+  include SeoHelper
   def landing_steps
     t("landing.show.steps.items").keys.map do |key|
       t("landing.show.steps.items.#{key}").symbolize_keys.merge(key: key)
@@ -21,6 +23,34 @@ module LandingHelper
     t("landing.show.faq.items").keys.map do |key|
       t("landing.show.faq.items.#{key}").symbolize_keys.merge(key: key)
     end
+  end
+
+  def landing_organization_structured_data
+    {
+      "@context" => "https://schema.org",
+      "@type" => "Organization",
+      "name" => t("app.name"),
+      "url" => localized_page_url(:root),
+      "logo" => URI.join(root_url, app_logo_png_path.delete_prefix("/")).to_s,
+      "description" => t("app.meta_description")
+    }
+  end
+
+  def landing_faq_structured_data
+    {
+      "@context" => "https://schema.org",
+      "@type" => "FAQPage",
+      "mainEntity" => landing_faq_items.map do |item|
+        {
+          "@type" => "Question",
+          "name" => item[:question],
+          "acceptedAnswer" => {
+            "@type" => "Answer",
+            "text" => item[:answer]
+          }
+        }
+      end
+    }
   end
 
   def locale_switch_links

@@ -36,8 +36,9 @@ Rails.application.configure do
   # ActionMailer::Base.deliveries array.
   config.action_mailer.delivery_method = :test
 
-  # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "example.com" }
+  # Set host to be used by links generated in mailer templates and URL helpers.
+  config.action_mailer.default_url_options = { host: "www.example.com" }
+  config.action_controller.default_url_options = { host: "www.example.com" }
 
   config.active_job.queue_adapter = :test
 
