@@ -16,6 +16,8 @@ RSpec.describe "Landing", type: :request do
       expect(response.body).to include('type="application/ld+json"')
       expect(response.body).to include('"@type":"FAQPage"')
       expect(response.body).to include('"@type":"Organization"')
+      expect(response.body).to include("instagram.com/juntos.family.app")
+      expect(response.body).to include("x.com/juntosfamily")
     end
 
     it "redirects signed-in users to events" do

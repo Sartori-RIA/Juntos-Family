@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_10_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_13_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -84,6 +84,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_10_120000) do
     t.index ["visitor_token", "started_at"], name: "index_ahoy_visits_on_visitor_token_and_started_at"
   end
 
+  create_table "billing_promotion_codes", force: :cascade do |t|
+    t.boolean "active", default: true, null: false
+    t.integer "amount_off_cents"
+    t.string "applies_to", default: "both", null: false
+    t.string "code", null: false
+    t.string "coupon_type", null: false
+    t.datetime "created_at", null: false
+    t.bigint "created_by_admin_id", null: false
+    t.integer "max_redemptions"
+    t.text "note"
+    t.integer "percent_off"
+    t.datetime "redeem_by"
+    t.string "stripe_coupon_id", null: false
+    t.string "stripe_promotion_code_id", null: false
+    t.integer "times_redeemed", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_billing_promotion_codes_on_code", unique: true
+    t.index ["created_by_admin_id"], name: "index_billing_promotion_codes_on_created_by_admin_id"
+    t.index ["stripe_promotion_code_id"], name: "index_billing_promotion_codes_on_stripe_promotion_code_id", unique: true
+  end
+
   create_table "daily_metrics", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "metric_key", null: false
@@ -123,6 +144,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_10_120000) do
     t.integer "event_id", null: false
     t.datetime "updated_at", null: false
     t.index ["event_id"], name: "index_draws_on_event_id", unique: true
+  end
+
+  create_table "event_creation_credits", force: :cascade do |t|
+    t.datetime "consumed_at"
+    t.datetime "created_at", null: false
+    t.string "stripe_checkout_session_id"
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id", "consumed_at"], name: "index_event_creation_credits_on_user_id_and_consumed_at"
+    t.index ["user_id"], name: "index_event_creation_credits_on_user_id"
   end
 
   create_table "events", force: :cascade do |t|
@@ -184,6 +215,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_10_120000) do
     t.index ["user_id"], name: "index_platform_events_on_user_id"
   end
 
+  create_table "stripe_webhook_events", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "event_type", null: false
+    t.jsonb "payload", default: {}, null: false
+    t.datetime "processed_at"
+    t.string "status", default: "pending", null: false
+    t.string "stripe_event_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["stripe_event_id"], name: "index_stripe_webhook_events_on_stripe_event_id", unique: true
+  end
+
   create_table "user_identities", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", null: false
@@ -198,19 +240,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_10_120000) do
 
   create_table "users", force: :cascade do |t|
     t.boolean "admin", default: false, null: false
+    t.datetime "billing_subscription_current_period_end"
+    t.string "billing_subscription_status", default: "none", null: false
+    t.string "billing_subscription_stripe_id"
     t.string "country_code", limit: 2
     t.datetime "created_at", null: false
     t.string "email", null: false
     t.string "encrypted_password"
+    t.integer "events_created_count", default: 0, null: false
     t.datetime "last_seen_at"
     t.string "name", null: false
     t.string "preferred_locale", limit: 10
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"
     t.string "reset_password_token"
+    t.string "stripe_customer_id"
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["stripe_customer_id"], name: "index_users_on_stripe_customer_id", unique: true, where: "(stripe_customer_id IS NOT NULL)"
   end
 
   create_table "wishlist_items", force: :cascade do |t|
@@ -234,6 +282,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_10_120000) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "billing_promotion_codes", "users", column: "created_by_admin_id"
   add_foreign_key "draw_assignments", "draws"
   add_foreign_key "draw_assignments", "participants", column: "giver_id"
   add_foreign_key "draw_assignments", "participants", column: "receiver_id"
@@ -241,6 +290,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_10_120000) do
   add_foreign_key "draw_exclusions", "participants", column: "from_participant_id"
   add_foreign_key "draw_exclusions", "participants", column: "to_participant_id"
   add_foreign_key "draws", "events"
+  add_foreign_key "event_creation_credits", "users"
   add_foreign_key "events", "users"
   add_foreign_key "google_calendar_credentials", "users"
   add_foreign_key "participants", "events"

@@ -1,6 +1,7 @@
 module LandingHelper
   include AppLogoHelper
   include SeoHelper
+  include SocialLinksHelper
   def landing_steps
     t("landing.show.steps.items").keys.map do |key|
       t("landing.show.steps.items.#{key}").symbolize_keys.merge(key: key)
@@ -32,7 +33,8 @@ module LandingHelper
       "name" => t("app.name"),
       "url" => localized_page_url(:root),
       "logo" => URI.join(root_url, app_logo_png_path.delete_prefix("/")).to_s,
-      "description" => t("app.meta_description")
+      "description" => t("app.meta_description"),
+      "sameAs" => social_profile_urls
     }
   end
 
