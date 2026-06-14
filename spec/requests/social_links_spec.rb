@@ -9,6 +9,8 @@ RSpec.describe "Social links", type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('href="https://www.instagram.com/juntos.family.app/"')
     expect(response.body).to include('href="https://x.com/juntosfamily"')
+    expect(response.body).to include('class="fa-brands fa-instagram')
+    expect(response.body).to include('class="fa-brands fa-x-twitter')
     expect(response.body).to include(I18n.t("app.social.instagram"))
   end
 end

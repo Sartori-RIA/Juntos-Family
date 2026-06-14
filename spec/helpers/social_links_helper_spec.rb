@@ -6,8 +6,8 @@ RSpec.describe SocialLinksHelper, type: :helper do
   describe "#social_profiles" do
     it "lists Instagram and X with public URLs" do
       expect(helper.social_profiles).to contain_exactly(
-        hash_including(key: :instagram, url: "https://www.instagram.com/juntos.family.app/"),
-        hash_including(key: :x, url: "https://x.com/juntosfamily")
+        hash_including(key: :instagram, icon: "instagram", url: "https://www.instagram.com/juntos.family.app/"),
+        hash_including(key: :x, icon: "x-twitter", url: "https://x.com/juntosfamily")
       )
     end
   end

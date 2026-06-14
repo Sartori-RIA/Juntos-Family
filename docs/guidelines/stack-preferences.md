@@ -47,8 +47,8 @@ Ver [i18n-structure.md](i18n-structure.md).
 
 - Assets self-hosted: `app/assets/vendor/fontawesome/` (Propshaft: `fontawesome/css/*.min.css`, `fontawesome/webfonts/`)
 - Helper: `IconHelper#fa_icon`, `#icon_with_label`
-- Layout: carregar **depois** do Tailwind — `fontawesome/css/fontawesome.min` + `fontawesome/css/solid.min`
-- Apenas ícones **solid** (bundle mínimo); não usar `all.min.css` (conflita com utilitários Tailwind como `.sr-only`)
+- Layout: carregar **depois** do Tailwind — `fontawesome/css/fontawesome.min` + `fontawesome/css/solid.min` (+ `brands.min` para redes sociais)
+- Bundle mínimo: **solid** + **brands**; não usar `all.min.css` (conflita com utilitários Tailwind como `.sr-only`)
 
 ## Autorização — CanCanCan
 

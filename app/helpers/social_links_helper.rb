@@ -2,8 +2,8 @@
 
 module SocialLinksHelper
   SOCIAL_PROFILES = [
-    { key: :instagram, url: "https://www.instagram.com/juntos.family.app/", label_key: "app.social.instagram" },
-    { key: :x, url: "https://x.com/juntosfamily", label_key: "app.social.x" }
+    { key: :instagram, icon: "instagram", url: "https://www.instagram.com/juntos.family.app/", label_key: "app.social.instagram" },
+    { key: :x, icon: "x-twitter", url: "https://x.com/juntosfamily", label_key: "app.social.x" }
   ].freeze
 
   def social_profiles
