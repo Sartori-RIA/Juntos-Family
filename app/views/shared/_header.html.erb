@@ -1,45 +1,48 @@
 <header class="border-b border-stone-200 bg-white/90 backdrop-blur">
-  <div class="mx-auto flex max-w-lg items-center gap-3 <%= page_gutter %> py-4 sm:max-w-xl">
-    <div class="shrink-0">
-      <%= render "shared/brand" %>
+  <div class="mx-auto flex max-w-lg items-center gap-2 <%= page_gutter %> py-4 sm:max-w-xl sm:gap-3">
+    <div class="relative z-10 shrink-0 bg-white/90 pr-1">
+      <%= render "shared/brand", compact: true %>
     </div>
 
-    <nav class="flex min-w-0 shrink items-center justify-end gap-2 text-sm sm:gap-3">
+    <% nav_link_class = "inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1.5 font-medium sm:gap-2 sm:px-3" %>
+    <% nav_label_class = "hidden md:inline" %>
+
+    <nav class="flex min-w-0 flex-1 items-center justify-end gap-1 overflow-x-auto text-sm sm:gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <% if user_signed_in? %>
         <% if current_user.invite_participations.any? %>
-          <%= link_to my_invites_path, class: "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>
+          <%= link_to my_invites_path, class: "#{nav_link_class} text-stone-700 hover:bg-stone-100" do %>
             <%= fa_icon "envelope-open-text" %>
-            <span class="hidden sm:inline"><%= t("my_invites.index.title") %></span>
+            <span class="<%= nav_label_class %>"><%= t("my_invites.index.title") %></span>
           <% end %>
         <% end %>
         <% if current_user.events.any? %>
-          <%= link_to events_path, class: "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>
+          <%= link_to events_path, class: "#{nav_link_class} text-stone-700 hover:bg-stone-100" do %>
             <%= fa_icon "calendar-days" %>
-            <span class="hidden sm:inline"><%= t("events.index.title") %></span>
+            <span class="<%= nav_label_class %>"><%= t("events.index.title") %></span>
           <% end %>
         <% end %>
         <% if current_user.admin? %>
-          <%= link_to admin_root_path, class: "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-amber-800 hover:bg-amber-50" do %>
+          <%= link_to admin_root_path, class: "#{nav_link_class} text-amber-800 hover:bg-amber-50" do %>
             <%= fa_icon "chart-line" %>
-            <span class="hidden sm:inline"><%= t("admin.dashboard.show.title") %></span>
+            <span class="<%= nav_label_class %>"><%= t("admin.dashboard.show.title") %></span>
           <% end %>
         <% end %>
-        <span class="hidden text-stone-600 md:inline"><%= current_user.name %></span>
-        <%= link_to edit_user_registration_path, class: "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>
+        <span class="hidden shrink-0 text-stone-600 lg:inline"><%= current_user.name %></span>
+        <%= link_to edit_user_registration_path, class: "#{nav_link_class} text-stone-700 hover:bg-stone-100" do %>
           <%= fa_icon "user-gear" %>
-          <span class="hidden sm:inline"><%= t("devise.registrations.edit.title") %></span>
+          <span class="<%= nav_label_class %>"><%= t("devise.registrations.edit.title") %></span>
         <% end %>
-        <%= button_to destroy_user_session_path, method: :delete, class: "inline-flex cursor-pointer items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>
+        <%= button_to destroy_user_session_path, method: :delete, class: "#{nav_link_class} cursor-pointer text-stone-700 hover:bg-stone-100" do %>
           <%= fa_icon "right-from-bracket" %>
-          <span class="hidden sm:inline"><%= t("devise.shared.sign_out") %></span>
+          <span class="<%= nav_label_class %>"><%= t("devise.shared.sign_out") %></span>
         <% end %>
       <% else %>
         <%= render "shared/google_sign_in_button", variant: :compact, icon_only: true %>
-        <%= link_to new_user_session_path, class: "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-medium text-stone-700 hover:bg-stone-100" do %>
+        <%= link_to new_user_session_path, class: "#{nav_link_class} text-stone-700 hover:bg-stone-100" do %>
           <%= fa_icon "right-to-bracket" %>
           <span class="hidden sm:inline"><%= t("devise.shared.sign_in") %></span>
         <% end %>
-        <%= link_to new_user_registration_path, class: "inline-flex items-center gap-2 rounded-lg bg-amber-500 px-3 py-1.5 font-medium text-white hover:bg-amber-600" do %>
+        <%= link_to new_user_registration_path, class: "#{nav_link_class} bg-amber-500 text-white hover:bg-amber-600" do %>
           <%= fa_icon "user-plus" %>
           <span class="hidden sm:inline"><%= t("devise.shared.sign_up") %></span>
         <% end %>
