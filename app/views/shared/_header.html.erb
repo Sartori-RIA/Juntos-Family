@@ -6,7 +6,6 @@
 
     <% nav_link_class = "inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1.5 font-medium sm:gap-2 sm:px-3" %>
     <% primary_nav_label_class = "hidden sm:inline" %>
-    <% secondary_nav_label_class = "hidden md:inline" %>
 
     <div class="flex min-w-0 flex-1 items-center gap-2">
       <nav class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto text-sm sm:gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -27,14 +26,6 @@
               <span class="<%= primary_nav_label_class %>"><%= t("events.index.title") %></span>
             <% end %>
           <% end %>
-          <% if current_user.admin? %>
-            <%= link_to admin_root_path,
-                  class: "#{nav_link_class} text-amber-800 hover:bg-amber-50",
-                  aria: { label: t("admin.dashboard.show.title") } do %>
-              <%= fa_icon "chart-line" %>
-              <span class="<%= secondary_nav_label_class %>"><%= t("admin.dashboard.show.title") %></span>
-            <% end %>
-          <% end %>
         <% else %>
           <%= render "shared/google_sign_in_button", variant: :compact, icon_only: true %>
           <%= link_to new_user_session_path, class: "#{nav_link_class} text-stone-700 hover:bg-stone-100" do %>
@@ -50,6 +41,13 @@
 
       <% if user_signed_in? %>
         <div class="flex shrink-0 items-center gap-1 border-l border-stone-200 pl-2 sm:gap-2 sm:pl-3">
+          <% if current_user.admin? %>
+            <%= link_to admin_root_path,
+                  class: "#{nav_link_class} text-amber-800 hover:bg-amber-50",
+                  aria: { label: t("admin.dashboard.show.title") } do %>
+              <%= fa_icon "chart-line" %>
+            <% end %>
+          <% end %>
           <%= link_to edit_user_registration_path,
                 class: "inline-flex shrink-0 rounded-full p-0.5 hover:bg-stone-100",
                 aria: { label: t("devise.registrations.edit.title") } do %>
@@ -60,7 +58,6 @@
                 class: "#{nav_link_class} cursor-pointer text-stone-700 hover:bg-stone-100",
                 aria: { label: t("devise.shared.sign_out") } do %>
             <%= fa_icon "right-from-bracket" %>
-            <span class="<%= secondary_nav_label_class %>"><%= t("devise.shared.sign_out") %></span>
           <% end %>
         </div>
       <% end %>
