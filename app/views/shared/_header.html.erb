@@ -34,12 +34,10 @@
             <span class="<%= secondary_nav_label_class %>"><%= t("admin.dashboard.show.title") %></span>
           <% end %>
         <% end %>
-        <span class="hidden shrink-0 text-stone-600 lg:inline"><%= current_user.name %></span>
         <%= link_to edit_user_registration_path,
-              class: "#{nav_link_class} text-stone-700 hover:bg-stone-100",
+              class: "inline-flex shrink-0 rounded-full p-0.5 hover:bg-stone-100",
               aria: { label: t("devise.registrations.edit.title") } do %>
-          <%= fa_icon "user-gear" %>
-          <span class="<%= secondary_nav_label_class %>"><%= t("devise.registrations.edit.title") %></span>
+          <%= user_avatar current_user %>
         <% end %>
         <%= button_to destroy_user_session_path,
               method: :delete,
