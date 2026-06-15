@@ -8,55 +8,62 @@
     <% primary_nav_label_class = "hidden sm:inline" %>
     <% secondary_nav_label_class = "hidden md:inline" %>
 
-    <nav class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto text-sm sm:gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div class="flex min-w-0 flex-1 items-center gap-2">
+      <nav class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto text-sm sm:gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <% if user_signed_in? %>
+          <% if current_user.invite_participations.any? %>
+            <%= link_to my_invites_path,
+                  class: "#{nav_link_class} text-stone-700 hover:bg-stone-100",
+                  aria: { label: t("my_invites.index.title") } do %>
+              <%= fa_icon "envelope-open-text" %>
+              <span class="<%= primary_nav_label_class %>"><%= t("my_invites.index.title") %></span>
+            <% end %>
+          <% end %>
+          <% if current_user.events.any? %>
+            <%= link_to events_path,
+                  class: "#{nav_link_class} text-stone-700 hover:bg-stone-100",
+                  aria: { label: t("events.index.title") } do %>
+              <%= fa_icon "calendar-days" %>
+              <span class="<%= primary_nav_label_class %>"><%= t("events.index.title") %></span>
+            <% end %>
+          <% end %>
+          <% if current_user.admin? %>
+            <%= link_to admin_root_path,
+                  class: "#{nav_link_class} text-amber-800 hover:bg-amber-50",
+                  aria: { label: t("admin.dashboard.show.title") } do %>
+              <%= fa_icon "chart-line" %>
+              <span class="<%= secondary_nav_label_class %>"><%= t("admin.dashboard.show.title") %></span>
+            <% end %>
+          <% end %>
+        <% else %>
+          <%= render "shared/google_sign_in_button", variant: :compact, icon_only: true %>
+          <%= link_to new_user_session_path, class: "#{nav_link_class} text-stone-700 hover:bg-stone-100" do %>
+            <%= fa_icon "right-to-bracket" %>
+            <span class="hidden sm:inline"><%= t("devise.shared.sign_in") %></span>
+          <% end %>
+          <%= link_to new_user_registration_path, class: "#{nav_link_class} bg-amber-500 text-white hover:bg-amber-600" do %>
+            <%= fa_icon "user-plus" %>
+            <span class="hidden sm:inline"><%= t("devise.shared.sign_up") %></span>
+          <% end %>
+        <% end %>
+      </nav>
+
       <% if user_signed_in? %>
-        <% if current_user.invite_participations.any? %>
-          <%= link_to my_invites_path,
-                class: "#{nav_link_class} text-stone-700 hover:bg-stone-100",
-                aria: { label: t("my_invites.index.title") } do %>
-            <%= fa_icon "envelope-open-text" %>
-            <span class="<%= primary_nav_label_class %>"><%= t("my_invites.index.title") %></span>
+        <div class="flex shrink-0 items-center gap-1 border-l border-stone-200 pl-2 sm:gap-2 sm:pl-3">
+          <%= link_to edit_user_registration_path,
+                class: "inline-flex shrink-0 rounded-full p-0.5 hover:bg-stone-100",
+                aria: { label: t("devise.registrations.edit.title") } do %>
+            <%= user_avatar current_user %>
           <% end %>
-        <% end %>
-        <% if current_user.events.any? %>
-          <%= link_to events_path,
-                class: "#{nav_link_class} text-stone-700 hover:bg-stone-100",
-                aria: { label: t("events.index.title") } do %>
-            <%= fa_icon "calendar-days" %>
-            <span class="<%= primary_nav_label_class %>"><%= t("events.index.title") %></span>
+          <%= button_to destroy_user_session_path,
+                method: :delete,
+                class: "#{nav_link_class} cursor-pointer text-stone-700 hover:bg-stone-100",
+                aria: { label: t("devise.shared.sign_out") } do %>
+            <%= fa_icon "right-from-bracket" %>
+            <span class="<%= secondary_nav_label_class %>"><%= t("devise.shared.sign_out") %></span>
           <% end %>
-        <% end %>
-        <% if current_user.admin? %>
-          <%= link_to admin_root_path,
-                class: "#{nav_link_class} text-amber-800 hover:bg-amber-50",
-                aria: { label: t("admin.dashboard.show.title") } do %>
-            <%= fa_icon "chart-line" %>
-            <span class="<%= secondary_nav_label_class %>"><%= t("admin.dashboard.show.title") %></span>
-          <% end %>
-        <% end %>
-        <%= link_to edit_user_registration_path,
-              class: "inline-flex shrink-0 rounded-full p-0.5 hover:bg-stone-100",
-              aria: { label: t("devise.registrations.edit.title") } do %>
-          <%= user_avatar current_user %>
-        <% end %>
-        <%= button_to destroy_user_session_path,
-              method: :delete,
-              class: "#{nav_link_class} cursor-pointer text-stone-700 hover:bg-stone-100",
-              aria: { label: t("devise.shared.sign_out") } do %>
-          <%= fa_icon "right-from-bracket" %>
-          <span class="<%= secondary_nav_label_class %>"><%= t("devise.shared.sign_out") %></span>
-        <% end %>
-      <% else %>
-        <%= render "shared/google_sign_in_button", variant: :compact, icon_only: true %>
-        <%= link_to new_user_session_path, class: "#{nav_link_class} text-stone-700 hover:bg-stone-100" do %>
-          <%= fa_icon "right-to-bracket" %>
-          <span class="hidden sm:inline"><%= t("devise.shared.sign_in") %></span>
-        <% end %>
-        <%= link_to new_user_registration_path, class: "#{nav_link_class} bg-amber-500 text-white hover:bg-amber-600" do %>
-          <%= fa_icon "user-plus" %>
-          <span class="hidden sm:inline"><%= t("devise.shared.sign_up") %></span>
-        <% end %>
+        </div>
       <% end %>
-    </nav>
+    </div>
   </div>
 </header>
