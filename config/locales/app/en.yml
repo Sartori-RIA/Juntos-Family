@@ -12,3 +12,7 @@ en:
       company_name: CookieCode
       company_url: https://cookiecode.com.br
       developed_by: "Built by %{company}."
+    social:
+      navigation: Social media
+      instagram: Juntos on Instagram
+      x: Juntos on X

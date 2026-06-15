@@ -20,5 +20,13 @@ RSpec.describe LandingHelper, type: :helper do
         expect(current[:label]).to eq("English")
       end
     end
+
+    it "omits locale param for the default locale link" do
+      I18n.with_locale(:en) do
+        pt_br = helper.locale_switch_links.find { |link| link[:locale] == :"pt-BR" }
+
+        expect(pt_br[:url]).to eq("http://www.example.com/")
+      end
+    end
   end
 end

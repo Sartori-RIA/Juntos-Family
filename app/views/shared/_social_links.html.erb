@@ -1,0 +1,12 @@
+<%# locals: (wrapper_class: nil) %>
+<nav class="<%= ["flex items-center gap-2", local_assigns[:wrapper_class]].compact.join(" ") %>" aria-label="<%= t("app.social.navigation") %>">
+  <% social_profiles.each do |profile| %>
+    <%= link_to profile[:url],
+          class: "inline-flex h-10 w-10 items-center justify-center rounded-full text-stone-500 transition hover:bg-stone-100 hover:text-stone-900",
+          target: "_blank",
+          rel: "noopener noreferrer",
+          aria: { label: t(profile[:label_key]) } do %>
+      <%= fa_icon profile[:icon], style: :brands, size: :lg %>
+    <% end %>
+  <% end %>
+</nav>

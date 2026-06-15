@@ -1,8 +1,10 @@
 <header class="sticky top-0 z-10 border-b border-stone-200/80 bg-white/90 backdrop-blur">
-  <div class="mx-auto flex max-w-5xl items-center justify-between <%= page_gutter %> py-4">
-    <%= render "shared/brand" %>
+  <div class="mx-auto flex max-w-5xl items-center gap-2 <%= page_gutter %> py-4 sm:gap-3">
+    <div class="shrink-0">
+      <%= render "shared/brand" %>
+    </div>
 
-    <nav class="flex items-center gap-2 text-sm sm:gap-3">
+    <nav class="flex min-w-0 shrink items-center justify-end gap-1.5 text-sm sm:gap-3">
       <%= render "shared/google_sign_in_button", variant: :compact, icon_only: true %>
       <%= link_to new_user_session_path, class: "inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 font-medium text-stone-700 hover:bg-stone-100" do %>
         <%= fa_icon "right-to-bracket" %>

@@ -8,6 +8,7 @@ class ApplicationController < ActionController::Base
 
   check_authorization unless: :authorization_exempt?
 
+  before_action :redirect_redundant_locale_param
   before_action :set_locale
 
   rescue_from CanCan::AccessDenied do
@@ -46,6 +47,16 @@ class ApplicationController < ActionController::Base
     devise_controller? ||
       controller_path.in?(%w[users/omniauth_callbacks google_account_links pwa]) ||
       controller_name.in?(%w[landing errors legal seo])
+  end
+
+  def redirect_redundant_locale_param
+    return unless request.get? && params[:locale].present?
+    return unless match_locale(params[:locale]) == I18n.default_locale
+
+    remaining_params = request.query_parameters.except("locale")
+    target = remaining_params.empty? ? request.path : "#{request.path}?#{remaining_params.to_query}"
+
+    redirect_to target, status: :moved_permanently
   end
 
   def set_locale

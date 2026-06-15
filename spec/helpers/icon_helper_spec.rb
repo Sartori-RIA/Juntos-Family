@@ -8,6 +8,12 @@ RSpec.describe IconHelper, type: :helper do
       expect(html).to include('class="fa-solid fa-plus fa-sm"')
       expect(html).to include('aria-hidden="true"')
     end
+
+    it "renders brand icons when requested" do
+      html = helper.fa_icon("instagram", style: :brands, size: :lg)
+
+      expect(html).to include('class="fa-brands fa-instagram fa-lg"')
+    end
   end
 
   describe "#icon_with_label" do
