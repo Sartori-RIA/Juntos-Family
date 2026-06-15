@@ -8,8 +8,8 @@
     <% primary_nav_label_class = "hidden sm:inline" %>
 
     <div class="flex min-w-0 flex-1 items-center gap-2">
-      <nav class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto text-sm sm:gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <% if user_signed_in? %>
+      <% if user_signed_in? %>
+        <nav class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto text-sm sm:gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <% if current_user.invite_participations.any? %>
             <%= link_to my_invites_path,
                   class: "#{nav_link_class} text-stone-700 hover:bg-stone-100",
@@ -26,20 +26,8 @@
               <span class="<%= primary_nav_label_class %>"><%= t("events.index.title") %></span>
             <% end %>
           <% end %>
-        <% else %>
-          <%= render "shared/google_sign_in_button", variant: :compact, icon_only: true %>
-          <%= link_to new_user_session_path, class: "#{nav_link_class} text-stone-700 hover:bg-stone-100" do %>
-            <%= fa_icon "right-to-bracket" %>
-            <span class="hidden sm:inline"><%= t("devise.shared.sign_in") %></span>
-          <% end %>
-          <%= link_to new_user_registration_path, class: "#{nav_link_class} bg-amber-500 text-white hover:bg-amber-600" do %>
-            <%= fa_icon "user-plus" %>
-            <span class="hidden sm:inline"><%= t("devise.shared.sign_up") %></span>
-          <% end %>
-        <% end %>
-      </nav>
+        </nav>
 
-      <% if user_signed_in? %>
         <div class="flex shrink-0 items-center gap-1 border-l border-stone-200 pl-2 sm:gap-2 sm:pl-3">
           <% if current_user.admin? %>
             <%= link_to admin_root_path,
@@ -60,6 +48,18 @@
             <%= fa_icon "right-from-bracket" %>
           <% end %>
         </div>
+      <% else %>
+        <nav class="ml-auto flex shrink-0 items-center justify-end gap-1 text-sm sm:gap-2">
+          <%= render "shared/google_sign_in_button", variant: :compact, icon_only: true %>
+          <%= link_to new_user_session_path, class: "#{nav_link_class} text-stone-700 hover:bg-stone-100" do %>
+            <%= fa_icon "right-to-bracket" %>
+            <span class="hidden sm:inline"><%= t("devise.shared.sign_in") %></span>
+          <% end %>
+          <%= link_to new_user_registration_path, class: "#{nav_link_class} bg-amber-500 text-white hover:bg-amber-600" do %>
+            <%= fa_icon "user-plus" %>
+            <span class="hidden sm:inline"><%= t("devise.shared.sign_up") %></span>
+          <% end %>
+        </nav>
       <% end %>
     </div>
   </div>
