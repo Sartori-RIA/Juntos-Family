@@ -60,7 +60,7 @@ module LandingHelper
       {
         locale: locale,
         label: locale_name(locale),
-        url: root_url(locale: locale),
+        url: localized_page_url_for(:root, locale),
         current: I18n.locale == locale
       }
     end
