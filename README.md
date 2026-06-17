@@ -212,3 +212,5 @@ Convidados acessam via **token** (`/invites/:token`) sem conta.
 - **Documentação** em português · **Código** em inglês
 - Commits curtos; entregas por fase completa
 - RuboCop (Omakase), Brakeman e bundler-audit no CI
+
+teste
