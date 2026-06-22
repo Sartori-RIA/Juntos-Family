@@ -3,7 +3,7 @@ en:
     privacy:
       title: Privacy Policy
       meta_description: How Juntos collects, uses, and protects your personal data — OAuth, analytics, and account deletion.
-      last_updated: "Last updated: June 2026"
+      last_updated: "Last updated: June 22, 2026"
       intro: Juntos (juntos-family.com) is a platform for private events, invites, wishlists, and Secret Santa draws. This policy explains what data we process, why, and your rights.
       sections:
         controller:
@@ -73,6 +73,7 @@ en:
           paragraphs:
             - "When you sign in with Google, we receive verified email and Google account id to link or create your user."
             - "If you authorize Calendar, we store encrypted tokens only to create or update Meet events you request. You can revoke in My account."
+            - "Google Calendar (calendar.events scope): if you authorize, Juntos accesses your Google Calendar account only to create, update, or delete events you request by enabling \"Use Google Meet\" on a remote event. We use the event title, date, and description from Juntos to create the calendar event and generate the Google Meet link. We do not read or display other events on your calendar. We do not add guests to the Google Calendar event — participants receive the link only through Juntos. OAuth tokens are stored encrypted and removed when you revoke Calendar access or delete your account. We use Google data solely to provide this feature; we do not sell it, use it for advertising, or share it with third parties except as necessary for Google to process the request, as described in Google's Privacy Policy (https://policies.google.com/privacy)."
         changes:
           title: Changes to this policy
           paragraphs:

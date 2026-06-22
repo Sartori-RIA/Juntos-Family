@@ -3,7 +3,7 @@ es:
     privacy:
       title: Política de Privacidad
       meta_description: Cómo Juntos recopila, usa y protege tus datos personales — OAuth, analítica y eliminación de cuenta.
-      last_updated: "Última actualización: junio de 2026"
+      last_updated: "Última actualización: 22 de junio de 2026"
       intro: Juntos (juntos-family.com) es una plataforma para eventos privados, invitaciones, listas de deseos y amigo invisible. Esta política explica qué datos tratamos, por qué y cuáles son tus derechos.
       sections:
         controller:
@@ -73,6 +73,7 @@ es:
           paragraphs:
             - "Al iniciar con Google, recibimos correo verificado e identificador de cuenta Google para vincular o crear tu usuario."
             - "Si autorizas Calendar, guardamos tokens cifrados solo para crear o actualizar eventos Meet que solicites. Puedes revocar en Mi cuenta."
+            - "Google Calendar (alcance calendar.events): si autorizas, Juntos accede a tu cuenta de Google Calendar solo para crear, actualizar o eliminar eventos que solicites al marcar \"Usar Google Meet\" en un evento remoto. Usamos título, fecha y descripción del evento en Juntos para crear el evento en tu calendario y generar el enlace de Google Meet. No leemos ni mostramos otros eventos de tu calendario. No añadimos invitados al evento de Google Calendar — los participantes reciben el enlace solo por Juntos. Los tokens OAuth se almacenan cifrados y se eliminan al revocar Calendar o eliminar la cuenta. Usamos los datos de Google únicamente para ofrecer esta funcionalidad; no los vendemos, no los usamos para publicidad ni los compartimos con terceros salvo el procesamiento necesario por Google, conforme a la Política de Privacidad de Google (https://policies.google.com/privacy)."
         changes:
           title: Cambios en esta política
           paragraphs:
