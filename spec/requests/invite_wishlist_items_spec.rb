@@ -82,10 +82,10 @@ RSpec.describe "InviteWishlistItems", type: :request do
     it "shows the budget banner when the event has a cap" do
       participant.event.update!(gift_budget_max: 50)
 
-      get invite_path(participant.invite_token)
+      get invite_path(participant.invite_token), headers: { "Accept-Language" => "pt-BR" }
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include(I18n.t("invites.wishlist.budget_banner", amount: "R$ 50,00"))
+      expect(response.body).to include(I18n.t("invites.wishlist.budget_banner", locale: :"pt-BR", amount: "R$ 50,00"))
     end
   end
 end

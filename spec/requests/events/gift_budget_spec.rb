@@ -29,8 +29,8 @@ RSpec.describe "Events gift budget", type: :request do
   it "shows the budget on the event page" do
     event.update!(gift_budget_max: 50)
 
-    get event_path(event)
+    get event_path(event), headers: { "Accept-Language" => "pt-BR" }
 
-    expect(response.body).to include(I18n.t("events.show.gift_budget", amount: "R$ 50,00"))
+    expect(response.body).to include(I18n.t("events.show.gift_budget", locale: :"pt-BR", amount: "R$ 50,00"))
   end
 end

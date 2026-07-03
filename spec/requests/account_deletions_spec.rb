@@ -63,7 +63,9 @@ RSpec.describe "Account deletions", type: :request do
       sign_in user
 
       expect {
-        delete account_path, params: { account_deletion: { confirmation: "EXCLUIR" } }
+        delete account_path,
+               params: { account_deletion: { confirmation: "EXCLUIR" } },
+               headers: { "Accept-Language" => "pt-BR" }
       }.to change(User, :count).by(-1)
 
       expect(response).to redirect_to(root_path)

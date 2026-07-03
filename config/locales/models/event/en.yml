@@ -20,7 +20,7 @@ en:
               calendar_not_authorized: requires Google Calendar authorized in My account
             meeting_url:
               invalid: must be a valid HTTPS URL
-              too_long: is too long
+              too_long: is too long (maximum is %{count} characters)
               blocked_scheme: uses a disallowed address
               blocked_host: must be Google Meet, Zoom, or Microsoft Teams
             cover:
@@ -30,8 +30,6 @@ en:
             gift_budget_max:
               less_than_or_equal_to: must be less than or equal to %{count}
             title:
-              too_long: is too long (maximum is %{count} characters)
-            meeting_url:
               too_long: is too long (maximum is %{count} characters)
             base:
               event_limit_reached: You already have 3 active events. Delete one to create another.

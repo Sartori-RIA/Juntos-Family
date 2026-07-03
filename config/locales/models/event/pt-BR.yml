@@ -20,7 +20,7 @@ pt-BR:
               calendar_not_authorized: exige Google Calendar autorizado em Minha conta
             meeting_url:
               invalid: deve ser uma URL HTTPS válida
-              too_long: é longa demais
+              too_long: é longa demais (máximo %{count} caracteres)
               blocked_scheme: usa um endereço não permitido
               blocked_host: deve ser Google Meet, Zoom ou Microsoft Teams
             cover:
@@ -33,5 +33,3 @@ pt-BR:
               event_limit_reached: "Você já tem 3 eventos ativos. Exclua um para criar outro."
             title:
               too_long: é longo demais (máximo %{count} caracteres)
-            meeting_url:
-              too_long: é longa demais (máximo %{count} caracteres)
