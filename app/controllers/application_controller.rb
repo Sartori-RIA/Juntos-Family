@@ -83,7 +83,14 @@ class ApplicationController < ActionController::Base
       return user_locale if user_locale
     end
 
-    session[:locale] || I18n.default_locale
+    session[:locale] || inferred_locale
+  end
+
+  def inferred_locale
+    Locales::Resolver.new(
+      accept_language: request.headers["Accept-Language"],
+      country_code: analytics_country_code
+    ).resolve
   end
 
   def authorization_denied_redirect_path
