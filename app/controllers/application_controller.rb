@@ -8,8 +8,8 @@ class ApplicationController < ActionController::Base
 
   check_authorization unless: :authorization_exempt?
 
-  before_action :redirect_redundant_locale_param
   before_action :set_locale
+  before_action :redirect_redundant_locale_param
 
   rescue_from CanCan::AccessDenied do
     redirect_to authorization_denied_redirect_path, alert: t("errors.authorization.denied")
