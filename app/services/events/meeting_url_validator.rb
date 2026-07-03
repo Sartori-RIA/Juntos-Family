@@ -2,12 +2,7 @@ require "uri"
 
 module Events
   class MeetingUrlValidator
-    ALLOWED_HOSTS = [
-      "meet.google.com",
-      "zoom.us",
-      "teams.microsoft.com",
-      "teams.live.com"
-    ].freeze
+    ALLOWED_HOSTS = %w[meet.google.com zoom.us teams.microsoft.com teams.live.com].freeze
 
     BLOCKED_SCHEMES = Wishlists::UrlSafetyValidator::BLOCKED_SCHEMES
     MAX_LENGTH = 255
