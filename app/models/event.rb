@@ -114,7 +114,13 @@ class Event < ApplicationRecord
     validator = Events::MeetingUrlValidator.new(meeting_url)
     return if validator.valid?
 
-    errors.add(:meeting_url, I18n.t("activerecord.errors.models.event.attributes.meeting_url.#{validator.error_key}"))
+    errors.add(
+      :meeting_url,
+      I18n.t(
+        "activerecord.errors.models.event.attributes.meeting_url.#{validator.error_key}",
+        count: Events::MeetingUrlValidator::MAX_LENGTH
+      )
+    )
   end
 
   def cover_upload_pending?
