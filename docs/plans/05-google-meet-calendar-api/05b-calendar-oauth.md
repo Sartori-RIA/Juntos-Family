@@ -1,21 +1,21 @@
-# Sub-plano 05b — Autorização OAuth Calendar
+# Sub-plan 05b — Calendar OAuth authorization
 
-**Nº:** 05b  
-**Épico:** [05 — Meet Calendar API](./README.md)  
-**Status:** completo  
-**Prioridade:** P2  
-**Depende de:** [05a — Tokens + ADR](./05a-calendar-tokens-adr.md)  
+**#:** 05b  
+**Epic:** [05 — Meet Calendar API](./README.md)  
+**Status:** done  
+**Priority:** P2  
+**Depends on:** [05a — Tokens + ADR](./05a-calendar-tokens-adr.md)  
 **Branch:** `feature/google-meet-calendar`
 
-OAuth incremental com `access_type: offline` e escopo Calendar.
+Incremental OAuth with `access_type: offline` and Calendar scope.
 
 ---
 
-## Tarefas
+## Tasks
 
-- [x] Provider OmniAuth `google_calendar` separado do login
-- [x] `Users::GoogleCalendarAuthorizer` — persiste tokens no callback
-- [x] UI Minha conta: autorizar / revogar Calendar
-- [x] Specs: callback mock com `credentials`
+- [x] OmniAuth provider `google_calendar` separate from login
+- [x] `Users::GoogleCalendarAuthorizer` — persists tokens on callback
+- [x] My account UI: authorize / revoke Calendar
+- [x] Specs: callback mock with `credentials`
 
-**Aceite:** organizador autoriza Calendar uma vez; refresh automático.
+**Acceptance:** organizer authorizes Calendar once; automatic refresh.

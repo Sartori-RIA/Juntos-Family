@@ -1,21 +1,21 @@
-# Sub-plano 07d — Admin: tráfego e visitas
+# Sub-plan 07d — Admin: traffic and visits
 
-**Nº:** 07d  
-**Épico:** [07 — Admin & analytics](./README.md)  
-**Status:** completo  
-**Prioridade:** P0  
-**Depende de:** [07b — Event log](./07b-platform-events-aggregates.md)  
+**#:** 07d  
+**Epic:** [07 — Admin & analytics](./README.md)  
+**Status:** done  
+**Priority:** P0  
+**Depends on:** [07b — Event log](./07b-platform-events-aggregates.md)  
 **Branch:** `feature/admin-traffic`
 
-Ahoy server-side + país via CDN — Fase 3.
+Ahoy server-side + country via CDN — Phase 3.
 
 ---
 
-## Tarefas
+## Tasks
 
-- [x] Gem Ahoy + migrações `visits` / `ahoy_events`
-- [x] País via `CF-IPCountry`; IP removido antes de persistir visita
-- [x] `/admin/traffic` — top paths, distribuição horária
-- [ ] Documentar cookie/sessão Ahoy na política de privacidade _(operacional, pré-prod)_
+- [x] Ahoy gem + `visits` / `ahoy_events` migrations
+- [x] Country via `CF-IPCountry`; IP removed before persisting the visit
+- [x] `/admin/traffic` — top paths, hourly distribution
+- [ ] Document Ahoy cookie/session in the privacy policy _(operational, pre-prod)_
 
-**Aceite:** funis de rotas principais sem expor PII.
+**Acceptance:** main-route funnels without exposing PII.

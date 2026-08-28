@@ -1,22 +1,22 @@
-# Sub-plano 06a — E-mail de wishlist atualizada pós-sorteio
+# Sub-plan 06a — Post-draw wishlist-updated email
 
-**Nº:** 06a  
-**Épico:** [06 — Notificações pós-sorteio](./README.md)  
-**Status:** completo  
-**Prioridade:** P2  
-**Depende de:** [01 — MVP Produto](../01-mvp-product.md)  
+**#:** 06a  
+**Epic:** [06 — Post-draw notifications](./README.md)  
+**Status:** done  
+**Priority:** P2  
+**Depends on:** [01 — Product MVP](../01-mvp-product.md)  
 **Branch:** `feature/post-draw-wishlist-email`
 
-Notificar o **giver** quando o sorteado adiciona itens após o sorteio.
+Notify the **giver** when the drawn person adds items after the draw.
 
 ---
 
-## Tarefas
+## Tasks
 
-- [x] `NotifyWishlistUpdateJob` — dispara em create/destroy de `WishlistItem` se `event.drawn?`
+- [x] `NotifyWishlistUpdateJob` — fires on create/destroy of `WishlistItem` if `event.drawn?`
 - [x] `ParticipantMailer#wishlist_updated(giver, receiver, event)`
-- [x] Debounce 15 min (múltiplos itens → um e-mail) via `Wishlists::NotifyUpdate` + cache
-- [x] i18n mailer pt-BR, en, es
-- [x] Specs: job para giver correto; sem leak entre tokens
+- [x] 15 min debounce (multiple items → one email) via `Wishlists::NotifyUpdate` + cache
+- [x] Mailer i18n pt-BR, en, es
+- [x] Specs: job for the correct giver; no leak between tokens
 
-**Aceite:** giver recebe e-mail com link do convite (wishlist ao vivo).
+**Acceptance:** giver receives email with the invite link (live wishlist).

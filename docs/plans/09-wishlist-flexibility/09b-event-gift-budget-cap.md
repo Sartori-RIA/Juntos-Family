@@ -1,36 +1,36 @@
-# Sub-plano 09b — Teto de presente no evento
+# Sub-plan 09b — Event gift cap
 
-**Nº:** 09b  
-**Épico:** [09 — Wishlist flexível](./README.md)  
-**Status:** completo  
-**Prioridade:** P1  
-**Depende de:** — (paralelo a [09a](./09a-optional-url-store-items.md))  
+**#:** 09b  
+**Epic:** [09 — Flexible wishlist](./README.md)  
+**Status:** done  
+**Priority:** P1  
+**Depends on:** — (parallel to [09a](./09a-optional-url-store-items.md))  
 **Branch:** `feature/wishlist-flexibility`
 
-Organizador define valor máximo sugerido por presente ao criar o evento.
+The organizer sets a suggested maximum value per gift when creating the event.
 
 ---
 
-## Tarefas
+## Tasks
 
 ### Schema & model
 
 - [x] Migration: `events.gift_budget_max` decimal(10,2), null: true
 - [x] `Event` validation: numericality, allow_nil, greater_than_or_equal_to: 0
 
-### UI organizador
+### Organizer UI
 
-- [x] Form evento: campo opcional “Teto por presente (R$)” + hint
-- [x] Show evento: exibir teto se definido
+- [x] Event form: optional “Per-gift cap (R$)” field + hint
+- [x] Event show: display cap if set
 
-### UI convite / wishlist
+### Invite / wishlist UI
 
-- [x] Banner no topo da seção wishlist: “Presentes até R$ X”
-- [x] Por item: indicador se `price_min`/`price_max` ultrapassam teto (`Wishlists::BudgetHint`)
+- [x] Banner at the top of the wishlist section: “Gifts up to R$ X”
+- [x] Per item: indicator if `price_min`/`price_max` exceed the cap (`Wishlists::BudgetHint`)
 
 ### i18n & specs
 
 - [x] Locales `events.gift_budget_*`, `invites.wishlist.budget_*`
-- [x] Model + request specs; request convite com teto visível
+- [x] Model + request specs; invite request with visible cap
 
-**Aceite:** organizador salva evento com teto; participantes veem orientação na wishlist; itens acima do teto permanecem permitidos com aviso visual.
+**Acceptance:** organizer saves an event with a cap; participants see guidance on the wishlist; items above the cap remain allowed with a visual warning.

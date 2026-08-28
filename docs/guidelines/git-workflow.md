@@ -1,17 +1,17 @@
 # Git workflow
 
-Convenções de versionamento para entregas previsíveis e histórico legível.
+Versioning conventions for predictable deliveries and a readable history.
 
 ## Commits
 
-### Formato
+### Format
 
-- **Idioma:** inglês
-- **Estilo:** imperativo, presente (`Add`, `Fix`, `Update` — não `Added`, `Fixes`)
-- **Tamanho:** assunto **≤ 50 caracteres**; corpo opcional só se o *porquê* não couber no assunto
-- **Uma intenção por commit** — não misturar feature unrelated com refactor
+- **Language:** English
+- **Style:** imperative, present tense (`Add`, `Fix`, `Update` — not `Added`, `Fixes`)
+- **Length:** subject **≤ 50 characters**; optional body only if the *why* does not fit in the subject
+- **One intent per commit** — do not mix an unrelated feature with a refactor
 
-### Exemplos
+### Examples
 
 ```
 Add Event model and migrations
@@ -21,7 +21,7 @@ Fix draw exclusion when only two participants
 Update wishlist URL validator for punycode hosts
 ```
 
-### Evitar
+### Avoid
 
 ```
 WIP
@@ -30,79 +30,79 @@ updates
 Implement phase 1 partial (events without participants)
 ```
 
-## Entregas completas — não parciais
+## Complete deliveries — not partial ones
 
-### Princípio
+### Principle
 
-Cada unidade de trabalho deve deixar o sistema em **estado utilizável e coerente**. Não entregar metade de uma fase de plano se a outra metade deixa fluxo quebrado ou feature inacessível.
+Each unit of work should leave the system in a **usable, coherent state**. Do not ship half of a plan phase if the other half leaves a broken flow or an inaccessible feature.
 
-### Definição de "completo"
+### Definition of "done"
 
-Uma fatia está completa quando:
+A slice is complete when:
 
-1. **Escopo fechado** — todos os itens da seção/fase do plano marcados naquele PR/commits estão feitos
-2. **Testes** — lógica nova coberta; suite existente passa
-3. **Sem dead ends** — usuário não cai em tela/rota quebrada ou botão que não funciona
-4. **Migrável** — migrations rodam; rollback considerado quando destrutivo
-5. **Documentação** — ADR/guideline atualizado se a decisão mudou
+1. **Closed scope** — every item in that plan section/phase marked in the PR/commits is finished
+2. **Tests** — new logic is covered; the existing suite passes
+3. **No dead ends** — the user does not land on a broken screen/route or a button that does nothing
+4. **Migratable** — migrations run; rollback is considered when destructive
+5. **Documentation** — ADR/guideline updated if the decision changed
 
-### O que NÃO fazer
+### What NOT to do
 
-| Anti-padrão | Por quê |
-|-------------|---------|
-| PR "Part 1 of wishlist" sem CRUD mínimo | Feature inutilizável; review difícil |
-| Commitar model sem controller/view do fluxo | Estado inconsistente no `main` |
-| Deixar TODO crítico no caminho feliz | Dívida imediata; confunde próximo dev |
-| Pular fase do plano e abrir outra | Plano deixa de ser fonte de verdade |
+| Anti-pattern | Why |
+|--------------|-----|
+| PR "Part 1 of wishlist" without a minimum CRUD | Feature unusable; hard to review |
+| Commit a model without the flow's controller/view | Inconsistent state on `main` |
+| Leave a critical TODO on the happy path | Immediate debt; confuses the next developer |
+| Skip a plan phase and start another | The plan stops being the source of truth |
 
-### Fatias permitidas
+### Allowed slices
 
-Dividir trabalho **só** em fronteiras naturais do plano:
+Split work **only** at natural plan boundaries:
 
-- Ex.: Fase 2 (Eventos) inteira antes de Fase 3 (Participantes)
-- Ex.: Service + specs completos antes de UI que consome o service — **desde que** a UI entre na mesma entrega da fase, não commits depois
+- e.g. all of Phase 2 (Events) before Phase 3 (Participants)
+- e.g. complete service + specs before the UI that consumes the service — **as long as** the UI ships in the same phase delivery, not in later commits
 
-Se uma fase for grande demais, **revisar o plano** e subdividir em subfases explicitamente completas (cada uma com critério de aceite próprio), não em "partes" ad hoc.
+If a phase is too large, **revise the plan** and split it into explicitly complete sub-phases (each with its own acceptance criteria), not ad hoc "parts."
 
-## Branches e PRs
+## Branches and PRs
 
-- Branch descritiva: `feature/event-crud`, `fix/draw-self-assignment`
-- PR alinhado a **uma fase ou subfase completa** do plano ativo
-- Descrição do PR: o que foi entregue + como testar (checklist curto)
+- Descriptive branch: `feature/event-crud`, `fix/draw-self-assignment`
+- PR aligned to **one complete phase or sub-phase** of the active plan
+- PR description: what shipped + how to test (short checklist)
 
-## Relação com planos
+## Relationship to plans
 
-Antes de codificar, identificar a fase em [`docs/plans/`](../plans/) — índice com status em [`docs/plans/README.md`](../plans/README.md). Ao abrir PR:
+Before coding, identify the phase in [`docs/plans/`](../plans/) — status index in [`docs/plans/README.md`](../plans/README.md). When opening a PR:
 
-- Atualizar header `**Status:**` e checkboxes da fase no plano (no mesmo PR)
-- Atualizar a coluna Status em [`docs/plans/README.md`](../plans/README.md)
-- Se escopo mudou, atualizar plano ou ADR **no mesmo ciclo**, não depois
+- Update the `**Status:**` header and the phase checkboxes in the plan (in the same PR)
+- Update the Status column in [`docs/plans/README.md`](../plans/README.md)
+- If scope changed, update the plan or ADR **in the same cycle**, not later
 
-Plano ativo: [02e — Hardening](../plans/02-cancancan-authorization/02e-authorization-hardening.md). Backlog: [99-backlog.md](../plans/99-backlog.md). Próximo: [04a](../plans/04-google-account-linking/04a-google-link-my-account.md).
+Active plan: [02e — Hardening](../plans/02-cancancan-authorization/02e-authorization-hardening.md). Backlog: [99-backlog.md](../plans/99-backlog.md). Next: [04a](../plans/04-google-account-linking/04a-google-link-my-account.md).
 
-### Rastreamento de planos
+### Plan tracking
 
-Convenção adaptada do [uButeco](https://github.com/Sartori-RIA/ubuteco_api/blob/master/docs/plans/README.md):
+Convention adapted from [uButeco](https://github.com/Sartori-RIA/ubuteco_api/blob/master/docs/plans/README.md):
 
-| Status | Quando usar |
+| Status | When to use |
 |--------|-------------|
-| **aguardando** | Não iniciado ou bloqueado (dependência, ADR, validação) |
-| **em progresso** | Código em andamento ou hardening contínuo |
-| **completo** | Escopo do plano entregue e utilizável |
+| **waiting** | Not started or blocked (dependency, ADR, validation) |
+| **in progress** | Code in progress or ongoing hardening |
+| **done** | Plan scope delivered and usable |
 
-**Checkboxes:** `[ ]` aguardando · `[~]` em progresso · `[x]` completo
+**Checkboxes:** `[ ]` waiting · `[~]` in progress · `[x]` done
 
-Novos planos: copiar [`docs/plans/TEMPLATE.md`](../plans/TEMPLATE.md).
+New plans: copy [`docs/plans/TEMPLATE.md`](../plans/TEMPLATE.md).
 
-### Checklist pré-PR
+### Pre-PR checklist
 
-- [ ] `bin/ci` verde (RuboCop, bundler-audit, Brakeman, testes)
-- [ ] Escopo = fase completa do plano
-- [ ] Checkboxes e `Status:` do plano atualizados ([plans/README.md](docs/plans/README.md))
+- [ ] `bin/ci` green (RuboCop, bundler-audit, Brakeman, tests)
+- [ ] Scope = complete plan phase
+- [ ] Plan checkboxes and `Status:` updated ([plans/README.md](docs/plans/README.md))
 
-Ver também [ruby-rails-standards.md](ruby-rails-standards.md).
+See also [ruby-rails-standards.md](ruby-rails-standards.md).
 
-## Referências
+## References
 
-- [Convenções de idioma](language-conventions.md)
+- [Language conventions](language-conventions.md)
 - [AGENTS.md](../../AGENTS.md)

@@ -1,51 +1,51 @@
 # Architecture Decision Records (ADRs)
 
-Registro de decisões arquiteturais e de produto relevantes para o Juntos Family.
+Record of architectural and product decisions relevant to Juntos Family.
 
-## Formato
+## Format
 
-Cada ADR segue a estrutura:
+Each ADR follows this structure:
 
-1. **Status** — Proposto | Aceito | Substituído | Depreciado
-2. **Contexto** — Problema ou oportunidade
-3. **Decisão** — O que foi decidido
-4. **Consequências** — Impactos positivos, negativos e trade-offs
-5. **Referências** — Links para contexto, planos ou ADRs relacionados
+1. **Status** — proposed | accepted | superseded | deprecated
+2. **Context** — Problem or opportunity
+3. **Decision** — What was decided
+4. **Consequences** — Positive and negative impacts and trade-offs
+5. **References** — Links to related context, plans, or ADRs
 
-## Numeração
+## Numbering
 
-- `0001`, `0002`, … — sequencial, zero-padded
-- Título em kebab-case no nome do arquivo
+- `0001`, `0002`, … — sequential, zero-padded
+- Title in kebab-case in the filename
 
-## Índice
+## Index
 
-### Produto & arquitetura
+### Product & architecture
 
-| ADR | Título | Status |
-|-----|--------|--------|
-| [0005](0005-rails-monolith-architecture.md) | Arquitetura Rails monolith | Aceito |
-| [0006](0006-mvp-product-scope.md) | Escopo do MVP de produto | Aceito |
-| [0007](0007-free-during-validation.md) | Gratuito durante fase de validação | Aceito |
-| [0008](0008-wishlist-open-url-policy.md) | Wishlist: qualquer loja + segurança | Aceito |
-| [0009](0009-devise-argon2-authentication.md) | Devise + devise-argon2 | Aceito |
-| [0010](0010-cancancan-authorization.md) | Autorização CanCanCan | Aceito (planejado) |
-| [0011](0011-google-oauth-sign-in.md) | Login com Google (OAuth 2.0) | Aceito |
-| [0012](0012-google-calendar-oauth-tokens.md) | Tokens OAuth Google Calendar (Meet) | Aceito |
-| [0013](0013-admin-analytics-policy.md) | Painel admin e analytics first-party | Aceito |
-| [0014](0014-stripe-freemium-billing.md) | Cobrança Stripe (freemium por eventos) | Aceito |
+| ADR | Title | Status |
+|-----|-------|--------|
+| [0005](0005-rails-monolith-architecture.md) | Rails monolith architecture | accepted |
+| [0006](0006-mvp-product-scope.md) | Product MVP scope | accepted |
+| [0007](0007-free-during-validation.md) | Free during the validation phase | accepted |
+| [0008](0008-wishlist-open-url-policy.md) | Wishlist: any store + security | accepted |
+| [0009](0009-devise-argon2-authentication.md) | Devise + devise-argon2 | accepted |
+| [0010](0010-cancancan-authorization.md) | CanCanCan authorization | accepted (planned) |
+| [0011](0011-google-oauth-sign-in.md) | Google Sign-In (OAuth 2.0) | accepted |
+| [0012](0012-google-calendar-oauth-tokens.md) | Google Calendar OAuth tokens (Meet) | accepted |
+| [0013](0013-admin-analytics-policy.md) | Admin dashboard and first-party analytics | accepted |
+| [0014](0014-stripe-freemium-billing.md) | Stripe billing (event-based freemium) | accepted |
 
-### Monetização (pós-validação)
+### Monetization (post-validation)
 
-| ADR | Título | Status |
-|-----|--------|--------|
-| [0001](0001-affiliate-monetization-strategy.md) | Monetização via afiliados em wishlists | Aceito |
-| [0002](0002-hybrid-revenue-model.md) | Modelo híbrido de receita | Aceito |
-| [0003](0003-wishlist-mvp-scope.md) | Escopo técnico wishlist + afiliados | Aceito |
-| [0004](0004-brazil-marketplace-priority.md) | Prioridade afiliados Brasil | Aceito |
+| ADR | Title | Status |
+|-----|-------|--------|
+| [0001](0001-affiliate-monetization-strategy.md) | Wishlist affiliate monetization | accepted |
+| [0002](0002-hybrid-revenue-model.md) | Hybrid revenue model | accepted |
+| [0003](0003-wishlist-mvp-scope.md) | Wishlist + affiliates technical scope | accepted |
+| [0004](0004-brazil-marketplace-priority.md) | Brazil affiliate priority | accepted |
 
-## Criar um novo ADR
+## Creating a new ADR
 
-1. Copie a estrutura de um ADR existente
-2. Incremente o número
-3. Abra PR ou discuta antes de marcar como **Aceito**
-4. Atualize este índice e [`docs/README.md`](../README.md)
+1. Copy the structure of an existing ADR
+2. Increment the number
+3. Open a PR or discuss before marking as **accepted**
+4. Update this index and [`docs/README.md`](../README.md)

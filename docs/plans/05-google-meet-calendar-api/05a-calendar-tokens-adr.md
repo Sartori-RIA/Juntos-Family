@@ -1,29 +1,29 @@
-# Sub-plano 05a — ADR 0012 e modelo de tokens Calendar
+# Sub-plan 05a — ADR 0012 and Calendar token model
 
-**Nº:** 05a  
-**Épico:** [05 — Meet Calendar API](./README.md)  
-**Status:** completo  
-**Prioridade:** P2  
-**Depende de:** [04 — Vinculação Google](../04-google-account-linking/README.md)  
+**#:** 05a  
+**Epic:** [05 — Meet Calendar API](./README.md)  
+**Status:** done  
+**Priority:** P2  
+**Depends on:** [04 — Google linking](../04-google-account-linking/README.md)  
 **Branch:** `feature/google-meet-calendar`
 
-Decisões de segurança **antes** de persistir refresh tokens.
+Security decisions **before** persisting refresh tokens.
 
 ---
 
-## Tarefas
+## Tasks
 
-- [x] Redigir `docs/adr/0012-google-calendar-oauth-tokens.md`
-- [x] Migration: tokens criptografados + `events.google_calendar_event_id`, `events.meet_auto_created`
-- [x] Atualizar `docs/adr/README.md` e `docs/README.md`
+- [x] Write `docs/adr/0012-google-calendar-oauth-tokens.md`
+- [x] Migration: encrypted tokens + `events.google_calendar_event_id`, `events.meet_auto_created`
+- [x] Update `docs/adr/README.md` and `docs/README.md`
 
-**Aceite:** ADR aceito; schema definido; nenhum token em texto claro.
+**Acceptance:** ADR accepted; schema defined; no tokens in clear text.
 
 ---
 
-## Decisões (rascunho ADR)
+## Decisions (ADR draft)
 
-- Armazenamento: `google_calendar_credentials`
-- Criptografia: `ActiveRecord::Encryption`
-- Escopo: `calendar.events`
-- Revogação ao desvincular Google ou revogar Calendar
+- Storage: `google_calendar_credentials`
+- Encryption: `ActiveRecord::Encryption`
+- Scope: `calendar.events`
+- Revocation when unlinking Google or revoking Calendar

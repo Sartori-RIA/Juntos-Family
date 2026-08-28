@@ -1,6 +1,6 @@
 # Additional Context — Affiliate Wishlist Monetization
 
-> Fonte de contexto do stakeholder. Visão geral do produto: [juntos-project-overview.md](juntos-project-overview.md). Decisões derivadas em [`docs/adr/`](../adr/) e planos em [`docs/plans/`](../plans/).
+> Stakeholder context source. Product overview: [juntos-project-overview.md](juntos-project-overview.md). Derived decisions in [`docs/adr/`](../adr/) and plans in [`docs/plans/`](../plans/).
 
 ---
 

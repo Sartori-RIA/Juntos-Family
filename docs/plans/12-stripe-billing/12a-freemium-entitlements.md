@@ -1,75 +1,75 @@
-# Sub-plano 12a — Entitlements freemium + modelo de dados
+# Sub-plan 12a — Freemium entitlements + data model
 
-**Nº:** 12a  
-**Épico:** [12 — Stripe billing](./README.md)  
-**Status:** em progresso _(fundação anti-abuso na branch 06; Stripe pendente)_  
-**Prioridade:** P2  
-**Depende de:** [01 — MVP Produto](../01-mvp-product.md)  
+**#:** 12a  
+**Epic:** [12 — Stripe billing](./README.md)  
+**Status:** in progress _(anti-abuse foundation on branch 06; Stripe pending)_  
+**Priority:** P2  
+**Depends on:** [01 — Product MVP](../01-mvp-product.md)  
 **Branch:** `feature/stripe-billing`
 
-Fundação de domínio: quantos eventos o usuário pode criar, sem falar ainda com API Stripe.
+Domain foundation: how many events the user can create, without talking to the Stripe API yet.
 
 ---
 
-## Objetivo
+## Goal
 
-Persistir estado de cobrança e expor API de domínio (`Users::EventEntitlement` ou similar) que responde: *pode criar evento?*, *motivo do bloqueio*, *tier atual*.
-
----
-
-## ADR 0014 (pré-requisito)
-
-- [x] [ADR 0014](../../adr/0014-stripe-freemium-billing.md) — modelo 3 grátis + R$ 10/evento + R$ 100/ano; cupons admin; landing pricing; gem Stripe; grandfather
-- [x] `docs/adr/README.md` e `docs/README.md` atualizados
+Persist billing state and expose a domain API (`Users::EventEntitlement` or similar) that answers: *can they create an event?*, *block reason*, *current tier*.
 
 ---
 
-## Modelo de dados (proposta)
+## ADR 0014 (prerequisite)
 
-| Tabela / coluna | Uso |
-|-----------------|-----|
-| `users.events_created_count` | Contador monotônico (incrementa em `Event` after_create) |
-| `users.stripe_customer_id` | ID cliente Stripe (nullable) |
-| `users.billing_subscription_status` | Enum: `none`, `active`, `past_due`, `canceled` (ou tabela `subscriptions`) |
-| `event_creation_credits` _(opcional)_ | Créditos de evento comprados avulso não usados — 1 linha = 1 slot; consumido na criação |
-
-Alternativa: tabela `billing_subscriptions` + `billing_payments` para auditoria — preferível se admin precisar histórico.
+- [x] [ADR 0014](../../adr/0014-stripe-freemium-billing.md) — 3 free + R$ 10/event + R$ 100/year model; admin coupons; landing pricing; Stripe gem; grandfather
+- [x] `docs/adr/README.md` and `docs/README.md` updated
 
 ---
 
-## Serviço de domínio
+## Data model (proposal)
+
+| Table / column | Use |
+|----------------|-----|
+| `users.events_created_count` | Monotonic counter (increments in `Event` after_create) |
+| `users.stripe_customer_id` | Stripe customer ID (nullable) |
+| `users.billing_subscription_status` | Enum: `none`, `active`, `past_due`, `canceled` (or `subscriptions` table) |
+| `event_creation_credits` _(optional)_ | Unused one-off event credits purchased — 1 row = 1 slot; consumed on create |
+
+Alternative: `billing_subscriptions` + `billing_payments` tables for audit — preferable if admin needs history.
+
+---
+
+## Domain service
 
 - [x] `Users::EventEntitlement` (`app/services/users/event_entitlement.rb`)
   - [x] `FREE_EVENT_LIMIT = 3`
   - [x] `can_create_event?` / `at_limit?` / `remaining_slots` / `active_event_count`
   - [ ] `block_reason` → `:subscription_required` | `:payment_required` | nil _(12b)_
   - [ ] `tier` → `:free` | `:subscriber` | `:pay_per_use` _(12d)_
-- [x] Bypass para `user.admin?`
-- [x] `EVENT_LIMIT_DISABLED=1` — desliga limite em dev local (`.env.example`)
-- [ ] Respeitar `BILLING_ENABLED` — paywall Stripe; hoje limite ativo por **eventos ativos** (apagar libera vaga; ver nota abaixo)
-- [x] Integração: validação em `Event`, `Ability`, `EventsController`, banner em `events/index`
+- [x] Bypass for `user.admin?`
+- [x] `EVENT_LIMIT_DISABLED=1` — turns off the limit in local dev (`.env.example`)
+- [ ] Honor `BILLING_ENABLED` — Stripe paywall; today the limit is by **active events** (deleting frees a slot; see note below)
+- [x] Integration: validation on `Event`, `Ability`, `EventsController`, banner on `events/index`
 
-**Nota (MVP produção):** até o Stripe (12d), o limite usa **contagem de eventos ativos** (`user.events.count`) para anti-abuso pós-deploy. Na cobrança, evoluir para contador histórico `events_created_count` conforme ADR 0014.
-
----
-
-## Migração / grandfather
-
-- [ ] Data migration: `events_created_count = user.events.count` para usuários existentes
-- [ ] Usuários com count > 3: **não** bloquear eventos existentes; próxima criação exige pagamento/assinatura
+**Note (production MVP):** until Stripe (12d), the limit uses **active event count** (`user.events.count`) for post-deploy anti-abuse. At billing time, evolve to the historical counter `events_created_count` per ADR 0014.
 
 ---
 
-## Integração com exclusão de conta
+## Migration / grandfather
 
-- [ ] Documentar contrato para [11 — DeleteAccount](../11-account-deletion/11a-deletion-policy-and-service.md): cancelar subscription Stripe antes de destroy (implementação em 12d)
+- [ ] Data migration: `events_created_count = user.events.count` for existing users
+- [ ] Users with count > 3: **do not** block existing events; next creation requires payment/subscription
 
 ---
 
-## Testes
+## Integration with account deletion
 
-- [x] Service specs: limite 3 ativos, apagar libera vaga, `EVENT_LIMIT_DISABLED`, admin bypass
-- [x] Request/ability specs: bloqueio em `new`/`create`, banner na lista
-- [ ] Contador histórico não decrementa, subscriber ilimitado _(12d)_
+- [ ] Document the contract for [11 — DeleteAccount](../11-account-deletion/11a-deletion-policy-and-service.md): cancel Stripe subscription before destroy (implementation in 12d)
 
-**Aceite:** serviço puro testável sem chamadas HTTP Stripe.
+---
+
+## Tests
+
+- [x] Service specs: 3 active limit, delete frees a slot, `EVENT_LIMIT_DISABLED`, admin bypass
+- [x] Request/ability specs: block on `new`/`create`, banner on the list
+- [ ] Historical counter does not decrement, unlimited subscriber _(12d)_
+
+**Acceptance:** pure testable service with no Stripe HTTP calls.

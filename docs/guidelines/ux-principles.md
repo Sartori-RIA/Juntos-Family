@@ -1,63 +1,63 @@
-# Princípios de UX — Juntos
+# UX principles — Juntos
 
-Diretrizes visuais e de interação para toda a plataforma. Complementam [filosofia de produto](product-philosophy.md) e [UX de monetização](monetization-ux.md).
+Visual and interaction guidelines for the whole platform. They complement [product philosophy](product-philosophy.md) and [monetization UX](monetization-ux.md).
 
-## O produto deve transmitir
+## The product should convey
 
-| Qualidade | Na prática |
-|-----------|------------|
-| **Welcoming** | Tom caloroso; onboarding acolhedor, não burocrático |
-| **Emotional** | Celebra conexão e tradição; copy humano, não transactional |
-| **Modern** | Visual atual; tipografia e espaçamento generosos |
-| **Elegant** | Interações suaves; sem elementos desnecessários |
-| **Calm** | Interface quieta; hierarquia clara; poucas decisões por tela |
-| **Easy** | Mobile-first; fluxos curtos; feedback imediato |
+| Quality | In practice |
+|---------|-------------|
+| **Welcoming** | Warm tone; welcoming onboarding, not bureaucratic |
+| **Emotional** | Celebrates connection and tradition; human copy, not transactional |
+| **Modern** | Current look; generous typography and spacing |
+| **Elegant** | Smooth interactions; no unnecessary elements |
+| **Calm** | Quiet interface; clear hierarchy; few decisions per screen |
+| **Easy** | Mobile-first; short flows; immediate feedback |
 
-## O produto deve evitar
+## The product should avoid
 
-- Aparência **corporativa** ( dashboards frios, jargão enterprise )
-- Aparência **infantil** ( ilustrações excessivas, cores berrantes "festa genérica" )
-- **Feature overload** — especialmente no MVP
-- Interfaces **visualmente ruidosas** — badges, banners, gradientes competindo por atenção
+- A **corporate** look (cold dashboards, enterprise jargon)
+- A **childish** look (excessive illustrations, loud "generic party" colors)
+- **Feature overload** — especially in the MVP
+- **Visually noisy** interfaces — badges, banners, and gradients competing for attention
 
-## Mobile-first (não negociável)
+## Mobile-first (non-negotiable)
 
-- Projetar telas primeiro para viewport estreita
-- Touch targets adequados; formulários enxutos
-- Criação de evento completa em poucos minutos no celular
-- Testar fluxos críticos em dispositivo real antes de ship
+- Design screens first for a narrow viewport
+- Adequate touch targets; lean forms
+- Complete event creation in a few minutes on a phone
+- Test critical flows on a real device before shipping
 
-## Posicionamento visual
+## Visual positioning
 
-Inspirar-se em experiências **familiares e sociais modernas**, não em:
+Draw inspiration from **modern family and social** experiences, not from:
 
-- Ferramentas corporativas frias
-- Geradores de Amigo Secreto datados
+- Cold corporate tools
+- Dated Secret Santa generators
 
-### Mensagens de marca (referência)
+### Brand messages (reference)
 
 - "Together, even when apart."
 - "Celebrate with the people who matter."
 
-## Fluxos críticos — padrões
+## Critical flows — patterns
 
-| Fluxo | Meta |
-|-------|------|
-| Criar evento | Mínimo de campos; progresso óbvio |
-| Convidar | Link copiável + email; um toque |
-| RSVP | Confirmação em uma tela |
-| Wishlist | Colar link; opcionais recolhidos |
-| Ver sorteio | Claro para o participante; anonimato preservado |
+| Flow | Goal |
+|------|------|
+| Create event | Minimum fields; obvious progress |
+| Invite | Copyable link + email; one tap |
+| RSVP | Confirmation on one screen |
+| Wishlist | Paste a link; optionals collapsed |
+| View draw | Clear to the participant; anonymity preserved |
 
-## Checklist de review de UI
+## UI review checklist
 
-- [ ] Funciona bem em 375px de largura?
-- [ ] Há mais de uma ação primária competindo na tela?
-- [ ] Copy soa humano ou "SaaS"?
-- [ ] Novo usuário entende o próximo passo sem tutorial?
+- [ ] Does it work well at 375px width?
+- [ ] Is more than one primary action competing on the screen?
+- [ ] Does the copy sound human or "SaaS"?
+- [ ] Can a new user understand the next step without a tutorial?
 
-## Referências
+## References
 
 - [Context — Project Overview](../context/juntos-project-overview.md)
-- [Filosofia de produto](product-philosophy.md)
-- [ADR 0006 — Escopo MVP](../adr/0006-mvp-product-scope.md)
+- [Product philosophy](product-philosophy.md)
+- [ADR 0006 — MVP scope](../adr/0006-mvp-product-scope.md)

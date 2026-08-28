@@ -1,51 +1,51 @@
-# ADR 0001 — Monetização via programa de afiliados em wishlists
+# ADR 0001 — Monetization via affiliate programs on wishlists
 
-**Status:** Aceito (implementação pós-validação)  
-**Data:** 2026-06-08  
-**Autores:** Produto / Engenharia
+**Status:** accepted (implementation post-validation)  
+**Date:** 2026-06-08  
+**Authors:** Product / Engineering
 
-> **Timeline:** Não faz parte do MVP de validação. Ver [ADR 0007 — Gratuito durante validação](0007-free-during-validation.md).
+> **Timeline:** Not part of the validation MVP. See [ADR 0007 — Free during validation](0007-free-during-validation.md).
 
-## Contexto
+## Context
 
-O Juntos precisa de uma fonte de receita sustentável que não dependa exclusivamente de assinaturas ou monetização agressiva. Usuários já adicionam links de produtos em wishlists para facilitar compras de presentes por familiares e amigos — comportamento natural alinhado com o propósito social da plataforma.
+Juntos needs a sustainable revenue source that does not depend exclusively on subscriptions or aggressive monetization. Users already add product links to wishlists to make gift purchases easier for family and friends — natural behavior aligned with the platform's social purpose.
 
-Integrar links de afiliado nesse fluxo existente permite capturar comissões sem transformar o produto em marketplace ou experiência publicitária.
+Integrating affiliate links into that existing flow captures commissions without turning the product into a marketplace or an ad experience.
 
-Ver também: [context/affiliate-wishlist-monetization.md](../context/affiliate-wishlist-monetization.md)
+See also: [context/affiliate-wishlist-monetization.md](../context/affiliate-wishlist-monetization.md)
 
-## Decisão
+## Decision
 
-Adotar **monetização via afiliados em wishlists** como uma das estratégias centrais de receita:
+Adopt **wishlist affiliate monetization** as one of the central revenue strategies:
 
-1. Usuários colam URLs de produtos de marketplaces suportados na wishlist
-2. O sistema detecta o marketplace e transforma a URL em link de afiliado
-3. Participantes compram normalmente; o Juntos recebe comissão sobre compras concluídas
-4. O processo deve ser **transparente mas discreto** — invisível para a maioria dos usuários no fluxo principal
+1. Users paste product URLs from supported marketplaces into the wishlist
+2. The system detects the marketplace and transforms the URL into an affiliate link
+3. Participants buy as usual; Juntos receives a commission on completed purchases
+4. The process must be **transparent but discreet** — invisible to most users on the main flow
 
-## Consequências
+## Consequences
 
-### Positivas
+### Positive
 
-- Receita escala com uso orgânico da plataforma (especialmente em datas comemorativas)
-- Reduz pressão sobre pricing de assinatura
-- Mantém tier gratuito atrativo
-- Alinha monetização com comportamento real do usuário
+- Revenue scales with organic platform use (especially on holidays)
+- Reduces pressure on subscription pricing
+- Keeps the free tier attractive
+- Aligns monetization with real user behavior
 
-### Negativas / Riscos
+### Negative / risks
 
-- Dependência de programas de afiliados de terceiros (termos, taxas, disponibilidade)
-- Necessidade de conformidade legal e transparência (LGPD, disclosure)
-- Risco de percepção negativa se implementação parecer "venda disfarçada"
+- Dependence on third-party affiliate programs (terms, rates, availability)
+- Need for legal compliance and transparency (LGPD (Brazilian data-protection law), disclosure)
+- Risk of negative perception if the implementation feels like a "hidden sale"
 
-### Trade-offs aceitos
+### Accepted trade-offs
 
-- **Não** construir integrações profundas de ecommerce no MVP — apenas detecção de domínio + injeção de parâmetros de afiliado
-- **Não** exibir banners, pop-ups ou CTAs comerciais agressivos
-- Preview de produto (imagem, preço) fica **fora** do escopo MVP
+- **Do not** build deep ecommerce integrations in the MVP — only domain detection + affiliate parameter injection
+- **Do not** show banners, pop-ups, or aggressive commercial CTAs
+- Product preview (image, price) is **out** of MVP scope
 
-## Referências
+## References
 
-- [ADR 0003 — Escopo MVP](0003-wishlist-mvp-scope.md)
-- [Guideline — UX de monetização](../guidelines/monetization-ux.md)
-- [Plano — MVP Wishlist](../plans/08-wishlist-affiliate-mvp.md)
+- [ADR 0003 — MVP scope](0003-wishlist-mvp-scope.md)
+- [Guideline — Monetization UX](../guidelines/monetization-ux.md)
+- [Plan — Wishlist MVP](../plans/08-wishlist-affiliate-mvp.md)

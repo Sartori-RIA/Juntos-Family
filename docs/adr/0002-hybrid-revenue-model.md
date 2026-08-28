@@ -1,49 +1,49 @@
-# ADR 0002 — Modelo híbrido de receita (afiliados + premium)
+# ADR 0002 — Hybrid revenue model (affiliates + premium)
 
-**Status:** Aceito (implementação pós-validação)  
-**Data:** 2026-06-08  
-**Autores:** Produto
+**Status:** accepted (implementation post-validation)  
+**Date:** 2026-06-08  
+**Authors:** Product
 
-> **Timeline:** Freemium e premium entram após validação do produto. Ver [ADR 0007](0007-free-during-validation.md).
+> **Timeline:** Freemium and premium start after product validation. See [ADR 0007](0007-free-during-validation.md).
 
-## Contexto
+## Context
 
-Assinaturas puras criam barreira de entrada e pressionam usuários casuais. Afiliados sozinhos podem não cobrir custos de power users que consomem mais recursos. Um modelo híbrido equilibra acessibilidade e sustentabilidade.
+Pure subscriptions create an entry barrier and pressure casual users. Affiliates alone may not cover costs of power users who consume more resources. A hybrid model balances accessibility and sustainability.
 
-## Decisão
+## Decision
 
-Adotar **modelo híbrido de receita** com duas fontes complementares:
+Adopt a **hybrid revenue model** with two complementary sources:
 
-| Fonte | Público-alvo | Papel |
-|-------|--------------|-------|
-| Comissões de afiliados | Base gratuita / usuários casuais | Sustenta tier free; escala com engajamento |
-| Assinatura premium (opcional) | Power users / organizadores frequentes | Recursos avançados de eventos e personalização |
+| Source | Audience | Role |
+|--------|----------|------|
+| Affiliate commissions | Free base / casual users | Sustains the free tier; scales with engagement |
+| Optional premium subscription | Power users / frequent organizers | Advanced event features and customization |
 
-### Premium — escopo inicial (referência, não MVP imediato)
+### Premium — initial scope (reference, not immediate MVP)
 
-- Customização avançada de eventos
-- Múltiplos eventos simultâneos
-- Temas premium
-- Exclusões avançadas
-- Memórias / álbuns históricos
-- Branding de eventos
+- Advanced event customization
+- Multiple simultaneous events
+- Premium themes
+- Advanced exclusions
+- Historical memories / albums
+- Event branding
 
-Afiliados **não substituem** premium; cada fonte serve perfis diferentes de usuário.
+Affiliates **do not replace** premium; each source serves a different user profile.
 
-## Consequências
+## Consequences
 
-### Positivas
+### Positive
 
-- Free tier permanece viável economicamente
-- Premium captura valor de quem precisa de mais controle
-- Diversificação reduz risco de dependência de uma única fonte
+- Free tier remains economically viable
+- Premium captures value from those who need more control
+- Diversification reduces dependence on a single source
 
-### Negativas
+### Negative
 
-- Dois sistemas de billing/monetização para operar ao longo do tempo
-- Necessidade de comunicar claramente o que é free vs premium sem confundir com afiliados
+- Two billing/monetization systems to operate over time
+- Need to communicate clearly what is free vs premium without confusing it with affiliates
 
-## Referências
+## References
 
-- [ADR 0001 — Estratégia de afiliados](0001-affiliate-monetization-strategy.md)
+- [ADR 0001 — Affiliate strategy](0001-affiliate-monetization-strategy.md)
 - [context/affiliate-wishlist-monetization.md](../context/affiliate-wishlist-monetization.md)

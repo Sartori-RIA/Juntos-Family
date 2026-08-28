@@ -1,86 +1,86 @@
-# Sub-plano 12e — Seção de planos na landing
+# Sub-plan 12e — Plans section on the landing
 
-**Nº:** 12e  
-**Épico:** [12 — Stripe billing](./README.md)  
-**Status:** aguardando  
-**Prioridade:** P2  
-**Depende de:** [12a](./12a-freemium-entitlements.md) _(preços definidos)_  
+**#:** 12e  
+**Epic:** [12 — Stripe billing](./README.md)  
+**Status:** waiting  
+**Priority:** P2  
+**Depends on:** [12a](./12a-freemium-entitlements.md) _(prices defined)_  
 **Branch:** `feature/stripe-billing`
 
-Exibir os três tiers na landing pública — transparência antes do cadastro, alinhado a [03 — Landing](../03-landing-google-meet.md) e [monetization-ux.md](../../guidelines/monetization-ux.md).
+Show the three tiers on the public landing — transparency before sign-up, aligned with [03 — Landing](../03-landing-google-meet.md) and [monetization-ux.md](../../guidelines/monetization-ux.md).
 
 ---
 
-## Objetivo
+## Goal
 
-Visitante entende **grátis (3 eventos)**, **R$ 10/evento** e **R$ 100/ano ilimitado** sem jargão de SaaS agressivo; CTAs levam ao cadastro (billing só após limite ou escolha explícita em Minha conta).
+The visitor understands **free (3 events)**, **R$ 10/event**, and **R$ 100/year unlimited** without aggressive SaaS jargon; CTAs lead to sign-up (billing only after the limit or an explicit choice in My account).
 
 ---
 
-## Posicionamento na página
+## Placement on the page
 
-Inserir entre highlights e FAQ (ou após `steps` — validar no PR):
+Insert between highlights and FAQ (or after `steps` — validate in the PR):
 
 ```
 hero → problem → steps → audiences → highlights → pricing → faq → cta
 ```
 
-Arquivo: `app/views/landing/_pricing.html.erb` + `<%= render "landing/pricing" %>` em `show.html.erb`.
+File: `app/views/landing/_pricing.html.erb` + `<%= render "landing/pricing" %>` in `show.html.erb`.
 
 ---
 
-## Conteúdo (3 colunas mobile-first)
+## Content (3 columns, mobile-first)
 
-| Coluna | Destaques copy |
-|--------|----------------|
-| **Grátis** | 3 eventos; sorteio, wishlist, convites; sem cartão |
-| **Por evento** | R$ 10 avulso; pague só quando precisar do 4º+ |
-| **Anual** | R$ 100/ano; eventos ilimitados; “ideal para quem organiza várias vezes no ano” |
+| Column | Copy highlights |
+|--------|-----------------|
+| **Free** | 3 events; draw, wishlist, invites; no card |
+| **Per event** | R$ 10 one-off; pay only when you need the 4th+ |
+| **Annual** | R$ 100/year; unlimited events; “ideal for anyone who organizes several times a year” |
 
-- Badge opcional no anual: “Melhor custo-benefício” (10+ eventos/ano)
-- Lista curta de **o que é igual** nos três (não lista features “premium” inexistentes)
-- Tom: informativo, não countdown/urgência falsa
+- Optional badge on annual: “Best value” (10+ events/year)
+- Short list of **what is the same** across the three (do not list nonexistent “premium” features)
+- Tone: informative, no countdown/fake urgency
 
 ---
 
 ## CTAs
 
-| Estado visitante | Botão principal por coluna |
-|------------------|----------------------------|
-| Anônimo | “Começar grátis” → `new_user_registration_path` |
-| Anônimo (anual/avulso) | “Criar conta” — explicar que pagamento é após cadastro / no limite |
-| Logado | Não renderizar seção na landing (`/` redireciona para eventos) — ou link “Ver meu plano” → Minha conta |
+| Visitor state | Primary button per column |
+|---------------|---------------------------|
+| Anonymous | “Start free” → `new_user_registration_path` |
+| Anonymous (annual/one-off) | “Create account” — explain that payment is after sign-up / at the limit |
+| Signed in | Do not render the section on the landing (`/` redirects to events) — or “See my plan” link → My account |
 
-**Nota:** Checkout Stripe **não** na landing anônima na v1 — evita sessão órfã; usuário cadastra primeiro.
+**Note:** Stripe Checkout **not** on the anonymous landing in v1 — avoids an orphan session; the user signs up first.
 
 ---
 
-## Visibilidade
+## Visibility
 
-- [ ] Seção visível apenas quando `BILLING_ENABLED=1` **ou** `ENV["SHOW_PRICING_ON_LANDING"]=1` (permite preview em validação sem cobrar)
-- [ ] Com billing desligado: seção oculta ou copy “Tudo gratuito por enquanto” — decidir no ADR 0014
+- [ ] Section visible only when `BILLING_ENABLED=1` **or** `ENV["SHOW_PRICING_ON_LANDING"]=1` (allows preview during validation without charging)
+- [ ] With billing off: section hidden or copy “Everything is free for now” — decide in ADR 0014
 
 ---
 
 ## i18n
 
-- [ ] `config/locales/views/landing/{pt-BR,en,es}.yml` — chaves `landing.pricing.*`
-- [ ] Valores monetários via helper (`number_to_currency`) com locale BRL
+- [ ] `config/locales/views/landing/{pt-BR,en,es}.yml` — keys `landing.pricing.*`
+- [ ] Monetary values via helper (`number_to_currency`) with BRL locale
 
 ---
 
-## SEO / acessibilidade
+## SEO / accessibility
 
-- [ ] Âncora `#planos` no header/footer da landing (“Planos e preços”)
-- [ ] Opcional: `GET /pricing` → mesma partial ou redirect `/#planos` (canonical único)
-- [ ] Tabela/cards com headings semânticos (`h2` seção, `h3` por plano)
+- [ ] Anchor `#planos` in the landing header/footer (“Plans and pricing”)
+- [ ] Optional: `GET /pricing` → same partial or redirect `/#planos` (single canonical)
+- [ ] Table/cards with semantic headings (`h2` section, `h3` per plan)
 
 ---
 
-## Testes
+## Tests
 
-- [ ] Request spec: landing inclui seção quando flag ativa
-- [ ] Request spec: seção ausente quando billing desligado e sem preview flag
-- [ ] Helper spec: formatação preços
+- [ ] Request spec: landing includes the section when the flag is on
+- [ ] Request spec: section absent when billing is off and no preview flag
+- [ ] Helper spec: price formatting
 
-**Aceite:** visitante mobile vê três opções claras; CTA grátis converte; copy pt-BR/en/es consistente com paywall ([12b](./12b-event-creation-paywall.md)).
+**Acceptance:** mobile visitor sees three clear options; free CTA converts; pt-BR/en/es copy consistent with the paywall ([12b](./12b-event-creation-paywall.md)).

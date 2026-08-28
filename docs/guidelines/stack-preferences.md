@@ -1,87 +1,87 @@
-# Preferências de stack
+# Stack preferences
 
-Decisões de bibliotecas e padrões adotados no Juntos Family.
+Library and pattern decisions adopted in Juntos Family.
 
-## Autenticação — Devise + devise-argon2
+## Authentication — Devise + devise-argon2
 
 - **Gems:** `devise`, `devise-argon2` (~> 2.0)
-- **Padrão:** igual ao Ubuteco
-- Módulos: `database_authenticatable`, `registerable`, `recoverable`, `rememberable`, `validatable`, `:argon2`
-- Pepper opcional: `ENV["ARGON2_SECRET_KEY"]`
-- Rotas: `devise_for :users`
-- Views: `app/views/devise/` (customizadas)
-- I18n: `config/locales/views/devise/` (UI customizada; mensagens padrão via `devise-i18n`)
+- **Pattern:** same as Ubuteco
+- Modules: `database_authenticatable`, `registerable`, `recoverable`, `rememberable`, `validatable`, `:argon2`
+- Optional pepper: `ENV["ARGON2_SECRET_KEY"]`
+- Routes: `devise_for :users`
+- Views: `app/views/devise/` (customized)
+- I18n: `config/locales/views/devise/` (custom UI; default messages via `devise-i18n`)
 
-Ver [ADR 0009](../adr/0009-devise-argon2-authentication.md).
+See [ADR 0009](../adr/0009-devise-argon2-authentication.md).
 
-## Testes — RSpec
+## Tests — RSpec
 
 - **Gems:** `rspec-rails`, `factory_bot_rails`, `shoulda-matchers`, `simplecov`, `fuubar`
-- Specs em `spec/` (models, requests, services, jobs, mailers, helpers)
-- Factories em `spec/factories/`; fixtures legadas em `spec/fixtures/`
-- Cobertura mínima: **80%** linhas (`spec/simplecov_setup.rb`)
-- Comando: `bundle exec rspec` (formatter Fuubar)
-- Relatório: `coverage/index.html` após a suíte
+- Specs in `spec/` (models, requests, services, jobs, mailers, helpers)
+- Factories in `spec/factories/`; legacy fixtures in `spec/fixtures/`
+- Minimum coverage: **80%** of lines (`spec/simplecov_setup.rb`)
+- Command: `bundle exec rspec` (Fuubar formatter)
+- Report: `coverage/index.html` after the suite
 
-## I18n — arquivos por domínio e locale
+## I18n — files by domain and locale
 
-- **Gems:** `rails-i18n` (datas, números, erros AR), `devise-i18n` (mensagens Devise)
-- Copy customizado do app: `config/locales/` por domínio (ver abaixo)
+- **Gems:** `rails-i18n` (dates, numbers, AR errors), `devise-i18n` (Devise messages)
+- App-specific copy: `config/locales/` by domain (see below)
 
-Ver [i18n-structure.md](i18n-structure.md).
+See [i18n-structure.md](i18n-structure.md).
 
 ## Uploads — Active Storage
 
-- Capas de evento e demais arquivos via **Active Storage**
-- Capa de evento: JPEG/PNG/WebP, máx. 5 MB, até 4096 px — validação server-side (`Events::CoverAttachmentValidator`) antes do save
-- **Produção:** `ACTIVE_STORAGE_SERVICE=amazon` + `AWS_*` (S3); dev/local usa disco em `storage/`
+- Event covers and other files via **Active Storage**
+- Event cover: JPEG/PNG/WebP, max 5 MB, up to 4096 px — server-side validation (`Events::CoverAttachmentValidator`) before save
+- **Production:** `ACTIVE_STORAGE_SERVICE=amazon` + `AWS_*` (S3); dev/local uses disk under `storage/`
 
-## Formulários — Simple Form
+## Forms — Simple Form
 
 - **Gem:** `simple_form`
-- Config: `config/initializers/simple_form.rb` (`SimpleFormJuntos` — classes Tailwind)
-- Preferir `simple_form_for` / `simple_form_with` em views
+- Config: `config/initializers/simple_form.rb` (`SimpleFormJuntos` — Tailwind classes)
+- Prefer `simple_form_for` / `simple_form_with` in views
 - I18n: `config/locales/simple_form.{pt-BR,en,es}.yml`
 
-## Ícones — Font Awesome 6 Free
+## Icons — Font Awesome 6 Free
 
-- Assets self-hosted: `app/assets/vendor/fontawesome/` (Propshaft: `fontawesome/css/*.min.css`, `fontawesome/webfonts/`)
+- Self-hosted assets: `app/assets/vendor/fontawesome/` (Propshaft: `fontawesome/css/*.min.css`, `fontawesome/webfonts/`)
 - Helper: `IconHelper#fa_icon`, `#icon_with_label`
-- Layout: carregar **depois** do Tailwind — `fontawesome/css/fontawesome.min` + `fontawesome/css/solid.min` (+ `brands.min` para redes sociais)
-- Bundle mínimo: **solid** + **brands**; não usar `all.min.css` (conflita com utilitários Tailwind como `.sr-only`)
+- Layout: load **after** Tailwind — `fontawesome/css/fontawesome.min` + `fontawesome/css/solid.min` (+ `brands.min` for social networks)
+- Minimum bundle: **solid** + **brands**; do not use `all.min.css` (conflicts with Tailwind utilities such as `.sr-only`)
 
-## Autorização — CanCanCan
+## Authorization — CanCanCan
 
 - **Gem:** `cancancan` — `app/models/ability.rb`
-- Organizer: CRUD em eventos próprios e recursos aninhados
-- Guest: convite via token (`Ability.new(user, participant:)` — guest + user quando logado)
-- Invitee logado: `/my/invites`, vínculo por e-mail — [plano](../plans/02-cancancan-authorization/README.md), [ADR 0010](../adr/0010-cancancan-authorization.md)
+- Organizer: CRUD on own events and nested resources
+- Guest: invite via token (`Ability.new(user, participant:)` — guest + user when signed in)
+- Signed-in invitee: `/my/invites`, link by email — [plan](../plans/02-cancancan-authorization/README.md), [ADR 0010](../adr/0010-cancancan-authorization.md)
 
-## Login social — Google OAuth
+## Social login — Google OAuth
 
 - **Gems:** `omniauth-google-oauth2`, `omniauth-rails_csrf_protection`
-- Identidades: `user_identities` (provider `google_oauth2`)
+- Identities: `user_identities` (provider `google_oauth2`)
 - ENV: `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`
 - Callback: `/users/auth/google_oauth2/callback`
-- Escopos Fase 2: `email`, `profile` — sem Calendar
+- Phase 2 scopes: `email`, `profile` — no Calendar
 
-Ver [ADR 0011](../adr/0011-google-oauth-sign-in.md), [plano landing](../plans/03-landing-google-meet.md).
+See [ADR 0011](../adr/0011-google-oauth-sign-in.md), [landing plan](../plans/03-landing-google-meet.md).
 
 ## Rate limiting — Rack::Attack
 
 - **Gem:** `rack-attack` — `config/initializers/rack_attack.rb`
-- Throttles: login, cadastro, reset de senha, convites, wishlist
-- Desligado em `test`; cache via `Rails.cache` (Solid Cache em produção)
+- Throttles: login, sign-up, password reset, invites, wishlist
+- Off in `test`; cache via `Rails.cache` (Solid Cache in production)
 
 ## Error monitoring — Sentry
 
 - **Gems:** `sentry-ruby`, `sentry-rails` — `config/initializers/sentry.rb`
-- Ativo só em **production** com `SENTRY_DSN` (secret Kamal)
-- Performance tracing opcional: `SENTRY_TRACES_SAMPLE_RATE` (padrão `0`)
-- Release opcional: `SENTRY_RELEASE` (ex.: git SHA no deploy)
-- Contexto de usuário: `id` apenas (sem PII); params filtrados via `filter_parameters`
+- Active only in **production** with `SENTRY_DSN` (Kamal secret)
+- Optional performance tracing: `SENTRY_TRACES_SAMPLE_RATE` (default `0`)
+- Optional release: `SENTRY_RELEASE` (e.g. git SHA at deploy)
+- User context: `id` only (no PII); params filtered via `filter_parameters`
 
-## Referências
+## References
 
 - [ruby-rails-standards.md](ruby-rails-standards.md)
 - [AGENTS.md](../../AGENTS.md)

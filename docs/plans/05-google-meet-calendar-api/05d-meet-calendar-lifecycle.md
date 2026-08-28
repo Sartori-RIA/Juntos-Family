@@ -1,22 +1,22 @@
-# Sub-plano 05d — Ciclo de vida Meet no Calendar
+# Sub-plan 05d — Meet lifecycle on Calendar
 
-**Nº:** 05d  
-**Épico:** [05 — Meet Calendar API](./README.md)  
-**Status:** completo  
-**Prioridade:** P2  
-**Depende de:** [05c — Criar Meet](./05c-meet-create-on-event.md)  
+**#:** 05d  
+**Epic:** [05 — Meet Calendar API](./README.md)  
+**Status:** done  
+**Priority:** P2  
+**Depends on:** [05c — Create Meet](./05c-meet-create-on-event.md)  
 **Branch:** `feature/google-meet-calendar`
 
-Update/delete Calendar + polish mailers.
+Calendar update/delete + mailer polish.
 
 ---
 
-## Tarefas
+## Tasks
 
-- [x] `GoogleCalendar::UpdateEvent` — mudança de `event_on`
-- [x] `GoogleCalendar::DeleteEvent` — destroy / desmarcar remoto
-- [x] UI: badge “Link criado pelo Google” vs manual
-- [x] Mailers / convites: copy “sala criada automaticamente” (i18n)
-- [x] Specs: update data, destroy, mailer com URL gerada
+- [x] `GoogleCalendar::UpdateEvent` — `event_on` change
+- [x] `GoogleCalendar::DeleteEvent` — destroy / unmark remote
+- [x] UI: “Link created by Google” vs manual badge
+- [x] Mailers / invites: “room created automatically” copy (i18n)
+- [x] Specs: date update, destroy, mailer with generated URL
 
-**Aceite:** sem eventos órfãos no Google; fallback manual intacto.
+**Acceptance:** no orphan events on Google; manual fallback intact.

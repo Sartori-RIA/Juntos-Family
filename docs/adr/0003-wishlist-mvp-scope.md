@@ -1,62 +1,62 @@
-# ADR 0003 — Escopo do MVP de wishlist com afiliados
+# ADR 0003 — Wishlist MVP scope with affiliates
 
-**Status:** Aceito  
-**Data:** 2026-06-08  
-**Autores:** Produto / Engenharia
+**Status:** accepted  
+**Date:** 2026-06-08  
+**Authors:** Product / Engineering
 
-## Contexto
+## Context
 
-Precisamos entregar valor rápido (wishlist funcional + monetização via afiliado) sem over-engineering. Integrações complexas de ecommerce, scraping ou APIs de catálogo atrasam o lançamento sem provar hipótese de receita.
+We need to deliver value quickly (working wishlist + affiliate monetization) without over-engineering. Complex ecommerce integrations, scraping, or catalog APIs delay launch without proving the revenue hypothesis.
 
-## Decisão
+## Decision
 
 ### In scope — MVP
 
-**Usuário pode:**
+**User can:**
 
-- Adicionar itens à wishlist
-- Colar URL externa de produto
-- Opcionalmente definir faixa de preço
-- Opcionalmente adicionar notas
+- Add items to the wishlist
+- Paste an external product URL
+- Optionally set a price range
+- Optionally add notes
 
-**Sistema deve:**
+**System must:**
 
-- Detectar domínio do marketplace
-- Gerar URL de afiliado (injeção de parâmetros)
-- Normalizar e persistir URL de afiliado
-- Renderizar link na wishlist (sem preview rico no MVP)
+- Detect the marketplace domain
+- Generate an affiliate URL (parameter injection)
+- Normalize and persist the affiliate URL
+- Render the link on the wishlist (no rich preview in the MVP)
 
 ### Out of scope — MVP
 
-- Product preview cards (imagem, título, preço estimado)
-- Gift suggestions / curadoria por interesses
-- Categorias, prioridades, "most wanted"
-- Integrações profundas com APIs de marketplace
-- Scraping de metadados de produto
-- Checkout ou carrinho dentro do Juntos
+- Product preview cards (image, title, estimated price)
+- Gift suggestions / curation by interests
+- Categories, priorities, "most wanted"
+- Deep integrations with marketplace APIs
+- Scraping of product metadata
+- Checkout or cart inside Juntos
 
-## Consequências
+## Consequences
 
-### Positivas
+### Positive
 
-- Time-to-market curto
-- Superfície de ataque reduzida (segurança, compliance)
-- Validação de receita antes de investir em previews e sugestões
+- Short time-to-market
+- Reduced attack surface (security, compliance)
+- Revenue validation before investing in previews and suggestions
 
-### Negativas
+### Negative
 
-- UX menos rica até fase 2 (links "crus" vs cards visuais)
-- Menor conversão potencial sem preview de preço/imagem
+- Less rich UX until phase 2 (raw links vs visual cards)
+- Lower potential conversion without price/image preview
 
-## Critérios de saída do MVP
+## MVP exit criteria
 
-- [ ] Usuário adiciona item com URL de loja válida (qualquer domínio seguro)
-- [ ] URL armazenada é versão afiliada quando marketplace suportado; senão, original normalizada
-- [ ] Visitante da wishlist abre link e completa fluxo de compra no marketplace
-- [ ] Aviso de transparência visível conforme guideline
-- [ ] URLs maliciosas ou inválidas rejeitadas ([guidelines/wishlist-url-security.md](../guidelines/wishlist-url-security.md))
+- [ ] User adds an item with a valid store URL (any safe domain)
+- [ ] Stored URL is the affiliate version when the marketplace is supported; otherwise the normalized original
+- [ ] Wishlist visitor opens the link and completes the purchase flow on the marketplace
+- [ ] Transparency notice visible per guideline
+- [ ] Malicious or invalid URLs rejected ([guidelines/wishlist-url-security.md](../guidelines/wishlist-url-security.md))
 
-## Referências
+## References
 
-- [ADR 0008 — URLs abertas](0008-wishlist-open-url-policy.md)
-- [Plano — MVP](../plans/08-wishlist-affiliate-mvp.md)
+- [ADR 0008 — Open URLs](0008-wishlist-open-url-policy.md)
+- [Plan — MVP](../plans/08-wishlist-affiliate-mvp.md)

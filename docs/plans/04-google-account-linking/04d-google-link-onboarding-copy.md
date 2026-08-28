@@ -1,17 +1,17 @@
-# Sub-plano 04d — Copy de prevenção no cadastro/login
+# Sub-plan 04d — Prevention copy on sign-up/login
 
-**Nº:** 04d  
-**Épico:** [04 — Vinculação Google](./README.md)  
-**Status:** completo  
-**Prioridade:** P3  
-**Depende de:** [04a](./04a-google-link-my-account.md)  
+**#:** 04d  
+**Epic:** [04 — Google linking](./README.md)  
+**Status:** done  
+**Priority:** P3  
+**Depends on:** [04a](./04a-google-link-my-account.md)  
 **Branch:** `feature/google-account-linking`
 
 ---
 
-## Tarefas
+## Tasks
 
-- [x] Nota em `devise/registrations/new` e `devise/sessions/new` (quando OAuth habilitado)
-- [x] Log info em `:link_required` / falhas de link — sem PII (só `user_id`, `error_key`)
+- [x] Note on `devise/registrations/new` and `devise/sessions/new` (when OAuth is enabled)
+- [x] Info log on `:link_required` / link failures — no PII (only `user_id`, `error_key`)
 
-**Aceite:** copy orienta “use o **mesmo e-mail**” entre senha e Google.
+**Acceptance:** copy guides “use the **same email**” between password and Google.

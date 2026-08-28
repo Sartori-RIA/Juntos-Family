@@ -1,22 +1,22 @@
-# Sub-plano 02e — Hardening de autorização (Fase E)
+# Sub-plan 02e — Authorization hardening (Phase E)
 
-**Nº:** 02e  
-**Épico:** [02 — CanCanCan](./README.md)  
-**Status:** completo  
-**Prioridade:** P1  
-**Depende de:** Fases A–D do [02](./README.md) _(em `main`)_  
-**Branch:** `feature/cancancan-authorization` _(contínuo)_
+**#:** 02e  
+**Epic:** [02 — CanCanCan](./README.md)  
+**Status:** done  
+**Priority:** P1  
+**Depends on:** Phases A–D of [02](./README.md) _(on `main`)_  
+**Branch:** `feature/cancancan-authorization` _(ongoing)_
 
-Defesa em profundidade: views, specs IDOR, review em cada PR.
+Defense in depth: views, IDOR specs, review on every PR.
 
 ---
 
-## Tarefas
+## Tasks
 
-- [x] `can?` / `cannot?` nas views de evento e convite
-- [x] Specs: convidado A não acessa token B (wishlist IDOR)
-- [x] Specs: user B não edita evento de user A
-- [x] Checklist IDOR em PRs que tocam controllers — [`authorization-idor-checklist.md`](../../guidelines/authorization-idor-checklist.md)
-- [x] Brakeman sem novos alertas em rotas de autorização (warning pré-existente em `ApplicationController`)
+- [x] `can?` / `cannot?` in event and invite views
+- [x] Specs: guest A cannot access token B (wishlist IDOR)
+- [x] Specs: user B cannot edit user A's event
+- [x] IDOR checklist on PRs that touch controllers — [`authorization-idor-checklist.md`](../../guidelines/authorization-idor-checklist.md)
+- [x] Brakeman with no new alerts on authorization routes (pre-existing warning in `ApplicationController`)
 
-**Aceite:** nenhum botão de ação sem permissão; cobertura request nos fluxos críticos.
+**Acceptance:** no action button without permission; request coverage on critical flows.

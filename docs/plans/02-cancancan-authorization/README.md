@@ -1,82 +1,82 @@
-# Plano 02 — Autorização com CanCanCan
+# Plan 02 — Authorization with CanCanCan
 
-**Nº:** 02  
-**Arquivo:** `02-cancancan-authorization/README.md`  
-**Status:** completo  
-**Prioridade:** P1  
-**Depende de:** [01 — MVP Produto](../01-mvp-product.md)  
-**Branch:** `feature/cancancan-authorization` _(Fases A–D em `main`; Fase E completa)_
+**#:** 02  
+**File:** `02-cancancan-authorization/README.md`  
+**Status:** done  
+**Priority:** P1  
+**Depends on:** [01 — Product MVP](../01-mvp-product.md)  
+**Branch:** `feature/cancancan-authorization` _(Phases A–D on `main`; Phase E complete)_
 
-Plano para substituir checagens manuais (`current_user.events`) por **CanCanCan**, garantindo que convidados e participantes vejam apenas o que lhes cabe.
+Plan to replace manual checks (`current_user.events`) with **CanCanCan**, ensuring guests and participants see only what they should.
 
-> **Progresso:** Fases A–E entregues (Organizer + Guest + Invitee logado + hardening).  
-> **Referência:** [ADR 0010](../../adr/0010-cancancan-authorization.md)
-
----
-
-## Problema hoje
-
-| Fluxo | Auth atual | Risco |
-|-------|------------|-------|
-| Organizador (`User`) | `current_user.events.find` | OK para CRUD de evento |
-| Convidado (`/invites/:token`) | Só token na URL | OK para RSVP/wishlist própria |
-| Usuário logado convidado | **Não modelado** | Pode criar eventos, não vê convites ligados ao email |
-| Pós-sorteio | Token + assignment | Participante vê só o sorteado — OK |
-| API futura / URLs adivinhadas | Sem policy central | Risco de IDOR se rotas crescerem |
-
-Hoje a segurança de convidados depende de **rotas públicas com token** e de o organizador usar apenas `/events`. Não há papel explícito de “participante logado”.
+> **Progress:** Phases A–E delivered (Organizer + Guest + signed-in Invitee + hardening).  
+> **Reference:** [ADR 0010](../../adr/0010-cancancan-authorization.md)
 
 ---
 
-## Papéis (abilities)
+## Problem today
+
+| Flow | Current auth | Risk |
+|------|--------------|------|
+| Organizer (`User`) | `current_user.events.find` | OK for event CRUD |
+| Guest (`/invites/:token`) | Token only in the URL | OK for own RSVP/wishlist |
+| Signed-in invited user | **Not modeled** | Can create events, does not see invites linked to the email |
+| Post-draw | Token + assignment | Participant sees only the drawn person — OK |
+| Future API / guessed URLs | No central policy | IDOR risk if routes grow |
+
+Today guest security depends on **public token routes** and on the organizer using only `/events`. There is no explicit “signed-in participant” role.
+
+---
+
+## Roles (abilities)
 
 ```
 ┌─────────────┐     owns      ┌───────┐     has many    ┌─────────────┐
 │   Guest     │── token ─────▶│ Event │◀── organizes ──│ Organizer   │
-│ (sem login) │               │       │                 │ (User)      │
+│ (no login)  │               │       │                 │ (User)      │
 └─────────────┘               └───┬───┘                 └─────────────┘
                                   │
                             ┌─────▼─────┐
                             │Participant│
                             └───────────┘
                                   ▲
-                                  │ email match (futuro)
+                                  │ email match (future)
                             ┌─────┴─────┐
                             │  Invitee  │
                             │ (User)    │
                             └───────────┘
 ```
 
-| Papel | Identificação | Escopo |
-|-------|---------------|--------|
-| **Guest** | `invite_token` em params | Próprio RSVP, wishlist, assignment |
-| **Invitee** | `User` + `Participant.user_id` ou email | Igual guest + dashboard “meus convites” |
-| **Organizer** | `event.user_id == current_user.id` | CRUD evento, participantes, sorteio, exclusões |
+| Role | Identification | Scope |
+|------|----------------|-------|
+| **Guest** | `invite_token` in params | Own RSVP, wishlist, assignment |
+| **Invitee** | `User` + `Participant.user_id` or email | Same as guest + “my invites” dashboard |
+| **Organizer** | `event.user_id == current_user.id` | Event CRUD, participants, draw, exclusions |
 
 ---
 
-## Matriz de permissões
+## Permission matrix
 
-| Recurso | Guest (token) | Invitee (User) | Organizer |
-|---------|---------------|----------------|-----------|
-| `Event` read (detalhes públicos) | via convite | convites vinculados | próprios |
+| Resource | Guest (token) | Invitee (User) | Organizer |
+|----------|---------------|----------------|-----------|
+| `Event` read (public details) | via invite | linked invites | own |
 | `Event` create/update/destroy | — | — | ✓ |
 | `Participant` CRUD | — | — | ✓ |
-| `Participant` RSVP | próprio | próprio | — |
-| `Wishlist` / `WishlistItem` | própria | própria | — |
-| Ver wishlist do sorteado | se giver | se giver | — |
-| `Draw` / sorteio | — | — | ✓ |
+| `Participant` RSVP | own | own | — |
+| `Wishlist` / `WishlistItem` | own | own | — |
+| See drawn person's wishlist | if giver | if giver | — |
+| `Draw` / draw | — | — | ✓ |
 | `DrawExclusion` | — | — | ✓ |
-| Lista participantes c/ emails | — | — | ✓ |
-| Ver assignment de outro | — | — | — |
+| Participant list with emails | — | — | ✓ |
+| See someone else's assignment | — | — | — |
 
-**Regra de ouro:** convidado **nunca** vê lista de participantes, emails alheios, exclusões ou painel do organizador.
+**Golden rule:** a guest **never** sees the participant list, other people's emails, exclusions, or the organizer dashboard.
 
 ---
 
-## Implementação proposta
+## Proposed implementation
 
-### Fase A — Gem e base
+### Phase A — Gem and base
 
 ```ruby
 # Gemfile
@@ -87,7 +87,7 @@ class Ability
   include CanCan::Ability
 
   def initialize(user, participant: nil)
-    @participant = participant # convite via token (Guest)
+    @participant = participant # invite via token (Guest)
 
     if user.nil? && participant
       guest_abilities(participant)
@@ -107,22 +107,22 @@ rescue_from CanCan::AccessDenied do
 end
 ```
 
-### Fase B — Controllers
+### Phase B — Controllers
 
 | Controller | `authorize!` / `load_and_authorize_resource` |
 |------------|---------------------------------------------|
-| `EventsController` | `:manage` se `event.user == current_user` |
+| `EventsController` | `:manage` if `event.user == current_user` |
 | `Events::ParticipantsController` | through `@event` |
 | `Events::DrawsController` | `:create` on `@event` |
 | `Events::DrawExclusionsController` | through `@event` |
 | `InvitesController` | `authorize! :read, @participant` (token) |
 | `InviteWishlistItemsController` | `authorize! :update, @participant.wishlist` |
 
-Remover `current_user.events.find_by` duplicado — centralizar em `Ability` + `accessible_by`.
+Remove duplicated `current_user.events.find_by` — centralize in `Ability` + `accessible_by`.
 
-### Fase C — Guest via token (sem User)
+### Phase C — Guest via token (no User)
 
-`InvitesController` define contexto:
+`InvitesController` sets context:
 
 ```ruby
 before_action :set_participant_from_token
@@ -135,36 +135,36 @@ authorize! :read, @participant, message: t("invites.not_found")
 can :read, Participant, id: participant.id
 can :update, Participant, id: participant.id # RSVP
 can :manage, Wishlist, participant_id: participant.id
-can :read, Wishlist, id: receiver_wishlist_id # só após sorteio, via assignment
+can :read, Wishlist, id: receiver_wishlist_id # only after draw, via assignment
 ```
 
-Assignment: custom action `:read_assignment` validando `draw.completed?` e `assignment.giver_id == participant.id`.
+Assignment: custom action `:read_assignment` validating `draw.completed?` and `assignment.giver_id == participant.id`.
 
-### Fase D — Invitee logado (growth loop)
+### Phase D — Signed-in invitee (growth loop)
 
-- Ao login, `Participant.where(email: user.email, user_id: nil)` → opcional `link_to_user!`
-- Dashboard `/invites` (autenticado): eventos onde é participante
-- `can :read, Event, id: participant.event_id` **sem** `:manage`
-- Não mostrar rotas de organizador no header se não tiver eventos próprios
+- On login, `Participant.where(email: user.email, user_id: nil)` → optional `link_to_user!`
+- Dashboard `/invites` (authenticated): events where they are a participant
+- `can :read, Event, id: participant.event_id` **without** `:manage`
+- Do not show organizer routes in the header if they have no own events
 
-### Fase E — Views e defesa em profundidade
+### Phase E — Views and defense in depth
 
-Sub-plano dedicado: [02e — Hardening](./02e-authorization-hardening.md)
-
----
-
-## Ordem de entrega
-
-1. **A + B** — Organizer (substituir checagens atuais) — menor risco, maior ganho
-2. **C** — Formalizar guest/token no Ability
-3. **D** — Invitee dashboard (pós-validação MVP)
-4. **E** — Hardening contínuo
-
-Estimativa: **A+B ≈ 1 PR**, **C ≈ 1 PR**, **D ≈ 1 PR**.
+Dedicated sub-plan: [02e — Hardening](./02e-authorization-hardening.md)
 
 ---
 
-## Testes obrigatórios
+## Delivery order
+
+1. **A + B** — Organizer (replace current checks) — lowest risk, highest gain
+2. **C** — Formalize guest/token in Ability
+3. **D** — Invitee dashboard (post MVP validation)
+4. **E** — Ongoing hardening
+
+Estimate: **A+B ≈ 1 PR**, **C ≈ 1 PR**, **D ≈ 1 PR**.
+
+---
+
+## Required tests
 
 ```ruby
 # spec/models/ability_spec.rb
@@ -172,27 +172,27 @@ Estimativa: **A+B ≈ 1 PR**, **C ≈ 1 PR**, **D ≈ 1 PR**.
 # spec/requests/authorization/invites_spec.rb
 ```
 
-Cenários mínimos:
+Minimum scenarios:
 
-- Organizador acessa seu evento ✓
-- Outro user no `/events/:id` ✗
-- Token válido no convite ✓
-- Token inválido ✗
-- Token A não mostra assignment de B ✓
-- Participante não acessa `POST /events/:id/draw` ✗
+- Organizer accesses their event ✓
+- Another user on `/events/:id` ✗
+- Valid token on the invite ✓
+- Invalid token ✗
+- Token A does not show B's assignment ✓
+- Participant cannot access `POST /events/:id/draw` ✗
 
 ---
 
-## Fora de escopo inicial
+## Initial out of scope
 
 - Admin / superuser
-- Co-organizador
-- Permissões por equipe (empresa)
+- Co-organizer
+- Team permissions (company)
 - OAuth / SSO roles
 
 ---
 
-## Referências
+## References
 
 - [CanCanCan wiki](https://github.com/CanCanCommunity/cancancan)
 - [stack-preferences.md](../../guidelines/stack-preferences.md)

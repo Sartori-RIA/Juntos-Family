@@ -1,24 +1,24 @@
-# Sub-plano 07a — Admin: fundação e overview
+# Sub-plan 07a — Admin: foundation and overview
 
-**Nº:** 07a  
-**Épico:** [07 — Admin & analytics](./README.md)  
-**Status:** completo  
-**Prioridade:** P0  
-**Depende de:** [01 — MVP](../01-mvp-product.md), deploy validação, **ADR admin**  
+**#:** 07a  
+**Epic:** [07 — Admin & analytics](./README.md)  
+**Status:** done  
+**Priority:** P0  
+**Depends on:** [01 — MVP](../01-mvp-product.md), validation deploy, **admin ADR**  
 **Branch:** `feature/admin-foundation`
 
-Campo `admin`, namespace `/admin`, métricas SQL diretas (Fases 1a–1c).
+`admin` field, `/admin` namespace, direct SQL metrics (Phases 1a–1c).
 
 ---
 
-## Tarefas
+## Tasks
 
-- [x] ADR admin ([0013](../../adr/0013-admin-analytics-policy.md))
+- [x] Admin ADR ([0013](../../adr/0013-admin-analytics-policy.md))
 - [x] Migration: `users.admin`, `last_seen_at`
-- [x] `Ability`: `can :manage, :admin_dashboard` se `user.admin?`
-- [x] **Admin só via `rails console`** — não expor em strong params; promover com `User.where(email: "...").update_all(admin: true)`
-- [x] `/admin` overview: totais + novos 30d + DAU/WAU/MAU organizadores
-- [x] Métricas produto: eventos, sorteios, participantes, wishlists
-- [x] Specs: não-admin 403; `admin: true` em params ignorado
+- [x] `Ability`: `can :manage, :admin_dashboard` if `user.admin?`
+- [x] **Admin only via `rails console`** — do not expose in strong params; promote with `User.where(email: "...").update_all(admin: true)`
+- [x] `/admin` overview: totals + new 30d + organizer DAU/WAU/MAU
+- [x] Product metrics: events, draws, participants, wishlists
+- [x] Specs: non-admin 403; `admin: true` in params ignored
 
-**Aceite:** equipe vê overview em produção com um admin promovido no console.
+**Acceptance:** the team sees the overview in production with one admin promoted in the console.

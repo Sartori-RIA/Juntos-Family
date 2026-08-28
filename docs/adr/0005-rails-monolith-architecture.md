@@ -1,54 +1,54 @@
-# ADR 0005 — Arquitetura Rails monolith
+# ADR 0005 — Rails monolith architecture
 
-**Status:** Aceito  
-**Data:** 2026-06-08  
-**Autores:** Produto / Engenharia
+**Status:** accepted  
+**Date:** 2026-06-08  
+**Authors:** Product / Engineering
 
-## Contexto
+## Context
 
-O Juntos precisa validar demanda rapidamente com custo operacional mínimo (~$10–40/mês). A equipe é pequena; velocidade de iteração e simplicidade de deploy são prioritárias sobre escalabilidade prematura.
+Juntos needs to validate demand quickly with minimum operational cost (~$10–40/month). The team is small; iteration speed and deploy simplicity take priority over premature scalability.
 
-Ver: [context/juntos-project-overview.md](../context/juntos-project-overview.md)
+See: [context/juntos-project-overview.md](../context/juntos-project-overview.md)
 
-## Decisão
+## Decision
 
-Adotar **Rails 8 monolith** como única aplicação — sem separação API/frontend, sem microservices, sem sistemas distribuídos no MVP.
+Adopt a **Rails 8 monolith** as the only application — no API/frontend split, no microservices, no distributed systems in the MVP.
 
-### Stack confirmada
+### Confirmed stack
 
-| Camada | Tecnologia |
-|--------|------------|
+| Layer | Technology |
+|-------|------------|
 | Backend + UI | Rails 8, ERB, Hotwire (Turbo + Stimulus) |
-| Estilo | TailwindCSS |
-| Banco | PostgreSQL |
+| Style | TailwindCSS |
+| Database | PostgreSQL |
 | Jobs | Active Job + Solid Queue (DB-backed) |
-| Deploy | Kamal (primário; alternativas: Hatchbox, Fly.io, Railway, Hetzner) |
-| Email | Resend, Postmark ou Amazon SES (escolher na implementação) |
-| Storage | Object storage simples para imagens de capa |
+| Deploy | Kamal (primary; alternatives: Hatchbox, Fly.io, Railway, Hetzner) |
+| Email | Resend, Postmark, or Amazon SES (choose at implementation) |
+| Storage | Simple object storage for cover images |
 
-### Explicitamente evitar (MVP)
+### Explicitly avoid (MVP)
 
 - Microservices
-- Frontend separado (React/Vue SPA)
-- Realtime desnecessário (Action Cable só se feature exigir)
-- Sidekiq + Redis (avaliar migração só se Solid Queue limitar)
+- Separate frontend (React/Vue SPA)
+- Unnecessary realtime (Action Cable only if a feature requires it)
+- Sidekiq + Redis (evaluate migration only if Solid Queue becomes a limit)
 - Premature scaling patterns
 
-## Consequências
+## Consequences
 
-### Positivas
+### Positive
 
-- Desenvolvimento e deploy mais rápidos
-- Manutenção e debugging centralizados
-- Custo infra baixo (app única + Postgres + queue no DB)
-- Convenções Rails aceleram CRUD de eventos/participantes
+- Faster development and deploy
+- Centralized maintenance and debugging
+- Low infra cost (single app + Postgres + queue in the DB)
+- Rails conventions speed up event/participant CRUD
 
-### Negativas
+### Negative
 
-- Escala horizontal mais tardia se tráfego explodir
-- Acoplamento UI/lógica (aceitável para MVP)
+- Horizontal scale comes later if traffic explodes
+- UI/logic coupling (acceptable for the MVP)
 
-## Referências
+## References
 
-- [Plano — MVP Produto](../plans/01-mvp-product.md)
-- [ADR 0006 — Escopo MVP produto](0006-mvp-product-scope.md)
+- [Plan — Product MVP](../plans/01-mvp-product.md)
+- [ADR 0006 — Product MVP scope](0006-mvp-product-scope.md)

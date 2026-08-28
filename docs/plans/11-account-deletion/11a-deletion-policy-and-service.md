@@ -1,48 +1,48 @@
-# Sub-plano 11a — Política de cascata e serviço de exclusão
+# Sub-plan 11a — Cascade policy and deletion service
 
-**Nº:** 11a  
-**Épico:** [11 — Exclusão de conta](./README.md)  
-**Status:** completo  
-**Prioridade:** P1  
-**Depende de:** [05d — Ciclo de vida Meet](../05-google-meet-calendar-api/05d-meet-calendar-lifecycle.md)  
+**#:** 11a  
+**Epic:** [11 — Account deletion](./README.md)  
+**Status:** done  
+**Priority:** P1  
+**Depends on:** [05d — Meet lifecycle](../05-google-meet-calendar-api/05d-meet-calendar-lifecycle.md)  
 **Branch:** `feature/account-deletion`
 
 ---
 
-## Objetivo
+## Goal
 
-Centralizar a lógica de exclusão em um serviço testável, com cascata explícita e limpeza de integrações externas — sem depender só dos `dependent:` do Active Record.
-
----
-
-## Fase 1 — Serviço `Users::DeleteAccount`
-
-- [x] Criar `app/services/users/delete_account.rb`
-- [x] Interface: `DeleteAccount.call(user:)` → `Result` (success / error com `error_key`)
-- [x] Transação Active Record única
-- [x] Ordem: bloquear admin → `GoogleCalendar::Sync.before_destroy!` por evento → anonimizar analytics → `user.destroy!`
-
-**Aceite:** `DeleteAccount.call` remove usuário não-admin e deixa `platform_events` sem `user_id`.
+Centralize deletion logic in a testable service, with an explicit cascade and cleanup of external integrations — without depending only on Active Record `dependent:`.
 
 ---
 
-## Fase 2 — Ajustes de modelo
+## Phase 1 — Service `Users::DeleteAccount`
 
-- [x] Comentário em `User` — destroy de produção via serviço
-- [x] `dependent:` existente suficiente; sem migration
+- [x] Create `app/services/users/delete_account.rb`
+- [x] Interface: `DeleteAccount.call(user:)` → `Result` (success / error with `error_key`)
+- [x] Single Active Record transaction
+- [x] Order: block admin → `GoogleCalendar::Sync.before_destroy!` per event → anonymize analytics → `user.destroy!`
 
----
-
-## Fase 3 — Testes de serviço
-
-- [x] Spec: destroy remove eventos, nullifica participação alheia, anonimiza `platform_events`
-- [x] Spec: admin bloqueado
-- [x] Spec: `GoogleCalendar::Sync.before_destroy!` chamado por evento
-- [x] Spec: falha na API Google não impede delete local
+**Acceptance:** `DeleteAccount.call` removes a non-admin user and leaves `platform_events` without `user_id`.
 
 ---
 
-## Referências
+## Phase 2 — Model adjustments
+
+- [x] Comment on `User` — production destroy via the service
+- [x] Existing `dependent:` sufficient; no migration
+
+---
+
+## Phase 3 — Service tests
+
+- [x] Spec: destroy removes events, nullifies others' participation, anonymizes `platform_events`
+- [x] Spec: admin blocked
+- [x] Spec: `GoogleCalendar::Sync.before_destroy!` called per event
+- [x] Spec: Google API failure does not prevent local delete
+
+---
+
+## References
 
 - `app/services/users/delete_account.rb`
 - `app/models/user.rb`

@@ -1,55 +1,55 @@
-# ADR 0010 — Autorização com CanCanCan
+# ADR 0010 — Authorization with CanCanCan
 
 ## Status
 
-Aceito (planejado — implementação pós-MVP imediato)
+accepted (planned — implementation after the immediate MVP)
 
-## Contexto
+## Context
 
-O MVP usa checagens ad hoc (`current_user.events`) para o organizador e **token opaco** (`invite_token`) para convidados. Isso funciona para validação inicial, mas:
+The MVP uses ad hoc checks (`current_user.events`) for the organizer and an **opaque token** (`invite_token`) for guests. That works for initial validation, but:
 
-- Não há modelo claro de **participante logado** (usuário que recebeu convite e criou conta).
-- Permissões espalhadas nos controllers — risco de esquecer checagem em action nova.
-- Convidados não devem ver dados de terceiros (emails, lista completa, sorteios alheios, edição de evento).
+- There is no clear model of a **signed-in participant** (a user who received an invite and created an account).
+- Permissions are scattered across controllers — risk of forgetting a check on a new action.
+- Guests must not see third-party data (emails, full list, other people's draws, event editing).
 
-CanCanCan já está previsto em [stack-preferences.md](../guidelines/stack-preferences.md).
+CanCanCan is already planned in [stack-preferences.md](../guidelines/stack-preferences.md).
 
-## Decisão
+## Decision
 
-Adotar **CanCanCan** com `Ability` centralizada e três contextos:
+Adopt **CanCanCan** with a centralized `Ability` and three contexts:
 
-1. **Organizer** — `User` dono do `Event`
-2. **Guest** — acesso via `invite_token` sem sessão
-3. **Invitee** — `User` vinculado a `Participant` (fase posterior)
+1. **Organizer** — `User` who owns the `Event`
+2. **Guest** — access via `invite_token` without a session
+3. **Invitee** — `User` linked to a `Participant` (later phase)
 
-Convidados (guest/invitee) **nunca** recebem `:manage` em `Event` nem leitura de outros participantes.
+Guests (guest/invitee) **never** receive `:manage` on `Event` nor read other participants.
 
-## Consequências
+## Consequences
 
-### Positivas
+### Positive
 
-- Política única, testável (`spec/models/ability_spec.rb`)
-- Views podem esconder ações com `can?`
-- Menos IDOR quando novas rotas forem adicionadas
+- Single, testable policy (`spec/models/ability_spec.rb`)
+- Views can hide actions with `can?`
+- Less IDOR when new routes are added
 
-### Negativas
+### Negative
 
-- Curva inicial para guest-without-user (passar `participant` ao `Ability`)
-- Migração incremental — manter specs verdes a cada PR
+- Initial curve for guest-without-user (pass `participant` to `Ability`)
+- Incremental migration — keep specs green on every PR
 
-## Alternativas consideradas
+## Alternatives considered
 
-| Opção | Motivo rejeição |
-|-------|-----------------|
-| Pundit | Menos convention-over-config; time já referenciou CanCanCan |
-| Manual forever | Não escala; fácil esquecer check |
-| Devise roles (rolify) | Overkill — só 2–3 papéis |
+| Option | Reason for rejection |
+|--------|----------------------|
+| Pundit | Less convention-over-config; the team already referenced CanCanCan |
+| Manual forever | Does not scale; easy to forget a check |
+| Devise roles (rolify) | Overkill — only 2–3 roles |
 
-## Plano de implementação
+## Implementation plan
 
-Ver [plans/02-cancancan-authorization/README.md](../plans/02-cancancan-authorization/README.md).
+See [plans/02-cancancan-authorization/README.md](../plans/02-cancancan-authorization/README.md).
 
-## Referências
+## References
 
-- [OWASP — Broken Access Control](https://owasp.org/Top10/A01_2021-Broken_Access_Control/)
+- [OWASP — Broken Access Control](https://owasp.org/Top10/A01_2021-Broken-Access-Control/)
 - [CanCanCan](https://github.com/CanCanCommunity/cancancan)

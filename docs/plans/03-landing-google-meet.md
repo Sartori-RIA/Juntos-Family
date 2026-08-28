@@ -1,119 +1,119 @@
-# Plano 03 — Landing page, Google Sign-In e Google Meet
+# Plan 03 — Landing page, Google Sign-In, and Google Meet
 
-**Nº:** 03  
-**Arquivo:** `03-landing-google-meet.md`  
-**Status:** completo  
-**Prioridade:** P2  
-**Depende de:** [01 — MVP Produto](./01-mvp-product.md)  
-**Branch:** `feature/landing-google-meet` _(merge pendente)_  
-**Continua em:** [04 — Vinculação Google](./04-google-account-linking/README.md) · [05 — Meet Calendar API](./05-google-meet-calendar-api/README.md)
+**#:** 03  
+**File:** `03-landing-google-meet.md`  
+**Status:** done  
+**Priority:** P2  
+**Depends on:** [01 — Product MVP](./01-mvp-product.md)  
+**Branch:** `feature/landing-google-meet` _(merge pending)_  
+**Continues in:** [04 — Google linking](./04-google-account-linking/README.md) · [05 — Meet Calendar API](./05-google-meet-calendar-api/README.md)
 
-Expansão de aquisição (marketing público), login social e suporte a eventos remotos com videoconferência.
+Expansion of acquisition (public marketing), social login, and support for remote events with video conferencing.
 
-> **Relacionado:** [juntos-project-overview.md](../context/juntos-project-overview.md), [ux-principles.md](../guidelines/ux-principles.md), [ADR 0009](../adr/0009-devise-argon2-authentication.md), [ADR 0011](../adr/0011-google-oauth-sign-in.md)  
-> **ADRs:** [0011](../adr/0011-google-oauth-sign-in.md) (OAuth) — Calendar/Meet automático exige ADR futuro (Fase 3b)
-
----
-
-## Objetivo
-
-| Iniciativa | Por quê |
-|------------|---------|
-| **Landing page** | Explicar valor, converter visitantes em cadastros, SEO e compartilhamento orgânico |
-| **Login com Google** | Reduzir fricção no onboarding (público familiar + times remotos) |
-| **Google Meet** | Famílias e grupos à distância realizam o evento no mesmo “lugar” virtual |
-
-Alinhado ao posicionamento: *“Together, even when apart.”* e ao público secundário (famílias internacionais, times remotos).
+> **Related:** [juntos-project-overview.md](../context/juntos-project-overview.md), [ux-principles.md](../guidelines/ux-principles.md), [ADR 0009](../adr/0009-devise-argon2-authentication.md), [ADR 0011](../adr/0011-google-oauth-sign-in.md)  
+> **ADRs:** [0011](../adr/0011-google-oauth-sign-in.md) (OAuth) — automatic Calendar/Meet requires a future ADR (Phase 3b)
 
 ---
 
-## Estado atual (entregue)
+## Goal
 
-| Área | Implementação |
-|------|---------------|
-| Página inicial | `LandingController` — landing marketing; logado → `events_path` |
-| Autenticação | Devise + Argon2 + **Google OAuth** (`user_identities`) |
-| Evento remoto | `remote` + `meeting_url` manual (Meet, Zoom, Teams) |
-| i18n | Landing, Devise, eventos — pt-BR, en, es |
+| Initiative | Why |
+|------------|-----|
+| **Landing page** | Explain value, convert visitors into sign-ups, SEO and organic sharing |
+| **Google Sign-In** | Reduce onboarding friction (family audience + remote teams) |
+| **Google Meet** | Distant families and groups hold the event in the same virtual “place” |
 
----
-
-## Estado anterior (MVP — superado)
-
-| Área | Antes | Gap (resolvido) |
-|------|-------|-----------------|
-| Página inicial | `HomeController#show` — hero simples | Landing completa com SEO |
-| Autenticação | Só email/senha | Google Sign-In + vinculação |
-| Evento remoto | Só data + descrição | Link de videoconferência |
+Aligned with the positioning: *“Together, even when apart.”* and the secondary audience (international families, remote teams).
 
 ---
 
-## Visão geral das fases
+## Current state (delivered)
+
+| Area | Implementation |
+|------|----------------|
+| Home page | `LandingController` — marketing landing; signed in → `events_path` |
+| Authentication | Devise + Argon2 + **Google OAuth** (`user_identities`) |
+| Remote event | `remote` + manual `meeting_url` (Meet, Zoom, Teams) |
+| i18n | Landing, Devise, events — pt-BR, en, es |
+
+---
+
+## Previous state (MVP — superseded)
+
+| Area | Before | Gap (resolved) |
+|------|--------|----------------|
+| Home page | `HomeController#show` — simple hero | Full landing with SEO |
+| Authentication | Email/password only | Google Sign-In + linking |
+| Remote event | Date + description only | Video-conference link |
+
+---
+
+## Phase overview
 
 ```
-Fase 1 ─ Landing page pública (marketing + conversão)
-Fase 2 ─ Google Sign-In (Devise + OmniAuth)
-Fase 3a ─ Meet: campo manual + exibição no evento/convite
-Fase 3b ─ Meet: criação via Calendar API **somente se organizador ligar toggle** (opt-in)
+Phase 1 ─ Public landing page (marketing + conversion)
+Phase 2 ─ Google Sign-In (Devise + OmniAuth)
+Phase 3a ─ Meet: manual field + display on event/invite
+Phase 3b ─ Meet: creation via Calendar API **only if the organizer turns on the toggle** (opt-in)
 ```
 
-Ordem sugerida: **1 → 2 → 3a → 3b**. Meet manual entrega valor rápido; API exige escopos extras e consentimento.
+Suggested order: **1 → 2 → 3a → 3b**. Manual Meet delivers value quickly; the API requires extra scopes and consent.
 
 ---
 
-## Fase 1 — Landing page
+## Phase 1 — Landing page
 
-**Status da fase:** completo
+**Phase status:** done
 
-### Objetivo
+### Goal
 
-Página pública que **vende** o Juntos antes do login — diferente do dashboard do organizador.
+A public page that **sells** Juntos before login — different from the organizer dashboard.
 
-### Roteamento proposto
+### Proposed routing
 
-| Rota | Comportamento |
-|------|---------------|
-| `GET /` | Visitante → landing marketing; logado → redirect `events_path` |
-| `GET /events` | Dashboard autenticado (inalterado) |
+| Route | Behavior |
+|-------|----------|
+| `GET /` | Visitor → marketing landing; signed in → redirect `events_path` |
+| `GET /events` | Authenticated dashboard (unchanged) |
 
-Alternativa futura: subdomínio `www` vs. `app` — **fora do escopo inicial** (monolith, [ADR 0005](../adr/0005-rails-monolith-architecture.md)).
+Future alternative: `www` vs `app` subdomain — **out of initial scope** (monolith, [ADR 0005](../adr/0005-rails-monolith-architecture.md)).
 
-### Seções da página (mobile-first)
+### Page sections (mobile-first)
 
-1. **Hero** — headline emocional, subcopy, CTA primário “Criar evento grátis”, secundário “Como funciona”
-2. **Problema → solução** — WhatsApp caótico vs. convites, RSVP, wishlist, sorteio em um lugar
-3. **Como funciona** — 3–4 passos ilustrados (criar → convidar → wishlist → sortear)
-4. **Para quem** — famílias à distância, amigos, Natal, aniversários, times remotos
-5. **Destaques** — mobile-first, gratuito na validação, convites por link, wishlist com qualquer loja
-6. **Social proof** (quando houver) — depoimentos, contador de eventos (opcional, dados agregados)
-7. **FAQ** — gratuito?, privacidade do sorteio, convidado precisa de conta?, idiomas
-8. **Footer** — login, [termos](/terms), [privacidade](/privacy), locale switcher
+1. **Hero** — emotional headline, subcopy, primary CTA “Create a free event”, secondary “How it works”
+2. **Problem → solution** — chaotic WhatsApp vs invites, RSVP, wishlist, draw in one place
+3. **How it works** — 3–4 illustrated steps (create → invite → wishlist → draw)
+4. **Who it's for** — families at a distance, friends, Christmas, birthdays, remote teams
+5. **Highlights** — mobile-first, free during validation, link invites, wishlist with any store
+6. **Social proof** (when available) — testimonials, event counter (optional, aggregated data)
+7. **FAQ** — is it free?, draw privacy, does a guest need an account?, languages
+8. **Footer** — login, [terms](/terms), [privacy](/privacy), locale switcher
 
 ### UX / visual
 
-- Seguir [ux-principles.md](../guidelines/ux-principles.md): acolhedor, calmo, moderno — **não** landing “SaaS corporativo”
-- Paleta atual (amber + stone); hero com gradiente sutil (consistente com página 404)
-- Imagens: fotos reais ou ilustrações leves — evitar clip-art de “amigo secreto genérico”
-- **Uma** ação primária por viewport no hero
+- Follow [ux-principles.md](../guidelines/ux-principles.md): welcoming, calm, modern — **not** a “corporate SaaS” landing
+- Current palette (amber + stone); hero with a subtle gradient (consistent with the 404 page)
+- Images: real photos or light illustrations — avoid clip-art of “generic Secret Santa”
+- **One** primary action per viewport in the hero
 
-### SEO & compartilhamento
+### SEO & sharing
 
 - `content_for :title`, `meta_description`, Open Graph (`og:title`, `og:description`, `og:image`)
-- Imagem OG dedicada (1200×630) — evento/família, logo Juntos
-- `hreflang` para pt-BR, en, es
-- Heading hierarchy (`h1` único no hero)
-- Performance: lazy load imagens; evitar JS pesado na landing
+- Dedicated OG image (1200×630) — event/family, Juntos logo
+- `hreflang` for pt-BR, en, es
+- Heading hierarchy (single `h1` in the hero)
+- Performance: lazy-load images; avoid heavy JS on the landing
 
 ### i18n
 
-Arquivos: `config/locales/views/landing/{pt-BR,en,es}.yml`
+Files: `config/locales/views/landing/{pt-BR,en,es}.yml`
 
-Copy de referência (pt-BR):
+Reference copy (pt-BR):
 
 - Headline: *“Celebrar juntos, mesmo longe.”*
 - Sub: *“Convites, listas de desejos e amigo secreto — simples, bonito e no celular.”*
 
-### Implementação técnica
+### Technical implementation
 
 ```
 app/controllers/landing_controller.rb
@@ -122,39 +122,39 @@ app/views/layouts/landing.html.erb
 app/helpers/landing_helper.rb
 ```
 
-- [x] Layout `landing` sem nav de app logado; header com logo + Entrar + cadastro
-- [x] Seções hero, problema/solução, como funciona, público, destaques, FAQ, CTA
-- [x] Redirect `/` → `events_path` se logado
+- [x] `landing` layout without signed-in app nav; header with logo + Sign in + sign-up
+- [x] Sections: hero, problem/solution, how it works, audience, highlights, FAQ, CTA
+- [x] Redirect `/` → `events_path` if signed in
 - [x] SEO: title, meta description, Open Graph, hreflang (pt-BR, en, es)
-- [x] i18n dedicado em `config/locales/views/landing/`
-- [x] Seletor de idioma no footer (session via `?locale=`)
-- [x] Imagem OG dedicada (`public/og-image.png`, 1024×537 — compartilhamento social)
-- [x] Specs: request (200, CTAs, redirect logado, locale); helper
+- [x] Dedicated i18n in `config/locales/views/landing/`
+- [x] Language selector in the footer (session via `?locale=`)
+- [x] Dedicated OG image (`public/og-image.png`, 1024×537 — social sharing)
+- [x] Specs: request (200, CTAs, signed-in redirect, locale); helper
 
-### Métricas
+### Metrics
 
-- Clique CTA → cadastro (UTM opcional: `?utm_source=landing`)
-- Taxa bounce / scroll (Fase posterior — [07-admin-analytics-dashboard.md](07-admin-analytics-dashboard/README.md))
+- CTA click → sign-up (optional UTM: `?utm_source=landing`)
+- Bounce / scroll rate (later phase — [07-admin-analytics-dashboard.md](07-admin-analytics-dashboard/README.md))
 
 ---
 
-## Fase 2 — Autenticação com Google
+## Phase 2 — Google authentication
 
-**Status da fase:** completo
+**Phase status:** done
 
-### Objetivo
+### Goal
 
-“Continuar com Google” no cadastro e login, **mantendo** email/senha para quem preferir.
+“Continue with Google” on sign-up and login, **keeping** email/password for those who prefer it.
 
-### Stack proposta
+### Proposed stack
 
-| Peça | Escolha |
-|------|---------|
+| Piece | Choice |
+|-------|--------|
 | Gem | `omniauth-google-oauth2` |
-| Devise | módulo `:omniauthable` em `User` |
-| Contas | Tabela `user_identities` (provider, uid, email) **ou** colunas `provider`/`uid` no User |
+| Devise | `:omniauthable` module on `User` |
+| Accounts | `user_identities` table (provider, uid, email) **or** `provider`/`uid` columns on User |
 
-Recomendação: **`user_identities`** — suporta múltiplos providers no futuro (Apple, Microsoft).
+Recommendation: **`user_identities`** — supports multiple providers in the future (Apple, Microsoft).
 
 ```ruby
 # user_identities
@@ -165,70 +165,70 @@ Recomendação: **`user_identities`** — suporta múltiplos providers no futuro
 #   index unique [provider, uid]
 ```
 
-### Fluxos
+### Flows
 
-| Cenário | Comportamento |
-|---------|---------------|
-| Novo email Google | Cria `User` (nome do profile) + `UserIdentity`; login |
-| Email já existe (cadastro email/senha) | Tela “Vincular conta Google?” — exige senha atual **ou** magic link one-time |
-| Login Google, identity já vinculada | Login direto |
-| Conta só Google, sem senha | Permitir; oferecer “definir senha” opcional em configurações |
+| Scenario | Behavior |
+|----------|----------|
+| New Google email | Creates `User` (profile name) + `UserIdentity`; login |
+| Email already exists (email/password sign-up) | “Link Google account?” screen — requires current password **or** one-time magic link |
+| Google login, identity already linked | Direct login |
+| Google-only account, no password | Allow; offer optional “set password” in settings |
 
 ### UI
 
-- [x] Botão “Continuar com Google” em `devise/sessions/new` e `devise/registrations/new`
-- [x] Botão na landing (hero, CTA, header) e header do app
-- [x] Estilo Google (logo SVG + texto); touch ≥ 44px
-- [x] Tela de vinculação (`GoogleAccountLinksController`) com senha
-- [x] Conta só Google: definir senha em `/users/edit` (Minha conta)
+- [x] “Continue with Google” button on `devise/sessions/new` and `devise/registrations/new`
+- [x] Button on the landing (hero, CTA, header) and app header
+- [x] Google style (SVG logo + text); touch ≥ 44px
+- [x] Linking screen (`GoogleAccountLinksController`) with password
+- [x] Google-only account: set password at `/users/edit` (My account)
 
-### Configuração
+### Configuration
 
 ```yaml
-# ENV (nunca commitar)
+# ENV (never commit)
 GOOGLE_OAUTH_CLIENT_ID=
 GOOGLE_OAUTH_CLIENT_SECRET=
 ```
 
 Google Cloud Console:
 
-- OAuth consent screen (app name, logo, privacy policy URL quando houver)
+- OAuth consent screen (app name, logo, privacy policy URL when available)
 - **Redirect URIs:** `http://localhost:3000/users/auth/google_oauth2/callback` (dev) + `https://APP_HOST/users/auth/google_oauth2/callback` (prod)
 - **JavaScript origins:** `http://localhost:3000` + `https://APP_HOST`
-- Escopos Fase 2: **`openid`, `email`, `profile`** apenas — **sem** Calendar
+- Phase 2 scopes: **`openid`, `email`, `profile`** only — **no** Calendar
 
-### Segurança
+### Security
 
 - `OmniAuth.config.allowed_request_methods = [:post]` (CSRF)
-- Validar `email_verified` do Google antes de confiar no email
-- Não usar email Google como único fator para vincular conta sensível sem confirmação
-- Log de novos vínculos OAuth (opcional)
+- Validate Google `email_verified` before trusting the email
+- Do not use Google email as the only factor to link a sensitive account without confirmation
+- Log of new OAuth links (optional)
 
-### LGPD / privacidade
+### LGPD (Brazilian data-protection law) / privacy
 
-- Política de privacidade mencionando Google OAuth e dados recebidos (nome, email, avatar URL)
-- Não persistir tokens Google além do necessário; refresh token só se Fase 3b exigir Calendar
+- Privacy policy mentioning Google OAuth and data received (name, email, avatar URL)
+- Do not persist Google tokens beyond what is needed; refresh token only if Phase 3b requires Calendar
 
-### Testes
+### Tests
 
 - [x] OmniAuth test mode (`OmniAuth.config.test_mode`)
-- [x] Request spec: callback cria user; callback vincula user existente; email não verificado → erro amigável
+- [x] Request spec: callback creates user; callback links existing user; unverified email → friendly error
 - [x] Service spec: `Users::GoogleOauthCallback`
-- [x] Request spec: fluxo de vinculação com senha (`GoogleAccountLinksController`)
+- [x] Request spec: password linking flow (`GoogleAccountLinksController`)
 
 ---
 
-## Fase 3 — Google Meet (eventos remotos)
+## Phase 3 — Google Meet (remote events)
 
-### Objetivo
+### Goal
 
-Organizador marca evento como remoto e participantes acessam a videoconferência a partir do evento e do convite.
+The organizer marks the event as remote and participants access the video conference from the event and the invite.
 
-### Fase 3a — Link manual (MVP+ rápido)
+### Phase 3a — Manual link (fast MVP+)
 
-**Status da fase:** completo
+**Phase status:** done
 
-**Sem** Calendar API — baixo risco, ship rápido.
+**No** Calendar API — low risk, ship fast.
 
 ```ruby
 # events
@@ -237,98 +237,98 @@ Organizador marca evento como remoto e participantes acessam a videoconferência
 ```
 
 - [x] `Events::MeetingUrlValidator` (Meet, Zoom, Teams)
-- [x] Formulário de evento + badge/exibição em `events/show` e `invites/show`
-- [x] Botão “Entrar na videoconferência”
-- [x] E-mails de convite e pós-sorteio
-- [x] Specs do validador
+- [x] Event form + badge/display on `events/show` and `invites/show`
+- [x] “Join the video call” button
+- [x] Invite and post-draw emails
+- [x] Validator specs
 
-| Regra | Detalhe |
-|-------|---------|
-| `remote` true | Exibe campo meeting; recomendado validar host `meet.google.com` (e opcionalmente `zoom.us`, `teams.microsoft.com`) |
-| UI evento | Checkbox “Evento remoto” + input URL ou botão “Colar link do Meet” |
-| Exibição | `events/show`, `invites/show`, emails de convite e pós-sorteio |
-| Convidado | Botão “Entrar na videoconferência” (`target="_blank"`, `rel="noopener noreferrer"`) |
+| Rule | Detail |
+|------|--------|
+| `remote` true | Show meeting field; recommended to validate host `meet.google.com` (and optionally `zoom.us`, `teams.microsoft.com`) |
+| Event UI | “Remote event” checkbox + URL input or “Paste Meet link” button |
+| Display | `events/show`, `invites/show`, invite and post-draw emails |
+| Guest | “Join the video call” button (`target="_blank"`, `rel="noopener noreferrer"`) |
 
 Copy (pt-BR): *“Encontro online”* / *“Entrar no Google Meet”*
 
-Validador: `Events::MeetingUrlValidator` — HTTPS, host allowlist, sem javascript/data URLs (mesmo espírito da [wishlist-url-security.md](../guidelines/wishlist-url-security.md)).
+Validator: `Events::MeetingUrlValidator` — HTTPS, host allowlist, no javascript/data URLs (same spirit as [wishlist-url-security.md](../guidelines/wishlist-url-security.md)).
 
-### Planos seguintes (fora deste escopo)
+### Following plans (out of this scope)
 
-| Fase | Plano | Resumo |
-|------|-------|--------|
-| **2b** | [04 — Vinculação Google](./04-google-account-linking/README.md) | Vincular/desvincular em Minha conta; reforço do fluxo no login |
-| **3b** | [05 — Meet Calendar API](./05-google-meet-calendar-api/README.md) | Meet via Calendar **com toggle opt-in**; ADR 0012; fallback manual (3a) |
+| Phase | Plan | Summary |
+|-------|------|---------|
+| **2b** | [04 — Google linking](./04-google-account-linking/README.md) | Link/unlink in My account; reinforce the login flow |
+| **3b** | [05 — Meet Calendar API](./05-google-meet-calendar-api/README.md) | Meet via Calendar **with opt-in toggle**; ADR 0012; manual fallback (3a) |
 
-Fluxo reativo de vinculação no login (senha na tela de link) **já entregue** neste plano (Fase 2a).
+Reactive linking flow on login (password on the link screen) **already delivered** in this plan (Phase 2a).
 
-### Emails & convites
+### Emails & invites
 
-Incluir bloco Meet quando `meeting_url` presente:
+Include a Meet block when `meeting_url` is present:
 
 - `ParticipantMailer#invitation`
 - `ParticipantMailer#draw_notification`
-- Lembretes futuros ([06-post-draw-rsvp-wishlist-notifications.md](06-post-draw-rsvp-wishlist-notifications/README.md))
+- Future reminders ([06-post-draw-rsvp-wishlist-notifications.md](06-post-draw-rsvp-wishlist-notifications/README.md))
 
 ---
 
-## Interações entre iniciativas
+## Interactions between initiatives
 
 ```mermaid
 flowchart LR
-  LP[Landing page] -->|CTA| REG[Cadastro]
-  REG --> EMAIL[Email/senha]
+  LP[Landing page] -->|CTA| REG[Sign-up]
+  REG --> EMAIL[Email/password]
   REG --> GOOGLE[Google OAuth]
-  GOOGLE --> APP[Criar evento]
+  GOOGLE --> APP[Create event]
   EMAIL --> APP
-  APP --> REMOTE{Remoto?}
-  REMOTE -->|Sim 3a| PASTE[Colar link Meet]
-  REMOTE -->|Sim + toggle 3b| API[Calendar API cria Meet]
-  PASTE --> INV[Convite / RSVP]
+  APP --> REMOTE{Remote?}
+  REMOTE -->|Yes 3a| PASTE[Paste Meet link]
+  REMOTE -->|Yes + toggle 3b| API[Calendar API creates Meet]
+  PASTE --> INV[Invite / RSVP]
   API --> INV
 ```
 
 ---
 
-## Ordem de entrega
+## Delivery order
 
-| Fase | Entrega | Esforço | ADR |
-|------|---------|---------|-----|
-| **1** | Landing layout + seções + SEO + i18n + redirect logado | M | Opcional |
-| **2a** | `user_identities` + OmniAuth Google + botões Devise | M | Sim |
-| **2b** | Vinculação proativa + desvincular — [plano](04-google-account-linking/README.md) | M | — |
-| **3a** | `remote` + `meeting_url` + UI + convites + validator | P–M | Não |
-| **3b** | Calendar API + criar Meet — [plano](05-google-meet-calendar-api/README.md) | G | ADR 0012 |
-| **3c** | Sync evento ↔ Calendar (opcional) | M | — |
+| Phase | Delivery | Effort | ADR |
+|-------|----------|--------|-----|
+| **1** | Landing layout + sections + SEO + i18n + signed-in redirect | M | Optional |
+| **2a** | `user_identities` + OmniAuth Google + Devise buttons | M | Yes |
+| **2b** | Proactive linking + unlink — [plan](04-google-account-linking/README.md) | M | — |
+| **3a** | `remote` + `meeting_url` + UI + invites + validator | S–M | No |
+| **3b** | Calendar API + create Meet — [plan](05-google-meet-calendar-api/README.md) | L | ADR 0012 |
+| **3c** | Event ↔ Calendar sync (optional) | M | — |
 
-**P** = pequeno · **M** = médio · **G** = grande
-
----
-
-## Fora de escopo (explicitamente)
-
-- Zoom / Teams nativos (só link colado em 3a se allowlist expandir)
-- Google Meet **sem** conta Google do organizador (3a sempre disponível)
-- Landing com blog/CMS — conteúdo estático i18n basta na v1
-- Login Apple/Facebook — backlog separado
-- Gravação ou transcrição de reuniões
+**S** = small · **M** = medium · **L** = large
 
 ---
 
-## Testes obrigatórios
+## Out of scope (explicitly)
 
-- Landing: anônimo vê hero + FAQ; usuário logado em `/` → `events_path`
-- Google OAuth: novo user, user existente, email não verificado
-- Meet 3a: URL inválida rejeitada; convite exibe botão Meet
-- Token de convite **não** expõe dados de outros participantes ao abrir Meet
-- Meet 3b: ver testes em [05 — Meet Calendar API](./05-google-meet-calendar-api/README.md)
+- Native Zoom / Teams (pasted link only in 3a if the allowlist expands)
+- Google Meet **without** the organizer's Google account (3a always available)
+- Landing with blog/CMS — static i18n content is enough in v1
+- Apple/Facebook login — separate backlog
+- Meeting recording or transcription
 
 ---
 
-## Referências
+## Required tests
 
-- [Visão de produto](../context/juntos-project-overview.md) — audiência remota/internacional
+- Landing: anonymous sees hero + FAQ; signed-in user on `/` → `events_path`
+- Google OAuth: new user, existing user, unverified email
+- Meet 3a: invalid URL rejected; invite shows Meet button
+- Invite token **does not** expose other participants' data when opening Meet
+- Meet 3b: see tests in [05 — Meet Calendar API](./05-google-meet-calendar-api/README.md)
+
+---
+
+## References
+
+- [Product overview](../context/juntos-project-overview.md) — remote/international audience
 - [Devise + Argon2](../adr/0009-devise-argon2-authentication.md)
-- [Princípios UX](../guidelines/ux-principles.md)
+- [UX principles](../guidelines/ux-principles.md)
 - [Google Calendar API — conference data](https://developers.google.com/calendar/api/guides/create-events#conferencing)
 - [Google OAuth brand guidelines](https://developers.google.com/identity/branding-guidelines)

@@ -1,151 +1,151 @@
-# Plano 10 — Template de e-mail transacional
+# Plan 10 — Transactional email template
 
-**Nº:** 10  
-**Arquivo:** `10-email-templates.md`  
-**Status:** completo (código entregue — smoke manual em staging/MailCatcher opcional)  
-**Prioridade:** P2  
-**Depende de:** [01 — MVP Produto](./01-mvp-product.md) (mailers existentes)  
+**#:** 10  
+**File:** `10-email-templates.md`  
+**Status:** done (code delivered — optional manual smoke in staging/MailCatcher)  
+**Priority:** P2  
+**Depends on:** [01 — Product MVP](./01-mvp-product.md) (existing mailers)  
 **Branch:** `feature/email-templates`  
 **Backlog:** [BL-054](./99-backlog.md)
 
 ---
 
-## Objetivo
+## Goal
 
-Substituir e-mails “cru” (HTML mínimo, texto solto) por um **layout de marca** consistente — logo, tipografia, botão de CTA, rodapé — em todos os e-mails transacionais (convites, sorteio, lembretes, Devise, admin).
+Replace “raw” emails (minimal HTML, loose text) with a consistent **brand layout** — logo, typography, CTA button, footer — across all transactional emails (invites, draw, reminders, Devise, admin).
 
-Melhora percepção de produto e taxa de clique nos links de convite/sorteio.
-
----
-
-## Estado atual
-
-| Área | Hoje |
-|------|------|
-| Layout | `app/views/layouts/mailer.html.erb` — `<body>` vazio, sem estilo |
-| `ParticipantMailer` | HTML básico (`<h1>`, `<p>`, link); versão `.text.erb` paralela |
-| `AdminMailer` | HTML + texto simples |
-| Devise mailers | Templates padrão em inglês em parte do copy |
-| CSS | Comentário “inline needed”; **sem** `premailer` / partials compartilhados |
-| Preview | Sem `ActionMailer::Preview` registrado |
-
-Mailers ativos: `ParticipantMailer` (invitation, draw_notification, rsvp_reminder, event_reminder), `AdminMailer` (dau_drop_alert), Devise (reset password, etc.).
+Improves product perception and click-through on invite/draw links.
 
 ---
 
-## Decisões de produto (fechar antes de codar)
+## Current state
 
-| Decisão | Escolha |
-|---------|---------|
-| Formato | **Multipart** — sempre `text/html` + `text/plain` (acessibilidade + clientes sem HTML) |
-| Estilo | Layout único Juntos — cores alinhadas ao app (stone/teal da UI), logo no topo |
-| CSS | Estilos no layout + **`premailer-rails`** para inline automático (compatibilidade Gmail/Outlook) |
-| CTA | Partial `_button.html.erb` — botão sólido, link de fallback no texto |
-| Rodapé | Nome do app, link para site, “você recebeu porque…” contextual por mailer |
-| i18n | Copy via `config/locales/mailers/` (pt-BR, en, es) — alinhar Devise com `devise-i18n` |
-| Dark mode | Fora de escopo v1 — fundo claro fixo |
-| Imagens | Logo como **URL absoluta** hospedada (asset pipeline / CDN); evitar anexos inline pesados |
+| Area | Today |
+|------|-------|
+| Layout | `app/views/layouts/mailer.html.erb` — empty `<body>`, no style |
+| `ParticipantMailer` | Basic HTML (`<h1>`, `<p>`, link); parallel `.text.erb` version |
+| `AdminMailer` | Simple HTML + text |
+| Devise mailers | Default templates with English in part of the copy |
+| CSS | “inline needed” comment; **no** `premailer` / shared partials |
+| Preview | No registered `ActionMailer::Preview` |
 
----
-
-## Fora de escopo
-
-- Editor visual de templates no admin
-- E-mails de marketing / newsletter
-- Templates do plano [06a](./06-post-draw-rsvp-wishlist-notifications/06a-wishlist-update-email.md) (novos mailers entram já no layout)
-- Personalização por organizador (cor do evento, etc.)
+Active mailers: `ParticipantMailer` (invitation, draw_notification, rsvp_reminder, event_reminder), `AdminMailer` (dau_drop_alert), Devise (reset password, etc.).
 
 ---
 
-## Fase 1 — Fundação do layout
+## Product decisions (close before coding)
 
-- [x] Adicionar gem `premailer-rails` (e lock no `Gemfile.lock`)
-- [x] Refatorar `layouts/mailer.html.erb` — estrutura tabela-based (600px), header com logo, área de conteúdo, footer
-- [x] Criar partials em `app/views/mailers/shared/`:
+| Decision | Choice |
+|----------|--------|
+| Format | **Multipart** — always `text/html` + `text/plain` (accessibility + clients without HTML) |
+| Style | Single Juntos layout — colors aligned with the app (UI stone/teal), logo at the top |
+| CSS | Styles in the layout + **`premailer-rails`** for automatic inlining (Gmail/Outlook compatibility) |
+| CTA | Partial `_button.html.erb` — solid button, fallback link in the text |
+| Footer | App name, site link, contextual “you received this because…” per mailer |
+| i18n | Copy via `config/locales/mailers/` (pt-BR, en, es) — align Devise with `devise-i18n` |
+| Dark mode | Out of v1 scope — fixed light background |
+| Images | Logo as a hosted **absolute URL** (asset pipeline / CDN); avoid heavy inline attachments |
+
+---
+
+## Out of scope
+
+- Visual template editor in admin
+- Marketing / newsletter emails
+- Templates for plan [06a](./06-post-draw-rsvp-wishlist-notifications/06a-wishlist-update-email.md) (new mailers already enter this layout)
+- Per-organizer customization (event color, etc.)
+
+---
+
+## Phase 1 — Layout foundation
+
+- [x] Add gem `premailer-rails` (and lock in `Gemfile.lock`)
+- [x] Refactor `layouts/mailer.html.erb` — table-based structure (600px), header with logo, content area, footer
+- [x] Create partials in `app/views/mailers/shared/`:
   - `_header.html.erb`
   - `_footer.html.erb`
   - `_button.html.erb` (label + url)
-- [x] `layouts/mailer.text.erb` — yield + footer textual
-- [x] Helper `MailerHelper` (se necessário): `mailer_logo_url`, `mailer_primary_color`
+- [x] `layouts/mailer.text.erb` — yield + textual footer
+- [x] Helper `MailerHelper` (if needed): `mailer_logo_url`, `mailer_primary_color`
 
-**Aceite:** mailer de smoke test renderiza HTML válido com CTA e logo; premailer inline aplicado.
+**Acceptance:** smoke-test mailer renders valid HTML with CTA and logo; premailer inlining applied.
 
 ---
 
-## Fase 2 — ParticipantMailer
+## Phase 2 — ParticipantMailer
 
-Migrar views existentes para usar partials; manter mesmas chaves i18n (`participant_mailer.*`).
+Migrate existing views to use partials; keep the same i18n keys (`participant_mailer.*`).
 
 - [x] `invitation` — html + text
 - [x] `draw_notification` — html + text
 - [x] `rsvp_reminder` — html + text
 - [x] `event_reminder` — html + text
-- [x] Revisar subjects e preview text (primeira linha do texto)
+- [x] Review subjects and preview text (first line of the text)
 
-**Aceite:** os quatro e-mails exibem layout de marca; links de convite/sorteio como botão no HTML e URL no texto.
-
----
-
-## Fase 3 — Devise mailers
-
-- [x] Estilizar `app/views/devise/mailer/*` com o mesmo layout (via `config.parent_mailer = ApplicationMailer`)
-- [x] Garantir copy em pt-BR/en/es via locales existentes (`devise-i18n`)
-- [x] Reset password e email changed com CTA destacado
-
-**Aceite:** fluxo “esqueci minha senha” envia e-mail com template Juntos.
+**Acceptance:** the four emails show the brand layout; invite/draw links as a button in HTML and a URL in the text.
 
 ---
 
-## Fase 4 — AdminMailer
+## Phase 3 — Devise mailers
 
-- [x] `dau_drop_alert` — html + text no layout compartilhado
+- [x] Style `app/views/devise/mailer/*` with the same layout (via `config.parent_mailer = ApplicationMailer`)
+- [x] Ensure copy in pt-BR/en/es via existing locales (`devise-i18n`)
+- [x] Reset password and email changed with a highlighted CTA
 
-**Aceite:** alerta operacional legível em mobile e desktop.
+**Acceptance:** “forgot my password” flow sends email with the Juntos template.
 
 ---
 
-## Fase 4b — Welcome (onboarding)
+## Phase 4 — AdminMailer
 
-- [x] `UserMailer#welcome` — html + text no layout compartilhado
-- [x] `SendWelcomeEmailJob` — cadastro e-mail/senha + primeiro login Google
+- [x] `dau_drop_alert` — html + text in the shared layout
+
+**Acceptance:** operational alert readable on mobile and desktop.
+
+---
+
+## Phase 4b — Welcome (onboarding)
+
+- [x] `UserMailer#welcome` — html + text in the shared layout
+- [x] `SendWelcomeEmailJob` — email/password sign-up + first Google login
 - [x] Preview, i18n pt-BR/en/es, specs
 
-**Aceite:** novo usuário recebe e-mail com CTA “Criar meu primeiro evento”; login Google de conta existente não dispara.
+**Acceptance:** new user receives email with CTA “Create my first event”; Google login of an existing account does not fire.
 
 ---
 
-## Fase 5 — Previews e testes
+## Phase 5 — Previews and tests
 
-- [x] `spec/mailers/previews/` — preview de cada mailer (dev: `/rails/mailers`)
-- [x] Atualizar specs existentes de mailer (assertions de corpo HTML com fragmentos chave, não snapshot frágil)
-- [ ] Verificar entrega com MailCatcher (`MAILCATCHER=1`) e Resend em staging
+- [x] `spec/mailers/previews/` — preview of each mailer (dev: `/rails/mailers`)
+- [x] Update existing mailer specs (HTML body assertions with key fragments, not a fragile snapshot)
+- [ ] Verify delivery with MailCatcher (`MAILCATCHER=1`) and Resend in staging
 
-**Aceite:** previews acessíveis; suite verde; visual smoke em MailCatcher documentado no PR.
+**Acceptance:** previews accessible; suite green; visual smoke in MailCatcher documented in the PR.
 
 ---
 
-## Passos manuais
+## Manual steps
 
 - [x] `bundle install` (premailer-rails)
-- [ ] Conferir `MAIL_FROM` e URL do logo em produção (Railway env)
-- [ ] Enviar um e-mail real em staging antes de merge
+- [ ] Check `MAIL_FROM` and logo URL in production (Railway env)
+- [ ] Send a real email in staging before merge
 
 ---
 
-## Definição de pronto
+## Definition of done
 
-- [x] Todos os mailers transacionais usam layout compartilhado
-- [x] Multipart html+text em ParticipantMailer e AdminMailer
-- [x] Previews registrados
-- [x] i18n pt-BR, en, es para novos partials/footer (`config/locales/mailers/shared/`)
-- [x] [README.md](./README.md) e [BL-054](./99-backlog.md) atualizados
+- [x] All transactional mailers use the shared layout
+- [x] Multipart html+text in ParticipantMailer and AdminMailer
+- [x] Previews registered
+- [x] i18n pt-BR, en, es for new partials/footer (`config/locales/mailers/shared/`)
+- [x] [README.md](./README.md) and [BL-054](./99-backlog.md) updated
 
 ---
 
-## Referências
+## References
 
 - `app/mailers/application_mailer.rb`
 - `app/views/layouts/mailer.html.erb`
 - `app/mailers/participant_mailer.rb`
-- [06a — E-mail wishlist](./06-post-draw-rsvp-wishlist-notifications/06a-wishlist-update-email.md) — consumir este layout ao implementar
+- [06a — Wishlist email](./06-post-draw-rsvp-wishlist-notifications/06a-wishlist-update-email.md) — consume this layout when implementing
 - [deploy-railway.md](../guidelines/deploy-railway.md) — `RESEND_API_KEY`, `MAIL_FROM`

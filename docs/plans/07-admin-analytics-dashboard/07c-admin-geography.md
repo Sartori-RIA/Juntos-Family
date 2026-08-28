@@ -1,21 +1,21 @@
-# Sub-plano 07c — Admin: geografia e locale
+# Sub-plan 07c — Admin: geography and locale
 
-**Nº:** 07c  
-**Épico:** [07 — Admin & analytics](./README.md)  
-**Status:** completo  
-**Prioridade:** P0  
-**Depende de:** [07b — Event log](./07b-platform-events-aggregates.md)  
+**#:** 07c  
+**Epic:** [07 — Admin & analytics](./README.md)  
+**Status:** done  
+**Priority:** P0  
+**Depends on:** [07b — Event log](./07b-platform-events-aggregates.md)  
 **Branch:** `feature/admin-geography`
 
-Ranking países e locales (Fase 2c).
+Country and locale ranking (Phase 2c).
 
 ---
 
-## Tarefas
+## Tasks
 
-- [x] Coleta `country_code` / locale em `platform_events` (+ header `CF-IPCountry`)
-- [x] Tela `/admin/geography` — top 10 países, breakdown locale
-- [x] Campo país opcional no perfil (`users.country_code`, `preferred_locale`)
-- [x] LGPD: agregados apenas na UI de gráficos
+- [x] Collect `country_code` / locale on `platform_events` (+ `CF-IPCountry` header)
+- [x] Screen `/admin/geography` — top 10 countries, locale breakdown
+- [x] Optional country field on the profile (`users.country_code`, `preferred_locale`)
+- [x] LGPD (Brazilian data-protection law): aggregates only in the chart UI
 
-**Aceite:** visão BR + mercados i18n (pt-BR, en, es).
+**Acceptance:** view of BR + i18n markets (pt-BR, en, es).

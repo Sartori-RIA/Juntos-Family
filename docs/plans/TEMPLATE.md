@@ -1,78 +1,78 @@
-# Plano — <Título>
+# Plan — <Title>
 
-**Nº:** NN ou NNx _(épico `04/` · sub-plano `04a-…` — ver [README.md](./README.md))_  
-**Épico:** _(sub-planos only)_ [NN — Título](./NN-slug/README.md)  
-**Arquivo:** `NN-slug/README.md` (épico) ou `NN-slug/NNx-slug.md` (sub-plano)  
-**Status:** aguardando  
-**GitHub:** _(opcional — ex.: CookieCodeSistemas/juntos-family#NN)_  
-**Prioridade:** P0 | P1 | P2 | P3  
-**Depende de:** [outros planos](./README.md)  
+**#:** NN or NNx _(epic `04/` · sub-plan `04a-…` — see [README.md](./README.md))_  
+**Epic:** _(sub-plans only)_ [NN — Title](./NN-slug/README.md)  
+**File:** `NN-slug/README.md` (epic) or `NN-slug/NNx-slug.md` (sub-plan)  
+**Status:** waiting  
+**GitHub:** _(optional — e.g. CookieCodeSistemas/juntos-family#NN)_  
+**Priority:** P0 | P1 | P2 | P3  
+**Depends on:** [other plans](./README.md)  
 **Branch:** `feature/<slug>`
 
 ---
 
-## Objetivo
+## Goal
 
-Um parágrafo: qual problema resolve e para quem.
+One paragraph: which problem it solves and for whom.
 
 ---
 
-## Decisões de produto (fechar antes de codar)
+## Product decisions (close before coding)
 
-| Decisão | Escolha |
-|---------|---------|
+| Decision | Choice |
+|----------|--------|
 | … | … |
 
 ---
 
-## Fora de escopo
+## Out of scope
 
 - …
 
 ---
 
-## Fase 1 — …
+## Phase 1 — …
 
-- [ ] Tarefa
-- [ ] Tarefa
+- [ ] Task
+- [ ] Task
 
-**Aceite:** …
+**Acceptance:** …
 
 ---
 
-## Passos manuais
+## Manual steps
 
-- [ ] `bin/rails db:migrate` (quando houver migration)
+- [ ] `bin/rails db:migrate` (when there is a migration)
 - [ ] …
 
 ---
 
-## Definição de pronto
+## Definition of done
 
 - [ ] …
 
 ---
 
-## Referências
+## References
 
-- Caminhos de código, ADRs, docs externos
+- Code paths, ADRs, external docs
 
 ---
 
-## Legenda (não copiar para planos publicados)
+## Legend (do not copy into published plans)
 
-| Campo | Valores |
-|-------|---------|
-| Header `Status:` | `aguardando` · `em progresso` · `completo` |
-| Épico (com sub-planos) | `NN-slug/README.md` + pasta `NN-slug/` |
-| Sub-plano | `NN-slug/NNx-slug.md` |
-| Plano único | `NN-slug.md` na raiz de `docs/plans/` |
+| Field | Values |
+|-------|--------|
+| Header `Status:` | `waiting` · `in progress` · `done` |
+| Epic (with sub-plans) | `NN-slug/README.md` + folder `NN-slug/` |
+| Sub-plan | `NN-slug/NNx-slug.md` |
+| Single plan | `NN-slug.md` at the root of `docs/plans/` |
 | Backlog | `99-backlog.md` |
-| Checkboxes | `[ ]` aguardando · `[~]` em progresso · `[x]` completo |
+| Checkboxes | `[ ]` waiting · `[~]` in progress · `[x]` done |
 
-### Regras
+### Rules
 
-1. Um plano → um branch (`feature/<slug>`) quando houver código.
-2. Atualizar checkboxes durante o trabalho; manter [README.md](./README.md) em sync.
-3. Passos **manuais** (migrate, deploy) em seção própria — não executar sem pedido explícito.
-4. Referências a outros planos: épico `../NN-slug/README.md` · sub-plano `./NNx-slug.md` · raiz `../NN-slug.md`
+1. One plan → one branch (`feature/<slug>`) when there is code.
+2. Update checkboxes during the work; keep [README.md](./README.md) in sync.
+3. **Manual** steps (migrate, deploy) in their own section — do not run without an explicit request.
+4. References to other plans: epic `../NN-slug/README.md` · sub-plan `./NNx-slug.md` · root `../NN-slug.md`

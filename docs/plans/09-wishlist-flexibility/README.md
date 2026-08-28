@@ -1,61 +1,61 @@
-# Plano 09 — Wishlist flexível e teto de presente _(épico)_
+# Plan 09 — Flexible wishlist and gift cap _(epic)_
 
-**Nº:** 09  
-**Arquivo:** `09-wishlist-flexibility/README.md`  
-**Status:** completo  
-**Prioridade:** P1  
-**Depende de:** [01 — MVP Produto](../01-mvp-product.md) (Fase 5 entregue)  
+**#:** 09  
+**File:** `09-wishlist-flexibility/README.md`  
+**Status:** done  
+**Priority:** P1  
+**Depends on:** [01 — Product MVP](../01-mvp-product.md) (Phase 5 delivered)  
 **Branch:** `feature/wishlist-flexibility`  
 **Backlog:** [BL-052](../99-backlog.md)–[BL-053](../99-backlog.md)
 
-Ajustes de produto pós-MVP: itens sem link (loja física) e teto de valor definido pelo organizador.
+Post-MVP product adjustments: items without a link (physical store) and a value cap set by the organizer.
 
-> **ADR:** [0008](../../adr/0008-wishlist-open-url-policy.md) — emenda URL opcional  
-> **Segurança:** validação de URL só quando informada — [wishlist-url-security.md](../../guidelines/wishlist-url-security.md)
-
----
-
-## Objetivo
-
-1. Participante pode cadastrar desejo **sem URL** (ex.: “camiseta regata da loja Descontão”).
-2. Organizador pode definir **teto por presente** ao criar/editar evento (ex.: máximo R$ 50).
+> **ADR:** [0008](../../adr/0008-wishlist-open-url-policy.md) — optional URL amendment  
+> **Security:** URL validation only when provided — [wishlist-url-security.md](../../guidelines/wishlist-url-security.md)
 
 ---
 
-## Decisões de produto
+## Goal
 
-| Decisão | Escolha |
-|---------|---------|
-| URL do item | **Opcional** — obrigatório ter URL **ou** descrição textual |
-| Descrição do item | Campo `description` (string) — ex.: produto + loja física |
-| Validação de URL | Só roda `UrlSafetyValidator` se `url` presente |
-| Teto no evento | `events.gift_budget_max` (decimal, opcional) — orientação para quem compra |
-| Enforcement | **Informativo** no MVP deste épico — exibir aviso se item ultrapassar teto; não bloquear save |
-| Afiliados ([08](../08-wishlist-affiliate-mvp.md)) | Itens sem URL ignoram transformação de afiliado |
+1. A participant can register a wish **without a URL** (e.g. “tank top from Descontão”).
+2. The organizer can set a **per-gift cap** when creating/editing an event (e.g. maximum R$ 50).
 
 ---
 
-## Sub-planos
+## Product decisions
 
-| Nº | Entrega | Status |
-|----|---------|--------|
-| [09a](./09a-optional-url-store-items.md) | URL opcional + `description` + UI | completo |
-| [09b](./09b-event-gift-budget-cap.md) | Teto no evento + exibição convite/wishlist | completo |
-
-**Ordem:** 09a → 09b (09b pode exibir teto na wishlist independentemente)
+| Decision | Choice |
+|----------|--------|
+| Item URL | **Optional** — must have a URL **or** a textual description |
+| Item description | `description` field (string) — e.g. product + physical store |
+| URL validation | `UrlSafetyValidator` runs only if `url` is present |
+| Event cap | `events.gift_budget_max` (decimal, optional) — guidance for the buyer |
+| Enforcement | **Informative** in this epic's MVP — show a warning if an item exceeds the cap; do not block save |
+| Affiliates ([08](../08-wishlist-affiliate-mvp.md)) | Items without a URL skip affiliate transformation |
 
 ---
 
-## Definição de pronto (épico)
+## Sub-plans
 
-- [x] ADR 0008 emendado (URL opcional)
-- [x] Sub-planos 09a–09b completos
-- [x] Specs model + request verdes
+| # | Delivery | Status |
+|---|----------|--------|
+| [09a](./09a-optional-url-store-items.md) | Optional URL + `description` + UI | done |
+| [09b](./09b-event-gift-budget-cap.md) | Event cap + invite/wishlist display | done |
+
+**Order:** 09a → 09b (09b can show the cap on the wishlist independently)
+
+---
+
+## Definition of done (epic)
+
+- [x] ADR 0008 amended (optional URL)
+- [x] Sub-plans 09a–09b done
+- [x] Model + request specs green
 - [x] i18n pt-BR, en, es
 
 ---
 
-## Referências
+## References
 
-- [01 — Fase 5 Wishlists](../01-mvp-product.md#fase-5--wishlists)
+- [01 — Phase 5 Wishlists](../01-mvp-product.md#phase-5--wishlists)
 - [ADR 0008](../../adr/0008-wishlist-open-url-policy.md)

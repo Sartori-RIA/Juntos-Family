@@ -1,39 +1,39 @@
-# Sub-plano 05c — Criar Meet ao salvar evento
+# Sub-plan 05c — Create Meet when saving the event
 
-**Nº:** 05c  
-**Épico:** [05 — Meet Calendar API](./README.md)  
-**Status:** completo  
-**Prioridade:** P2  
-**Depende de:** [05b — OAuth Calendar](./05b-calendar-oauth.md)  
+**#:** 05c  
+**Epic:** [05 — Meet Calendar API](./README.md)  
+**Status:** done  
+**Priority:** P2  
+**Depends on:** [05b — Calendar OAuth](./05b-calendar-oauth.md)  
 **Branch:** `feature/google-meet-calendar`
 
-`GoogleCalendar::CreateEventWithMeet` **somente** quando organizador optar via toggle.
+`GoogleCalendar::CreateEventWithMeet` **only** when the organizer opts in via toggle.
 
 ---
 
-## Decisão de produto (2026-06-08)
+## Product decision (2026-06-08)
 
-Evento remoto **não** implica Meet automático. O organizador decide explicitamente:
+A remote event **does not** imply automatic Meet. The organizer decides explicitly:
 
-| Campo / UI | Comportamento |
-|------------|---------------|
-| `remote` | “Evento remoto / encontro online” — independente do Meet |
-| `create_google_meet` (boolean, default `false`) | Toggle “Usar Google Meet” — visível se remoto **e** Calendar autorizado |
-| `meeting_url` | Manual (3a) quando toggle off, API falhou, ou sem Google vinculado |
+| Field / UI | Behavior |
+|------------|----------|
+| `remote` | “Remote event / online gathering” — independent of Meet |
+| `create_google_meet` (boolean, default `false`) | “Use Google Meet” toggle — visible if remote **and** Calendar authorized |
+| `meeting_url` | Manual (3a) when toggle off, API failed, or no Google linked |
 
-**Default do toggle:** desligado — evita criar salas no Google sem intenção.
+**Toggle default:** off — avoids creating Google rooms without intent.
 
 ---
 
-## Tarefas
+## Tasks
 
 - [x] Migration: `events.create_google_meet` boolean, default `false`, null: false
 - [x] Gem `google-apis-calendar_v3`
 - [x] `app/services/google_calendar/` — `client`, `token_refresher`, `create_event_with_meet`, `sync`
-- [x] Toggle “Usar Google Meet” no form (só se `remote` + Calendar OK)
-- [x] Falha API → flash warning; save do evento não bloqueia; fallback manual
-- [x] Specs: remoto sem toggle não chama Calendar; toggle on gera Meet
+- [x] “Use Google Meet” toggle on the form (only if `remote` + Calendar OK)
+- [x] API failure → flash warning; event save does not block; manual fallback
+- [x] Specs: remote without toggle does not call Calendar; toggle on generates Meet
 
-**Aceite:** com toggle ligado, `meeting_url` válido `meet.google.com` sem input manual; com toggle desligado, nenhuma chamada à Calendar API.
+**Acceptance:** with toggle on, valid `meeting_url` `meet.google.com` without manual input; with toggle off, no Calendar API call.
 
-**Privacidade:** não convidar participantes Juntos ao evento Calendar.
+**Privacy:** do not invite Juntos participants to the Calendar event.

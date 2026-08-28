@@ -1,46 +1,46 @@
-# Plano 06 — Notificações pós-sorteio _(épico)_
+# Plan 06 — Post-draw notifications _(epic)_
 
-**Nº:** 06  
-**Arquivo:** `06-post-draw-rsvp-wishlist-notifications/README.md`  
-**Status:** completo  
-**Prioridade:** P2  
-**Depende de:** [01 — MVP Produto](../01-mvp-product.md)  
+**#:** 06  
+**File:** `06-post-draw-rsvp-wishlist-notifications/README.md`  
+**Status:** done  
+**Priority:** P2  
+**Depends on:** [01 — Product MVP](../01-mvp-product.md)  
 **Backlog:** [BL-010](../99-backlog.md)–[BL-012](../99-backlog.md)
 
-Comportamento quando convidados mudam wishlist ou RSVP **após** o sorteio.
+Behavior when guests change wishlist or RSVP **after** the draw.
 
 ---
 
-## Comportamento entregue
+## Delivered behavior
 
-| Situação | Comportamento |
-|----------|---------------|
-| Wishlist atualizada pós-sorteio | E-mail debounced ao **giver** |
-| RSVP → recusado pós-sorteio | Organizador + pares afetados notificados; badge **Ação necessária** |
-| Organizador responde | Transferência local, redraw (≥7 dias) ou manter |
-
----
-
-## Sub-planos
-
-| Nº | Entrega | Prioridade | Status |
-|----|---------|------------|--------|
-| [06a](./06a-wishlist-update-email.md) | E-mail wishlist ao giver | P2 | completo |
-| [06b](./06b-rsvp-decline-alerts.md) | Alertas desistência | P2 | completo |
-| [06c](./06c-draw-reassignment-ui.md) | UI resorteio / transferência | P3 | completo |
-
-**Ordem sugerida:** 06a (baixo risco, alto valor) → 06b → 06c
+| Situation | Behavior |
+|-----------|----------|
+| Wishlist updated after the draw | Debounced email to the **giver** |
+| RSVP → declined after the draw | Organizer + affected pairs notified; **Action needed** badge |
+| Organizer responds | Local transfer, redraw (≥7 days), or keep |
 
 ---
 
-## Definição de pronto (épico mínimo)
+## Sub-plans
 
-- [x] 06a + 06b completos
-- [x] 06c completo
+| # | Delivery | Priority | Status |
+|---|----------|----------|--------|
+| [06a](./06a-wishlist-update-email.md) | Wishlist email to the giver | P2 | done |
+| [06b](./06b-rsvp-decline-alerts.md) | Decline alerts | P2 | done |
+| [06c](./06c-draw-reassignment-ui.md) | Redraw / transfer UI | P3 | done |
+
+**Suggested order:** 06a (low risk, high value) → 06b → 06c
 
 ---
 
-## Referências
+## Definition of done (minimum epic)
 
-- [01 — MVP](../01-mvp-product.md) fases 5–6
+- [x] 06a + 06b done
+- [x] 06c done
+
+---
+
+## References
+
+- [01 — MVP](../01-mvp-product.md) phases 5–6
 - [99 — Backlog](../99-backlog.md)

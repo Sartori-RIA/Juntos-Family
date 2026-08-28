@@ -1,67 +1,67 @@
-# ADR 0006 — Escopo do MVP de produto
+# ADR 0006 — Product MVP scope
 
-**Status:** Aceito  
-**Data:** 2026-06-08  
-**Autores:** Produto
+**Status:** accepted  
+**Date:** 2026-06-08  
+**Authors:** Product
 
-## Contexto
+## Context
 
-O Juntos evoluiu de "gerador de Amigo Secreto" para plataforma de eventos sociais privados. O MVP deve provar valor em simplicidade, experiência mobile e crescimento orgânico via convites — sem overengineering.
+Juntos evolved from a "Secret Santa generator" into a private social-event platform. The MVP must prove value in simplicity, mobile experience, and organic growth via invites — without overengineering.
 
-## Decisão
+## Decision
 
 ### In scope — MVP
 
-#### Eventos
+#### Events
 
-- Criar evento: título, descrição opcional, data, capa opcional
+- Create event: title, optional description, date, optional cover
 
-#### Participantes
+#### Participants
 
-- Adicionar participantes
-- Convite via link compartilhável
-- Convite via email
-- Confirmação RSVP
+- Add participants
+- Invite via shareable link
+- Invite via email
+- RSVP confirmation
 
-#### Sorteio (Amigo Secreto)
+#### Draw (Secret Santa)
 
-- Sorteio aleatório automático
-- Anonimato do sorteio
-- Restrições: não sortear a si mesmo, casais excluídos, exclusões customizadas
+- Automatic random draw
+- Draw anonymity
+- Restrictions: cannot draw yourself, couples excluded, custom exclusions
 
 #### Wishlists
 
-- **Wishlist pessoal por participante** (não por evento global)
-- Links externos de **qualquer loja**, sujeitos a validação de segurança ([ADR 0008](0008-wishlist-open-url-policy.md))
-- Faixa de preço opcional
+- **Personal wishlist per participant** (not a global event list)
+- External links from **any store**, subject to security validation ([ADR 0008](0008-wishlist-open-url-policy.md))
+- Optional price range
 
-#### Comunicação
+#### Communication
 
-- Emails automatizados
-- Lembretes
-- Notificações básicas
+- Automated emails
+- Reminders
+- Basic notifications
 
 #### UX
 
 - Mobile-first
-- Fluxo rápido; criar evento em poucos minutos
+- Fast flow; create an event in a few minutes
 
 ### Out of scope — MVP
 
-- Fotos de evento, álbuns, mensagens, histórico/memórias
-- Tipos de evento além do fluxo base (aniversários etc. como labels futuros)
-- Premium, temas, branding, múltiplos eventos simultâneos
-- Integrações WhatsApp, Telegram, Discord, calendário
-- Monetização ativa (freemium, afiliados) — ver [ADR 0007](0007-free-during-validation.md)
-- Product preview cards em wishlist
-- Transformação de URLs em links de afiliado (pós-validação)
+- Event photos, albums, messages, history/memories
+- Event types beyond the base flow (birthdays etc. as future labels)
+- Premium, themes, branding, multiple simultaneous events
+- WhatsApp, Telegram, Discord, calendar integrations
+- Active monetization (freemium, affiliates) — see [ADR 0007](0007-free-during-validation.md)
+- Product preview cards on the wishlist
+- Transforming URLs into affiliate links (post-validation)
 
-### Modelo de domínio (referência)
+### Domain model (reference)
 
 ```
 Event
   has_many :participants
-  has_one  :draw (sorteio)
+  has_one  :draw
 
 Participant
   belongs_to :event
@@ -77,32 +77,32 @@ WishlistItem
   # url, price_min, price_max, notes
 ```
 
-Visibilidade da wishlist: acessível a participantes do **mesmo evento** (para quem comprou o sorteio ver desejos do sorteado). Detalhes de autorização na implementação.
+Wishlist visibility: accessible to participants of the **same event** (so the person who drew someone can see that person's wishes). Authorization details at implementation.
 
-## Consequências
+## Consequences
 
-### Positivas
+### Positive
 
-- Escopo fatiado e entregável rapidamente
-- Wishlist resolvida: pessoal por participante, contextualizada no evento
-- Métrica principal clara: convites por evento / crescimento orgânico
+- Sliced, quickly deliverable scope
+- Wishlist resolved: personal per participant, contextualized in the event
+- Clear primary metric: invites per event / organic growth
 
-### Negativas
+### Negative
 
-- Sazonalidade (Nov/Dez) — mitigar depois com tipos de evento recorrentes
-- Sem receita no MVP — depende de validação primeiro
+- Seasonality (Nov/Dec) — mitigate later with recurring event types
+- No revenue in the MVP — depends on validation first
 
-## Critérios de saída do MVP
+## MVP exit criteria
 
-- [ ] Organizador cria evento e convida participantes em < 5 min
-- [ ] Participantes confirmam RSVP via link ou email
-- [ ] Sorteio executado com restrições respeitadas
-- [ ] Participante mantém wishlist pessoal com links de lojas diversas (URLs validadas)
-- [ ] Emails de convite e lembrete funcionando
-- [ ] Experiência usable em mobile
+- [ ] Organizer creates an event and invites participants in < 5 min
+- [ ] Participants confirm RSVP via link or email
+- [ ] Draw runs with restrictions respected
+- [ ] Participant keeps a personal wishlist with links from various stores (validated URLs)
+- [ ] Invite and reminder emails working
+- [ ] Usable experience on mobile
 
-## Referências
+## References
 
 - [Context — Project Overview](../context/juntos-project-overview.md)
-- [Plano — MVP Produto](../plans/01-mvp-product.md)
-- [ADR 0008 — URLs abertas](0008-wishlist-open-url-policy.md)
+- [Plan — Product MVP](../plans/01-mvp-product.md)
+- [ADR 0008 — Open URLs](0008-wishlist-open-url-policy.md)

@@ -1,55 +1,55 @@
-# ADR 0009 — Devise com Argon2 (devise-argon2)
+# ADR 0009 — Devise with Argon2 (devise-argon2)
 
-**Status:** Aceito  
-**Data:** 2026-06-08  
-**Autores:** Engenharia
+**Status:** accepted  
+**Date:** 2026-06-08  
+**Authors:** Engineering
 
-## Contexto
+## Context
 
-Autenticação inicial era manual (sessão + concern `AuthenticatableWithArgon2`). O time já utiliza **Devise + devise-argon2** no Ubuteco e precisará de reset de senha, remember me e extensões futuras (confirmável, OmniAuth).
+Initial authentication was manual (session + `AuthenticatableWithArgon2` concern). The team already uses **Devise + devise-argon2** at Ubuteco and will need password reset, remember me, and future extensions (confirmable, OmniAuth).
 
-**Doorkeeper** foi descartado — é OAuth2 provider para APIs, não substituto de login web.
+**Doorkeeper** was discarded — it is an OAuth2 provider for APIs, not a substitute for web login.
 
-## Decisão
+## Decision
 
-Adotar **Devise 5** com **devise-argon2** para autenticação:
+Adopt **Devise 5** with **devise-argon2** for authentication:
 
-| Módulo Devise | Uso |
+| Devise module | Use |
 |---------------|-----|
-| `:database_authenticatable` | Login email/senha |
-| `:registerable` | Cadastro |
-| `:recoverable` | Reset de senha |
-| `:rememberable` | Lembrar sessão |
-| `:validatable` | Validações de email/senha |
-| `:argon2` | Hash Argon2id via `devise-argon2` |
+| `:database_authenticatable` | Email/password login |
+| `:registerable` | Sign-up |
+| `:recoverable` | Password reset |
+| `:rememberable` | Remember session |
+| `:validatable` | Email/password validations |
+| `:argon2` | Argon2id hash via `devise-argon2` |
 
-- Coluna `encrypted_password` (migrada de `password_digest`)
-- Pepper opcional: `ENV["ARGON2_SECRET_KEY"]` → `argon2_options[:secret]`
-- Rotas: `devise_for :users`
-- Views customizadas em `app/views/devise/` (Tailwind, mobile-first)
+- Column `encrypted_password` (migrated from `password_digest`)
+- Optional pepper: `ENV["ARGON2_SECRET_KEY"]` → `argon2_options[:secret]`
+- Routes: `devise_for :users`
+- Custom views in `app/views/devise/` (Tailwind, mobile-first)
 - I18n: `config/locales/views/devise/{pt-BR,en,es}.yml`
 
-## Consequências
+## Consequences
 
-### Positivas
+### Positive
 
-- Alinhado ao padrão Ubuteco / time
-- Reset de senha e remember me sem código custom
-- Base para confirmável, lockable, OmniAuth
-- Menos código próprio para manter
+- Aligned with the Ubuteco / team pattern
+- Password reset and remember me without custom code
+- Base for confirmable, lockable, OmniAuth
+- Less custom code to maintain
 
-### Negativas
+### Negative
 
-- Dependência Devise (opinions, upgrade path)
-- Views Devise precisam manutenção visual
-- CanCanCan continua separado (futuro)
+- Devise dependency (opinions, upgrade path)
+- Devise views need visual maintenance
+- CanCanCan remains separate (future)
 
-## Fora de escopo
+## Out of scope
 
 - Doorkeeper / OAuth2
-- `:confirmable` (ativar quando convites exigirem email confirmado)
+- `:confirmable` (enable when invites require a confirmed email)
 
-## Referências
+## References
 
 - [stack-preferences.md](../guidelines/stack-preferences.md)
 - [devise-argon2](https://github.com/erdostom/devise-argon2)

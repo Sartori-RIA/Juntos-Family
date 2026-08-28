@@ -1,51 +1,51 @@
-# Transparência de afiliados
+# Affiliate transparency
 
-Como comunicar uso de links de afiliado de forma honesta e não intrusiva.
+How to communicate affiliate-link use honestly and without being intrusive.
 
-## Obrigação
+## Obligation
 
-Usuários e visitantes devem poder entender que **alguns links podem gerar comissão** para manter o Juntos gratuito. Isso alinha expectativas e reduz risco reputacional/regulatório.
+Users and visitors should be able to understand that **some links may generate a commission** to keep Juntos free. That sets expectations and reduces reputational/regulatory risk.
 
-## Copy recomendada (MVP)
+## Recommended copy (MVP)
 
-**Português (primário):**
+**Portuguese (primary):**
 
 > Alguns links da wishlist podem usar programas de afiliados para ajudar a manter o Juntos gratuito.
 
-**Inglês (referência):**
+**English (reference):**
 
 > Some wishlist links may use affiliate programs to help keep Juntos free.
 
-## Onde exibir
+## Where to display
 
-| Local | Prioridade MVP | Notas |
-|-------|----------------|-------|
-| Rodapé ou seção da página de wishlist | Alta | Discreto, texto pequeno, link opcional "Saiba mais" |
-| Modal no primeiro acesso à wishlist | Baixa | Evitar no MVP — adiciona fricção |
-| Por item individual | Não | Excessivo e quebra subtlety |
+| Place | MVP priority | Notes |
+|-------|--------------|-------|
+| Footer or wishlist page section | High | Discreet, small text, optional "Learn more" link |
+| Modal on first wishlist visit | Low | Avoid in the MVP — adds friction |
+| Per individual item | No | Excessive and breaks subtlety |
 
-## O que NÃO fazer
+## What NOT to do
 
-- Esconder disclosure em termos legais inacessíveis apenas
-- Usar linguagem que minimize ("pode conter" de forma evasiva demais)
-- Exibir badge "link patrocinado" em cada item (MVP)
+- Hide disclosure only in inaccessible legal terms
+- Use language that downplays it ("may contain" in an overly evasive way)
+- Show a "sponsored link" badge on every item (MVP)
 
-## "Saiba mais" (fase 2)
+## "Learn more" (phase 2)
 
-Página ou modal curto explicando:
+A short page or modal explaining:
 
-- O que são programas de afiliados
-- Que o preço para o comprador não muda
-- Que o Juntos recebe comissão da loja
-- Que itens são escolhidos pelo dono da wishlist, não pelo Juntos
+- What affiliate programs are
+- That the price for the buyer does not change
+- That Juntos receives a commission from the store
+- That items are chosen by the wishlist owner, not by Juntos
 
-## Compliance (notas para implementação futura)
+## Compliance (notes for future implementation)
 
-- Revisar requisitos dos programas de afiliado (Amazon Associates, Mercado Livre, Shopee)
-- Considerar LGPD se houver tracking de cliques
-- Documentar em ADR se política de cookies/analytics for necessária
+- Review affiliate-program requirements (Amazon Associates, Mercado Livre, Shopee)
+- Consider LGPD (Brazilian data-protection law) if click tracking is added
+- Document in an ADR if a cookie/analytics policy is needed
 
-## Referências
+## References
 
 - [Context — Transparency](../context/affiliate-wishlist-monetization.md)
-- [UX de monetização](monetization-ux.md)
+- [Monetization UX](monetization-ux.md)

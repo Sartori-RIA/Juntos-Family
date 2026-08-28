@@ -1,61 +1,61 @@
-# Sub-plano 12c — Checkout avulso (R$ 10 / evento)
+# Sub-plan 12c — One-off checkout (R$ 10 / event)
 
-**Nº:** 12c  
-**Épico:** [12 — Stripe billing](./README.md)  
-**Status:** aguardando  
-**Prioridade:** P2  
-**Depende de:** [12a](./12a-freemium-entitlements.md), [12b](./12b-event-creation-paywall.md)  
+**#:** 12c  
+**Epic:** [12 — Stripe billing](./README.md)  
+**Status:** waiting  
+**Priority:** P2  
+**Depends on:** [12a](./12a-freemium-entitlements.md), [12b](./12b-event-creation-paywall.md)  
 **Branch:** `feature/stripe-billing`
 
-Pagamento único via Stripe Checkout para liberar a criação de **um** evento.
+One-time payment via Stripe Checkout to unlock creation of **one** event.
 
 ---
 
-## Objetivo
+## Goal
 
-Organizador no paywall clica "Pagar R$ 10" → Stripe Checkout → webhook confirma → usuário redirecionado para `events#new` com crédito consumível.
+Organizer on the paywall clicks "Pay R$ 10" → Stripe Checkout → webhook confirms → user redirected to `events#new` with a consumable credit.
 
 ---
 
-## Stripe (test mode primeiro)
+## Stripe (test mode first)
 
-- [ ] Produto/Price no Dashboard: `event_single_brl` — **R$ 10,00** one-time
+- [ ] Product/Price in the Dashboard: `event_single_brl` — **R$ 10.00** one-time
 - [ ] Env: `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_EVENT_SINGLE_ID`
-- [ ] `Billing::StripeCustomer.find_or_create_for(user)` — persiste `stripe_customer_id`
+- [ ] `Billing::StripeCustomer.find_or_create_for(user)` — persists `stripe_customer_id`
 
 ---
 
-## Fluxo Checkout
+## Checkout flow
 
-- [ ] `Billing::Checkout::SingleEvent` — cria Session `mode: payment`
+- [ ] `Billing::Checkout::SingleEvent` — creates Session `mode: payment`
   - `success_url` → `/events/new?checkout=success`
   - `cancel_url` → `/billing/upgrade?checkout=canceled`
-  - `client_reference_id` ou metadata: `user_id`, `purpose: single_event`
-  - `allow_promotion_codes: true`; `discounts` se promo válido ([12f](./12f-coupons-admin.md))
-- [ ] Controller `Billing::CheckoutsController#create` — POST inicia session, redirect externo
+  - `client_reference_id` or metadata: `user_id`, `purpose: single_event`
+  - `allow_promotion_codes: true`; `discounts` if promo is valid ([12f](./12f-coupons-admin.md))
+- [ ] Controller `Billing::CheckoutsController#create` — POST starts session, external redirect
 
 ---
 
 ## Webhook
 
-- [ ] `POST /webhooks/stripe` — verificar assinatura Stripe
-- [ ] `checkout.session.completed` (payment) → conceder 1 crédito ou flag `pending_event_creation`
-- [ ] Idempotência por `stripe_event_id` (tabela `stripe_webhook_events` ou similar)
-- [ ] Job assíncrono para processar webhook (Solid Queue)
+- [ ] `POST /webhooks/stripe` — verify Stripe signature
+- [ ] `checkout.session.completed` (payment) → grant 1 credit or `pending_event_creation` flag
+- [ ] Idempotency by `stripe_event_id` (`stripe_webhook_events` table or similar)
+- [ ] Async job to process the webhook (Solid Queue)
 
 ---
 
-## Consumo do crédito
+## Credit consumption
 
-- [ ] Na criação bem-sucedida do evento: decrementar crédito / marcar pagamento como `consumed`
-- [ ] Se usuário abandona `events#new` após pagar: crédito permanece até usar (não expira na v1)
+- [ ] On successful event creation: decrement credit / mark payment as `consumed`
+- [ ] If the user abandons `events#new` after paying: credit remains until used (does not expire in v1)
 
 ---
 
-## Testes
+## Tests
 
-- [ ] Service spec com Stripe mock (`stripe-ruby-mock` ou stubs)
-- [ ] Request spec webhook com payload fixture
-- [ ] Request spec fluxo feliz checkout → create event
+- [ ] Service spec with Stripe mock (`stripe-ruby-mock` or stubs)
+- [ ] Request spec webhook with fixture payload
+- [ ] Request spec happy-path checkout → create event
 
-**Aceite:** pagamento test mode libera exatamente uma criação de evento.
+**Acceptance:** test-mode payment unlocks exactly one event creation.

@@ -1,56 +1,56 @@
-# Sub-plano 12b — Paywall na criação de evento
+# Sub-plan 12b — Event-creation paywall
 
-**Nº:** 12b  
-**Épico:** [12 — Stripe billing](./README.md)  
-**Status:** aguardando  
-**Prioridade:** P2  
-**Depende de:** [12a](./12a-freemium-entitlements.md)  
+**#:** 12b  
+**Epic:** [12 — Stripe billing](./README.md)  
+**Status:** waiting  
+**Priority:** P2  
+**Depends on:** [12a](./12a-freemium-entitlements.md)  
 **Branch:** `feature/stripe-billing`
 
-UX e autorização quando o organizador atinge o limite gratuito.
+UX and authorization when the organizer hits the free limit.
 
 ---
 
-## Objetivo
+## Goal
 
-Bloquear criação do 4º+ evento com mensagem clara e CTAs para **pagar R$ 10** ou **assinar plano anual (R$ 100/ano)** — sem tom agressivo ([monetization-ux.md](../../guidelines/monetization-ux.md)).
-
----
-
-## Pontos de integração
-
-| Onde | Comportamento |
-|------|---------------|
-| `EventsController#new` / `#create` | [x] early return + entitlement _(paywall Stripe em 12b)_ |
-| Dashboard / lista de eventos | [x] Banner quando 3/3 eventos ativos _(contador 2/3 em 12b)_ |
-| Botão "Novo evento" | [x] Desabilitado no limite _(link paywall em 12b)_ |
-| Landing / pricing | Seção na landing — ver [12e](./12e-landing-pricing.md) |
+Block creating the 4th+ event with a clear message and CTAs to **pay R$ 10** or **subscribe annually (R$ 100/year)** — without an aggressive tone ([monetization-ux.md](../../guidelines/monetization-ux.md)).
 
 ---
 
-## UI paywall
+## Integration points
 
-- [ ] View `billing/upgrade` ou modal Turbo — explica limite, mostra opções:
-  - **R$ 10** — este evento
-  - **R$ 100/ano** — eventos ilimitados no período
-- [ ] Campo **código promocional** (opcional) — repassado ao Checkout; ver [12f](./12f-coupons-admin.md)
-- [ ] Suporte a `?promo=CODE` na URL (deep link de presente)
-- [ ] Copy i18n `config/locales/views/billing/` (pt-BR, en, es)
-- [ ] Contador visível em Minha conta: "X de 3 eventos gratuitos usados"
-- [ ] Assinante ativo: badge "Plano ilimitado" + link portal Stripe (12d)
+| Where | Behavior |
+|-------|----------|
+| `EventsController#new` / `#create` | [x] early return + entitlement _(Stripe paywall in 12b)_ |
+| Dashboard / event list | [x] Banner when 3/3 active events _(2/3 counter in 12b)_ |
+| "New event" button | [x] Disabled at the limit _(paywall link in 12b)_ |
+| Landing / pricing | Section on the landing — see [12e](./12e-landing-pricing.md) |
+
+---
+
+## Paywall UI
+
+- [ ] View `billing/upgrade` or Turbo modal — explains the limit, shows options:
+  - **R$ 10** — this event
+  - **R$ 100/year** — unlimited events in the period
+- [ ] **Promo code** field (optional) — passed through to Checkout; see [12f](./12f-coupons-admin.md)
+- [ ] Support for `?promo=CODE` in the URL (gift deep link)
+- [ ] i18n copy `config/locales/views/billing/` (pt-BR, en, es)
+- [ ] Visible counter in My account: "X of 3 free events used"
+- [ ] Active subscriber: "Unlimited plan" badge + Stripe portal link (12d)
 
 ---
 
 ## CanCanCan
 
-- [x] Ability `:create, Event` condicionada a `Users::EventEntitlement` (+ specs)
+- [x] Ability `:create, Event` conditioned on `Users::EventEntitlement` (+ specs)
 
 ---
 
-## Testes
+## Tests
 
-- [ ] Request spec: 4º evento sem pagamento → redirect paywall
-- [ ] Request spec: com `BILLING_ENABLED=0` → cria normalmente
-- [ ] Request spec: subscriber cria N eventos
+- [ ] Request spec: 4th event without payment → redirect paywall
+- [ ] Request spec: with `BILLING_ENABLED=0` → creates normally
+- [ ] Request spec: subscriber creates N events
 
-**Aceite:** usuário entende o porquê do bloqueio e tem dois caminhos de upgrade explícitos.
+**Acceptance:** the user understands why they are blocked and has two explicit upgrade paths.

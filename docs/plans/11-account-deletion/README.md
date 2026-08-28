@@ -1,83 +1,83 @@
-# Plano 11 — Exclusão de conta _(épico)_
+# Plan 11 — Account deletion _(epic)_
 
-**Nº:** 11  
-**Arquivo:** `11-account-deletion/README.md`  
-**Status:** completo  
-**Prioridade:** P1  
-**Depende de:** [01 — MVP Produto](../01-mvp-product.md), [04 — Vinculação Google](../04-google-account-linking/README.md), [05 — Meet Calendar](../05-google-meet-calendar-api/README.md)  
+**#:** 11  
+**File:** `11-account-deletion/README.md`  
+**Status:** done  
+**Priority:** P1  
+**Depends on:** [01 — Product MVP](../01-mvp-product.md), [04 — Google linking](../04-google-account-linking/README.md), [05 — Meet Calendar](../05-google-meet-calendar-api/README.md)  
 **Branch:** `feature/account-deletion`  
 **Backlog:** [BL-055](../99-backlog.md)
 
-Permitir que o usuário **exclua permanentemente** a conta em Minha conta, com regras claras de cascata (eventos organizados, participações, integrações Google, analytics).
+Allow the user to **permanently delete** the account in My account, with clear cascade rules (organized events, participations, Google integrations, analytics).
 
-Alinhado a LGPD — direito ao apagamento. Complementa [BL-042](../99-backlog.md) (termos/privacidade).
-
----
-
-## Comportamento entregue
-
-| Situação | Comportamento |
-|----------|---------------|
-| Excluir conta | Minha conta → Zona de perigo → `/account/delete` → `DELETE /account` |
-| Cascata | `Users::DeleteAccount` — eventos organizados, OAuth/Calendar, anonimização analytics |
-| Google Calendar | `GoogleCalendar::Sync.before_destroy!` por evento antes do destroy |
-| Participações convidado | `participants.user_id` → `null`; convite por token permanece |
-| Admin | Bloqueado na UI e no serviço |
+Aligned with LGPD (Brazilian data-protection law) — right to erasure. Complements [BL-042](../99-backlog.md) (terms/privacy).
 
 ---
 
-## Sub-planos
+## Delivered behavior
 
-| Nº | Entrega | Prioridade | Status |
-|----|---------|------------|--------|
-| [11a](./11a-deletion-policy-and-service.md) | Política de cascata + `Users::DeleteAccount` | P1 | completo |
-| [11b](./11b-delete-account-ui.md) | UI Minha conta + confirmação + specs | P1 | completo |
-
-**Ordem sugerida:** 11a → 11b (UI depende do serviço)
-
----
-
-## Decisões de produto (épico)
-
-| Decisão | Escolha |
-|---------|---------|
-| Tipo de exclusão | **Hard delete** — remover PII do `users` e dados vinculados conforme política |
-| Eventos organizados | **Apagar todos** (`has_many :events, dependent: :destroy`) — participantes, sorteios, wishlists em cascata |
-| Participações (convidado) | **Manter registro** do `Participant`, `user_id` → `null` — convite por token continua; organizador não perde evento |
-| Google Calendar / Meet | Antes de apagar cada evento do usuário, chamar `GoogleCalendar::Sync.before_destroy!` (mesmo fluxo do controller) |
-| Google OAuth + Calendar tokens | Destruir com o usuário (`user_identities`, `google_calendar_credential`) |
-| Analytics | **Anonimizar** — `platform_events.user_id` e `ahoy_* .user_id` → `NULL`; manter agregados sem PII |
-| Conta admin | **Bloquear** auto-exclusão na UI; mensagem para contatar suporte |
-| Confirmação | Senha atual (conta com senha) **ou** digitar `EXCLUIR` + confirmação Turbo (oauth-only) |
-| E-mail pós-exclusão | **Não enviar** (endereço deixa de existir); opcional e-mail *antes* do delete — fora de escopo v1 |
-| Período de carência | Sem soft-delete / grace period na v1 |
-| Co-organizador | N/A — [BL-032](../99-backlog.md) fora de escopo |
+| Situation | Behavior |
+|-----------|----------|
+| Delete account | My account → Danger zone → `/account/delete` → `DELETE /account` |
+| Cascade | `Users::DeleteAccount` — organized events, OAuth/Calendar, analytics anonymization |
+| Google Calendar | `GoogleCalendar::Sync.before_destroy!` per event before destroy |
+| Guest participations | `participants.user_id` → `null`; token invite remains |
+| Admin | Blocked in the UI and in the service |
 
 ---
 
-## Fora de escopo (épico)
+## Sub-plans
 
-- Exportação de dados (portabilidade LGPD) — backlog futuro
-- Exclusão de conta por suporte/admin no painel
-- Cancelar exclusão após confirmar
-- Notificar organizadores quando convidado exclui conta (participação permanece anônima por e-mail)
+| # | Delivery | Priority | Status |
+|---|----------|----------|--------|
+| [11a](./11a-deletion-policy-and-service.md) | Cascade policy + `Users::DeleteAccount` | P1 | done |
+| [11b](./11b-delete-account-ui.md) | My account UI + confirmation + specs | P1 | done |
 
----
-
-## Definição de pronto (épico)
-
-- [x] 11a + 11b completos
-- [x] Nenhum evento órfão no Google Calendar após exclusão de organizador
-- [x] Specs de serviço + request (fluxo feliz e bloqueios)
-- [x] Rack::Attack no endpoint de exclusão
-- [x] Copy de privacidade em Minha conta + página `/privacy` ([BL-042](../99-backlog.md))
+**Suggested order:** 11a → 11b (UI depends on the service)
 
 ---
 
-## Referências
+## Product decisions (epic)
 
-- `app/models/user.rb` — associações `dependent`
-- `app/models/participant.rb` — `dependent: :nullify` no `User`
+| Decision | Choice |
+|----------|--------|
+| Deletion type | **Hard delete** — remove PII from `users` and linked data per policy |
+| Organized events | **Delete all** (`has_many :events, dependent: :destroy`) — participants, draws, wishlists cascade |
+| Participations (guest) | **Keep** the `Participant` record, `user_id` → `null` — token invite continues; organizer does not lose the event |
+| Google Calendar / Meet | Before deleting each of the user's events, call `GoogleCalendar::Sync.before_destroy!` (same flow as the controller) |
+| Google OAuth + Calendar tokens | Destroy with the user (`user_identities`, `google_calendar_credential`) |
+| Analytics | **Anonymize** — `platform_events.user_id` and `ahoy_* .user_id` → `NULL`; keep aggregates without PII |
+| Admin account | **Block** self-deletion in the UI; message to contact support |
+| Confirmation | Current password (account with password) **or** type `EXCLUIR` + Turbo confirmation (oauth-only) |
+| Post-deletion email | **Do not send** (address no longer exists); optional email *before* delete — out of v1 scope |
+| Grace period | No soft-delete / grace period in v1 |
+| Co-organizer | N/A — [BL-032](../99-backlog.md) out of scope |
+
+---
+
+## Out of scope (epic)
+
+- Data export (LGPD portability) — future backlog
+- Account deletion by support/admin in the dashboard
+- Cancel deletion after confirming
+- Notify organizers when a guest deletes their account (participation remains anonymous by email)
+
+---
+
+## Definition of done (epic)
+
+- [x] 11a + 11b done
+- [x] No orphan events on Google Calendar after organizer deletion
+- [x] Service + request specs (happy path and blocks)
+- [x] Rack::Attack on the deletion endpoint
+- [x] Privacy copy in My account + `/privacy` page ([BL-042](../99-backlog.md))
+
+---
+
+## References
+
+- `app/models/user.rb` — `dependent` associations
+- `app/models/participant.rb` — `dependent: :nullify` on `User`
 - `app/services/google_calendar/sync.rb` — `before_destroy!`
-- `app/views/devise/registrations/edit.html.erb` — Minha conta
-- [04b — Desvincular Google](../04-google-account-linking/04b-google-unlink.md) — padrão de confirmação OAuth
+- `app/views/devise/registrations/edit.html.erb` — My account
+- [04b — Unlink Google](../04-google-account-linking/04b-google-unlink.md) — OAuth confirmation pattern

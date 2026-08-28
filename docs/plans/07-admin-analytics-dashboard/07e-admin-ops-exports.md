@@ -1,20 +1,20 @@
-# Sub-plano 07e — Admin: export e alertas ops
+# Sub-plan 07e — Admin: export and ops alerts
 
-**Nº:** 07e  
-**Épico:** [07 — Admin & analytics](./README.md)  
-**Status:** completo  
-**Prioridade:** P0  
-**Depende de:** [07b — Agregados](./07b-platform-events-aggregates.md)  
+**#:** 07e  
+**Epic:** [07 — Admin & analytics](./README.md)  
+**Status:** done  
+**Priority:** P0  
+**Depends on:** [07b — Aggregates](./07b-platform-events-aggregates.md)  
 **Branch:** `feature/admin-ops`
 
-Export CSV, alertas DAU — Fase 4.
+CSV export, DAU alerts — Phase 4.
 
 ---
 
-## Tarefas
+## Tasks
 
-- [x] Export CSV auditado (`Admin::MetricsCsvExporter` — métricas + totais, sem tokens)
-- [x] Alerta e-mail se DAU cai X% (`Admin::DauDropAlertJob` + `ADMIN_ALERT_EMAIL`)
-- [~] Blazer read-only para ops — **descartado** no MVP (CSV + `/admin` suficientes)
+- [x] Audited CSV export (`Admin::MetricsCsvExporter` — metrics + totals, no tokens)
+- [x] Email alert if DAU drops X% (`Admin::DauDropAlertJob` + `ADMIN_ALERT_EMAIL`)
+- [~] Read-only Blazer for ops — **discarded** in the MVP (CSV + `/admin` enough)
 
-**Aceite:** export não inclui tokens de convite.
+**Acceptance:** export does not include invite tokens.

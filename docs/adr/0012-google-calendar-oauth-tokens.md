@@ -1,56 +1,56 @@
-# ADR 0012 — Tokens OAuth Google Calendar (Meet automático)
+# ADR 0012 — Google Calendar OAuth tokens (automatic Meet)
 
 ## Status
 
-Aceito
+accepted
 
-## Contexto
+## Context
 
-O [ADR 0011](0011-google-oauth-sign-in.md) limita o login Google a escopos `email` e `profile`, sem refresh tokens. O [plano 05](../plans/05-google-meet-calendar-api/README.md) exige Meet automático via Calendar API quando o organizador opta por um toggle no evento remoto.
+[ADR 0011](0011-google-oauth-sign-in.md) limits Google Sign-In to `email` and `profile` scopes, with no refresh tokens. [Plan 05](../plans/05-google-meet-calendar-api/README.md) requires automatic Meet via the Calendar API when the organizer opts in with a toggle on a remote event.
 
-Requisitos:
+Requirements:
 
-- OAuth incremental — Calendar só após Google vinculado e ação explícita em Minha conta
-- Persistir refresh token com criptografia em repouso
-- Revogar tokens ao desvincular Google ou revogar Calendar
-- Não convidar participantes Juntos ao evento Calendar (apenas link Meet no app)
-- Falha da API não bloqueia save do evento; fallback manual (plano 03)
+- Incremental OAuth — Calendar only after Google is linked and an explicit action in My account
+- Persist the refresh token with encryption at rest
+- Revoke tokens when unlinking Google or revoking Calendar
+- Do not invite Juntos participants to the Calendar event (Meet link only in the app)
+- API failure does not block event save; manual fallback (plan 03)
 
-## Decisão
+## Decision
 
-1. **Tabela dedicada:** `google_calendar_credentials` (`user_id` único, `access_token`, `refresh_token`, `expires_at`)
-2. **Criptografia:** `ActiveRecord::Encryption` em `access_token` e `refresh_token`
-3. **Provider OmniAuth separado:** `google_calendar` com escopo `calendar.events`, `access_type: offline`, `prompt: consent`
-4. **Pré-requisito:** `UserIdentity` Google existente; e-mail do callback deve coincidir
-5. **Evento:** colunas `create_google_meet` (default `false`), `google_calendar_event_id`, `meet_auto_created`
-6. **Opt-in Meet:** toggle no formulário; remoto sem Meet permanece válido
-7. **Revogação:** destroy de `GoogleCalendarCredential` em revogação Calendar ou unlink Google
-8. **Serviços:** `GoogleCalendar::*` com refresh automático via `google-apis-calendar_v3`
+1. **Dedicated table:** `google_calendar_credentials` (unique `user_id`, `access_token`, `refresh_token`, `expires_at`)
+2. **Encryption:** `ActiveRecord::Encryption` on `access_token` and `refresh_token`
+3. **Separate OmniAuth provider:** `google_calendar` with scope `calendar.events`, `access_type: offline`, `prompt: consent`
+4. **Prerequisite:** existing Google `UserIdentity`; callback email must match
+5. **Event:** columns `create_google_meet` (default `false`), `google_calendar_event_id`, `meet_auto_created`
+6. **Meet opt-in:** toggle on the form; remote without Meet remains valid
+7. **Revocation:** destroy `GoogleCalendarCredential` on Calendar revocation or Google unlink
+8. **Services:** `GoogleCalendar::*` with automatic refresh via `google-apis-calendar_v3`
 
-## Consequências
+## Consequences
 
-### Positivas
+### Positive
 
-- Superfície de ataque menor que Calendar no login inicial
-- Tokens isolados da tabela `user_identities`
-- Meet automático só com intenção explícita do organizador
+- Smaller attack surface than Calendar on initial sign-in
+- Tokens isolated from the `user_identities` table
+- Automatic Meet only with explicit organizer intent
 
-### Negativas
+### Negative
 
-- Chaves de criptografia por ambiente (`ACTIVE_RECORD_ENCRYPTION_*`)
-- Consent screen extra para Calendar
-- Dependência de APIs Google habilitadas no Cloud Console
+- Encryption keys per environment (`ACTIVE_RECORD_ENCRYPTION_*`)
+- Extra consent screen for Calendar
+- Dependence on Google APIs enabled in Cloud Console
 
-## Alternativas consideradas
+## Alternatives considered
 
-| Alternativa | Motivo de rejeição |
-|-------------|-------------------|
-| Estender `user_identities` com tokens | Mistura identidade e escopos sensíveis |
-| Meet sem Calendar (Meet API standalone) | Calendar API é o caminho suportado para `hangoutsMeet` |
-| Meet automático em todo evento remoto | Decisão de produto 2026-06-08 — toggle default off |
+| Alternative | Reason for rejection |
+|-------------|----------------------|
+| Extend `user_identities` with tokens | Mixes identity and sensitive scopes |
+| Meet without Calendar (standalone Meet API) | Calendar API is the supported path for `hangoutsMeet` |
+| Automatic Meet on every remote event | Product decision 2026-06-08 — toggle default off |
 
-## Referências
+## References
 
-- [Plano 05 — Meet Calendar API](../plans/05-google-meet-calendar-api/README.md)
-- [ADR 0011 — Login Google](0011-google-oauth-sign-in.md)
+- [Plan 05 — Meet Calendar API](../plans/05-google-meet-calendar-api/README.md)
+- [ADR 0011 — Google Sign-In](0011-google-oauth-sign-in.md)
 - [Calendar API — conference data](https://developers.google.com/calendar/api/guides/create-events#conferencing)

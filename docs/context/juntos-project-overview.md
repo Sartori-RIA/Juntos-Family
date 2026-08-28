@@ -1,6 +1,6 @@
 # Project: Juntos
 
-> Contexto fundacional do produto. Decisões derivadas em [`docs/adr/`](../adr/), plano MVP em [`docs/plans/01-mvp-product.md`](../plans/01-mvp-product.md).
+> Foundational product context. Derived decisions in [`docs/adr/`](../adr/), MVP plan in [`docs/plans/01-mvp-product.md`](../plans/01-mvp-product.md).
 
 ---
 
@@ -231,7 +231,7 @@ Charge per event:
 * free up to X participants
 * small fee above that threshold
 
-> **Nota:** Monetização via afiliados em wishlists é estratégia complementar documentada em [affiliate-wishlist-monetization.md](affiliate-wishlist-monetization.md), planejada para **após** validação do produto.
+> **Note:** Affiliate monetization on wishlists is a complementary strategy documented in [affiliate-wishlist-monetization.md](affiliate-wishlist-monetization.md), planned for **after** product validation.
 
 ---
 

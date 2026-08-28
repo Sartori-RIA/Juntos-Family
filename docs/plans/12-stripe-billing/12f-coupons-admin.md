@@ -1,118 +1,118 @@
-# Sub-plano 12f — Cupons e presentes (Stripe + admin)
+# Sub-plan 12f — Coupons and gifts (Stripe + admin)
 
-**Nº:** 12f  
-**Épico:** [12 — Stripe billing](./README.md)  
-**Status:** aguardando  
-**Prioridade:** P2  
-**Depende de:** [12c](./12c-stripe-pay-per-event.md), [12d](./12d-stripe-subscription.md), [07 — Admin](../07-admin-analytics-dashboard/README.md)  
+**#:** 12f  
+**Epic:** [12 — Stripe billing](./README.md)  
+**Status:** waiting  
+**Priority:** P2  
+**Depends on:** [12c](./12c-stripe-pay-per-event.md), [12d](./12d-stripe-subscription.md), [07 — Admin](../07-admin-analytics-dashboard/README.md)  
 **Branch:** `feature/stripe-billing`
 
-Cupons de desconto e assinatura de presente — criados pelo **painel admin** e aplicados no **Checkout** (campo promo code) ou via link com código pré-preenchido.
+Discount coupons and gift subscriptions — created from the **admin dashboard** and applied on **Checkout** (promo code field) or via a link with a pre-filled code.
 
 ---
 
-## Objetivo
+## Goal
 
-Organizador da plataforma (você) pode:
+The platform organizer (you) can:
 
-1. **Desconto** — % ou valor fixo em evento avulso ou assinatura anual
-2. **Presente** — cupom 100% (ou valor fixo = preço) para **1 ano ilimitado** sem o destinatário pagar
-3. **Campanha** — código compartilhável (ex.: `NATAL2026`) com limite de usos e validade
-
----
-
-## Decisões de produto
-
-| Decisão | Escolha |
-|---------|---------|
-| Fonte de verdade | **Stripe Coupons + Promotion Codes** — app espelha metadados para admin |
-| Onde aplicar | Stripe Checkout com `allow_promotion_codes: true` + campo opcional no paywall ([12b](./12b-event-creation-paywall.md)) |
-| Presente 100% anual | Coupon `percent_off: 100`, `duration: once`, restrito ao Price anual — **1 redemption** por promotion code |
-| Desconto parcial | `percent_off` ou `amount_off` (BRL); `duration: once` (avulso) ou `once` na primeira fatura anual |
-| Quem cria | **Admin** no painel — não self-service para usuários finais na v1 |
-| Sincronização | Admin cria → API Stripe → persiste `billing_promotion_codes` local (auditoria + listagem) |
-| Revogação | Desativar promotion code no Stripe + flag local `active: false` |
-| Abuso | `max_redemptions`, `redeem_by`, rate limit no checkout ([Rack::Attack](../../AGENTS.md)) |
+1. **Discount** — % or fixed amount on a one-off event or annual subscription
+2. **Gift** — 100% coupon (or fixed amount = price) for **1 unlimited year** without the recipient paying
+3. **Campaign** — shareable code (e.g. `NATAL2026`) with usage limit and validity
 
 ---
 
-## Modelo local (espelho)
+## Product decisions
 
-| Tabela / campo | Uso |
-|----------------|-----|
-| `billing_promotion_codes` | `stripe_promotion_code_id`, `code`, `coupon_type` (`percent` / `amount` / `gift_annual`), `percent_off`, `amount_off_cents`, `max_redemptions`, `times_redeemed`, `redeem_by`, `active`, `created_by_admin_id`, `note` (motivo: “presente Maria”) |
-
-Opcional: `billing_coupon_redemptions` — `user_id`, `promotion_code_id`, `stripe_checkout_session_id`, `redeemed_at`.
+| Decision | Choice |
+|----------|--------|
+| Source of truth | **Stripe Coupons + Promotion Codes** — the app mirrors metadata for admin |
+| Where to apply | Stripe Checkout with `allow_promotion_codes: true` + optional field on the paywall ([12b](./12b-event-creation-paywall.md)) |
+| 100% annual gift | Coupon `percent_off: 100`, `duration: once`, restricted to the annual Price — **1 redemption** per promotion code |
+| Partial discount | `percent_off` or `amount_off` (BRL); `duration: once` (one-off) or `once` on the first annual invoice |
+| Who creates | **Admin** in the dashboard — no end-user self-service in v1 |
+| Sync | Admin creates → Stripe API → persist local `billing_promotion_codes` (audit + listing) |
+| Revocation | Deactivate the promotion code in Stripe + local flag `active: false` |
+| Abuse | `max_redemptions`, `redeem_by`, rate limit on checkout ([Rack::Attack](../../AGENTS.md)) |
 
 ---
 
-## Painel admin
+## Local model (mirror)
 
-Rota sob namespace existente `admin/` ([07a](../07-admin-analytics-dashboard/07a-admin-foundation.md)):
+| Table / field | Use |
+|---------------|-----|
+| `billing_promotion_codes` | `stripe_promotion_code_id`, `code`, `coupon_type` (`percent` / `amount` / `gift_annual`), `percent_off`, `amount_off_cents`, `max_redemptions`, `times_redeemed`, `redeem_by`, `active`, `created_by_admin_id`, `note` (reason: “gift Maria”) |
 
-- [ ] `GET /admin/billing/promotion_codes` — listagem (código, tipo, usos, validade, ativo)
-- [ ] `GET /admin/billing/promotion_codes/new` — formulário
-- [ ] `POST /admin/billing/promotion_codes` — cria Coupon + Promotion Code no Stripe
-- [ ] `PATCH .../toggle` — ativar/desativar
+Optional: `billing_coupon_redemptions` — `user_id`, `promotion_code_id`, `stripe_checkout_session_id`, `redeemed_at`.
 
-**Formulário admin (campos):**
+---
 
-| Campo | Uso |
+## Admin dashboard
+
+Route under the existing `admin/` namespace ([07a](../07-admin-analytics-dashboard/07a-admin-foundation.md)):
+
+- [ ] `GET /admin/billing/promotion_codes` — listing (code, type, uses, validity, active)
+- [ ] `GET /admin/billing/promotion_codes/new` — form
+- [ ] `POST /admin/billing/promotion_codes` — creates Coupon + Promotion Code in Stripe
+- [ ] `PATCH .../toggle` — activate/deactivate
+
+**Admin form (fields):**
+
+| Field | Use |
 |-------|-----|
-| Código | Texto amigável (uppercase, sem espaços) — ou gerar automático `JUNTOS-XXXX` |
-| Tipo | Desconto % · Desconto R$ · Presente anual (100%) |
-| Valor | % ou centavos BRL conforme tipo |
-| Aplica a | Evento avulso · Assinatura anual · Ambos |
-| Máx. usos | Número ou ilimitado |
-| Válido até | Data opcional |
-| Nota interna | Texto livre (ex.: “presente para João”) |
+| Code | Friendly text (uppercase, no spaces) — or auto-generate `JUNTOS-XXXX` |
+| Type | % discount · R$ discount · Annual gift (100%) |
+| Value | % or BRL cents depending on type |
+| Applies to | One-off event · Annual subscription · Both |
+| Max uses | Number or unlimited |
+| Valid until | Optional date |
+| Internal note | Free text (e.g. “gift for João”) |
 
-- [ ] CanCanCan: só `admin?`
+- [ ] CanCanCan: `admin?` only
 - [ ] i18n `config/locales/views/admin/billing/`
-- [ ] Link no menu admin: “Cupons”
+- [ ] Link in the admin menu: “Coupons”
 
 ---
 
-## Fluxo presente (assinatura grátis 1 ano)
+## Gift flow (1 year free subscription)
 
-1. Admin cria promotion code tipo **presente anual** (100% off, 1 uso, restrito ao price anual)
-2. Admin copia código ou gera link: `/billing/upgrade?promo=NATAL-PRESENTE` (logado)
-3. Destinatário aplica no Checkout → assinatura anual ativa sem cobrança na 1ª fatura
-4. Renovação após 12 meses: cobrança normal **ou** cupom `duration: repeating` — **v1: `once`** (só primeiro ano grátis; renovação R$ 100 se não cancelar)
+1. Admin creates a promotion code of type **annual gift** (100% off, 1 use, restricted to the annual price)
+2. Admin copies the code or generates a link: `/billing/upgrade?promo=NATAL-PRESENTE` (signed in)
+3. Recipient applies it on Checkout → annual subscription active with no charge on the 1st invoice
+4. Renewal after 12 months: normal charge **or** coupon `duration: repeating` — **v1: `once`** (only first year free; renewal R$ 100 if they do not cancel)
 
-Documentar expectativa no admin ao criar presente.
+Document the expectation in admin when creating a gift.
 
 ---
 
-## Integração Checkout ([12c](./12c-stripe-pay-per-event.md), [12d](./12d-stripe-subscription.md))
+## Checkout integration ([12c](./12c-stripe-pay-per-event.md), [12d](./12d-stripe-subscription.md))
 
-- [ ] `allow_promotion_codes: true` nas Sessions
-- [ ] Passar `discounts: [{ promotion_code: ... }]` quando URL traz `?promo=`
-- [ ] Validar código ativo e aplicável ao `price_id` antes de criar session
-- [ ] Mensagem de erro i18n se código inválido/expirado/esgotado
+- [ ] `allow_promotion_codes: true` on Sessions
+- [ ] Pass `discounts: [{ promotion_code: ... }]` when the URL has `?promo=`
+- [ ] Validate the code is active and applicable to the `price_id` before creating the session
+- [ ] i18n error message if the code is invalid/expired/exhausted
 
 ---
 
 ## Webhooks
 
-- [ ] `customer.discount.created` / `checkout.session.completed` — incrementar `times_redeemed` local
-- [ ] Idempotência com demais eventos Stripe
+- [ ] `customer.discount.created` / `checkout.session.completed` — increment local `times_redeemed`
+- [ ] Idempotency with other Stripe events
 
 ---
 
-## Testes
+## Tests
 
-- [ ] Service spec: `Admin::Billing::CreatePromotionCode` com Stripe mock
-- [ ] Request spec: admin CRUD + não-admin 403
-- [ ] Request spec: checkout com promo válido aplica desconto (fixture)
+- [ ] Service spec: `Admin::Billing::CreatePromotionCode` with Stripe mock
+- [ ] Request spec: admin CRUD + non-admin 403
+- [ ] Request spec: checkout with a valid promo applies the discount (fixture)
 
-**Aceite:** admin cria cupom sem abrir Stripe Dashboard; usuário aplica no paywall; presente anual de 1 uso funciona em test mode.
+**Acceptance:** admin creates a coupon without opening the Stripe Dashboard; user applies it on the paywall; 1-use annual gift works in test mode.
 
 ---
 
-## Fora de escopo (12f v1)
+## Out of scope (12f v1)
 
-- Usuário final criar cupom
-- Programa de indicação (referral)
-- Cupom empilhável
-- Export CSV de redemptions (admin vê listagem simples)
+- End user creating a coupon
+- Referral program
+- Stackable coupons
+- CSV export of redemptions (admin sees a simple listing)

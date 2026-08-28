@@ -1,32 +1,32 @@
-# Sub-plano 06c — UI de resorteio e transferência de par
+# Sub-plan 06c — Redraw and pair-transfer UI
 
-**Nº:** 06c  
-**Épico:** [06 — Notificações pós-sorteio](./README.md)  
-**Status:** completo  
-**Prioridade:** P3  
-**Depende de:** [06b — Alertas RSVP](./06b-rsvp-decline-alerts.md)  
+**#:** 06c  
+**Epic:** [06 — Post-draw notifications](./README.md)  
+**Status:** done  
+**Priority:** P3  
+**Depends on:** [06b — RSVP alerts](./06b-rsvp-decline-alerts.md)  
 **Branch:** `feature/draw-reassignment-ui`
 
-Ações do organizador após desistência — **não** automáticas no primeiro release.
+Organizer actions after a decline — **not** automatic in the first release.
 
 ---
 
-## Opções de produto
+## Product options
 
-| Ação | Descrição |
-|------|-----------|
-| Resorteio total | Invalida draw; novo sorteio |
-| Reparo de cadeia | Quem tirava o desistente passa a tirar quem ele tirava (automático) |
-| Manter | Organizador resolve fora do app |
+| Action | Description |
+|--------|-------------|
+| Full redraw | Invalidates the draw; new draw |
+| Chain repair | Whoever drew the person who declined now draws who they drew (automatic) |
+| Keep | Organizer resolves outside the app |
 
 ---
 
-## Tarefas
+## Tasks
 
-- [x] Banner “Ação necessária” no evento sorteado (`_organizer_action_banner`)
-- [x] Serviço `Events::ChainRepair` (reparo automático da cadeia + exclusões)
-- [x] Serviço `Events::Redraw` (reutilizar draw existente)
-- [x] E-mails aos pares afetados após ação (`NotifyPairReassignmentJob`)
-- [x] Specs: exclusões respeitadas; redraw e dismiss
+- [x] “Action needed” banner on the drawn event (`_organizer_action_banner`)
+- [x] Service `Events::ChainRepair` (automatic chain repair + exclusions)
+- [x] Service `Events::Redraw` (reuse existing draw)
+- [x] Emails to affected pairs after the action (`NotifyPairReassignmentJob`)
+- [x] Specs: exclusions respected; redraw and dismiss
 
-**Aceite:** organizador escolhe ação explicitamente; sorteio permanece válido ou é refeito com consentimento.
+**Acceptance:** organizer chooses the action explicitly; the draw stays valid or is redone with consent.

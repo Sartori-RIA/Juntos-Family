@@ -1,66 +1,66 @@
-# UX de monetização
+# Monetization UX
 
-Guidelines para implementação de receita (afiliados e premium) sem comprometer a identidade do produto.
+Guidelines for implementing revenue (affiliates and premium) without compromising product identity.
 
-## Princípios
+## Principles
 
-### 1. Invisível no happy path
+### 1. Invisible on the happy path
 
-A transformação de URL em link de afiliado acontece **no servidor**, sem UI extra no fluxo de adicionar item. O usuário cola o link; o sistema cuida do resto.
+URL-to-affiliate-link transformation happens **on the server**, with no extra UI in the add-item flow. The user pastes the link; the system handles the rest.
 
-### 2. Nunca spammy
+### 2. Never spammy
 
-Proibido no MVP e além:
+Forbidden in the MVP and beyond:
 
-- Banners promocionais em wishlists
-- Pop-ups de "compre agora"
-- Badges agressivos ("OFERTA", "COMPRE")
-- Reordenação de itens por comissão
-- Sugestões de produto não solicitadas
+- Promotional banners on wishlists
+- "Buy now" pop-ups
+- Aggressive badges ("DEAL", "BUY")
+- Reordering items by commission
+- Unsolicited product suggestions
 
-### 3. Nunca ad-driven
+### 3. Never ad-driven
 
-Wishlist não é espaço publicitário. Itens vêm **somente** do usuário dono da lista (MVP). Curadoria algorítmica fica fora do escopo inicial.
+A wishlist is not ad space. Items come **only** from the list owner (MVP). Algorithmic curation is out of initial scope.
 
-### 4. Conveniência > conversão
+### 4. Convenience > conversion
 
-O objetivo UX é ajudar quem vai comprar o presente a abrir o produto certo — não maximizar cliques a qualquer custo.
+The UX goal is to help the gift buyer open the right product — not to maximize clicks at any cost.
 
-## Padrões de interface (MVP)
+## Interface patterns (MVP)
 
-| Elemento | Diretriz |
-|----------|----------|
-| Link do item | Texto do usuário ou título opcional; abre URL afiliada em nova aba |
-| Adicionar item | Campo URL + opcionais (faixa de preço, notas); sem wizard comercial |
-| Lista de itens | Ordem definida pelo usuário; sem destaque pago |
-| Erro URL inválida | Mensagem clara, tom neutro, sem upsell |
+| Element | Guideline |
+|---------|-----------|
+| Item link | User text or optional title; opens the affiliate URL in a new tab |
+| Add item | URL field + optionals (price range, notes); no commercial wizard |
+| Item list | Order defined by the user; no paid highlighting |
+| Invalid URL error | Clear message, neutral tone, no upsell |
 
-## Tom de voz
+## Voice
 
-- Neutro e informativo em erros e avisos
-- Evitar linguagem de vendas ("aproveite", "imperdível")
-- Manter tom caloroso do restante do app em copy social
+- Neutral and informative in errors and notices
+- Avoid sales language ("don't miss this", "limited offer")
+- Keep the rest of the app's warm tone in social copy
 
-## Premium e cobrança por evento
+## Premium and per-event billing
 
-Plano de implementação: [12 — Stripe billing](../plans/12-stripe-billing/README.md) · [ADR 0014](../adr/0014-stripe-freemium-billing.md) (3 eventos grátis · R$ 10/evento · R$ 100/ano ilimitado).
+Implementation plan: [12 — Stripe billing](../plans/12-stripe-billing/README.md) · [ADR 0014](../adr/0014-stripe-freemium-billing.md) (3 free events · R$ 10/event · R$ 100/year unlimited).
 
-- Separar visualmente benefícios de assinatura de monetização por afiliado
-- Usuário free **não** deve sentir que wishlist é "versão degradada"
-- Afiliados sustentam free; assinatura remove **limite de eventos**, não features básicas do evento
-- Paywall na criação do 4º evento — tom informativo, duas opções claras (R$ 10 avulso vs R$ 100/ano)
-- Landing com seção **Planos** antes do cadastro — mesma tabela de preços, sem urgência falsa
-- Cupons só via admin ou código no checkout — nunca pop-up de “oferta limitada”
+- Visually separate subscription benefits from affiliate monetization
+- Free users **must not** feel that the wishlist is a "degraded version"
+- Affiliates sustain free; the subscription removes the **event limit**, not basic event features
+- Paywall on creating the 4th event — informative tone, two clear options (R$ 10 one-off vs R$ 100/year)
+- Landing **Plans** section before sign-up — same pricing table, no fake urgency
+- Coupons only via admin or a checkout code — never a "limited offer" pop-up
 
-## Checklist antes de ship
+## Checklist before shipping
 
-- [ ] Fluxo testado sem elementos que pareçam anúncio
-- [ ] Aviso de transparência presente (ver [affiliate-transparency.md](affiliate-transparency.md))
-- [ ] Links abrem marketplace externo (sem iframe/checkout interno)
-- [ ] Nenhum tracking invasivo além do necessário para afiliados
+- [ ] Flow tested with no elements that look like ads
+- [ ] Transparency notice present (see [affiliate-transparency.md](affiliate-transparency.md))
+- [ ] Links open an external marketplace (no iframe/in-app checkout)
+- [ ] No invasive tracking beyond what affiliates require
 
-## Referências
+## References
 
-- [Filosofia de produto](product-philosophy.md)
-- [Transparência de afiliados](affiliate-transparency.md)
+- [Product philosophy](product-philosophy.md)
+- [Affiliate transparency](affiliate-transparency.md)
 - [ADR 0001](../adr/0001-affiliate-monetization-strategy.md)

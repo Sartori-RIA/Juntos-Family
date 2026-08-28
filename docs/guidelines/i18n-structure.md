@@ -1,16 +1,16 @@
-# Estrutura de I18n
+# I18n structure
 
-Organização de traduções do Juntos Family.
+How translations are organized in Juntos Family.
 
-## Princípio
+## Principle
 
-Arquivos separados por **domínio** e **locale**, não um monolito por idioma.
+Separate files by **domain** and **locale**, not a monolith per language.
 
 ## Layout
 
 ```
 config/locales/
-├── app/                      # global: nome do app, tagline
+├── app/                      # global: app name, tagline
 │   ├── pt-BR.yml
 │   ├── en.yml
 │   └── es.yml
@@ -27,12 +27,12 @@ config/locales/
 │   └── registrations/
 ├── mailers/
 │   └── application/
-└── errors/                   # form_header, mensagens compartilhadas
+└── errors/                   # form_header, shared messages
 ```
 
-## Formato de arquivo
+## File format
 
-Cada arquivo começa com a chave do locale:
+Each file starts with the locale key:
 
 ```yaml
 # config/locales/models/user/pt-BR.yml
@@ -52,37 +52,37 @@ pt-BR:
     sign_in: Entrar
 ```
 
-## Locales suportados
+## Supported locales
 
-| Locale | Papel |
-|--------|--------|
-| `pt-BR` | **Default** — copy primário |
-| `en` | Secundário |
-| `es` | Secundário |
+| Locale | Role |
+|--------|------|
+| `pt-BR` | **Default** — primary copy |
+| `en` | Secondary |
+| `es` | Secondary |
 
-Configurado em `config/application.rb` (`default_locale`, `available_locales`).
+Configured in `config/application.rb` (`default_locale`, `available_locales`).
 
-Traduções padrão Rails e Devise vêm das gems **`rails-i18n`** e **`devise-i18n`**. O projeto mantém YAML próprio só para copy específico do Juntos (views, mailers de domínio, etc.).
+Default Rails and Devise translations come from the **`rails-i18n`** and **`devise-i18n`** gems. The project keeps its own YAML only for Juntos-specific copy (views, domain mailers, etc.).
 
-## Onde colocar novas strings
+## Where to put new strings
 
-| Tipo | Pasta |
+| Type | Folder |
 |------|--------|
-| Model / atributo AR | `config/locales/models/<model>/` |
+| Model / AR attribute | `config/locales/models/<model>/` |
 | View / controller flash | `config/locales/views/<feature>/` |
 | Mailer | `config/locales/mailers/<mailer>/` |
 | App-wide | `config/locales/app/` |
-| Erros genéricos | `config/locales/errors/` |
+| Generic errors | `config/locales/errors/` |
 
-Ao adicionar feature nova, criar **os três locales** (pt-BR, en, es) no mínimo com pt-BR completo.
+When adding a new feature, create **all three locales** (pt-BR, en, es) with at least complete pt-BR.
 
-## Código
+## Code
 
-- Chaves I18n em **inglês** (`sessions.sign_in`)
-- Valores traduzidos nos YAML
-- Views: `t(".title")` ou `t("sessions.new.title")`
+- I18n keys in **English** (`sessions.sign_in`)
+- Translated values in the YAML files
+- Views: `t(".title")` or `t("sessions.new.title")`
 
-## Referências
+## References
 
 - [stack-preferences.md](stack-preferences.md)
 - [language-conventions.md](language-conventions.md)

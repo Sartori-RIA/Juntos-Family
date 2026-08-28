@@ -1,49 +1,49 @@
-# Plano 04 — Vinculação proativa de conta Google _(épico)_
+# Plan 04 — Proactive Google account linking _(epic)_
 
-**Nº:** 04  
-**Arquivo:** `04-google-account-linking/README.md`  
-**Status:** completo  
-**Prioridade:** P2  
-**Depende de:** [03 — Landing + Google](../03-landing-google-meet.md)  
+**#:** 04  
+**File:** `04-google-account-linking/README.md`  
+**Status:** done  
+**Priority:** P2  
+**Depends on:** [03 — Landing + Google](../03-landing-google-meet.md)  
 **Branch:** `feature/google-account-linking`  
 **Backlog:** [BL-002](../99-backlog.md), [BL-003](../99-backlog.md)
 
-Um único `User` por pessoa — e-mail/senha e Google no mesmo cadastro.
+One `User` per person — email/password and Google on the same account.
 
-> **Pré-requisito para:** [05 — Meet Calendar API](../05-google-meet-calendar-api/README.md)
-
----
-
-## Objetivo
-
-| Persona | Resultado |
-|---------|-----------|
-| Usuário com senha | Vincula Google em **Minha conta** |
-| Login social com e-mail existente | Fluxo reativo com senha |
-| Usuário só Google | Pode definir senha e desvincular Google (com senha) |
+> **Prerequisite for:** [05 — Meet Calendar API](../05-google-meet-calendar-api/README.md)
 
 ---
 
-## Sub-planos
+## Goal
 
-| Nº | Entrega | Status |
-|----|---------|--------|
-| [04a](./04a-google-link-my-account.md) | Vincular em Minha conta | completo |
-| [04b](./04b-google-unlink.md) | Desvincular Google | completo |
-| [04c](./04c-google-link-login-flow.md) | Polish fluxo no login | completo |
-| [04d](./04d-google-link-onboarding-copy.md) | Copy cadastro/login | completo |
-
----
-
-## Definição de pronto (épico)
-
-- [x] Sub-planos 04a–04d completos
-- [x] Specs request + service verdes
-- [x] Status **completo** neste arquivo e no [README](../README.md)
+| Persona | Outcome |
+|---------|---------|
+| User with password | Links Google in **My account** |
+| Social login with existing email | Reactive flow with password |
+| Google-only user | Can set a password and unlink Google (with password) |
 
 ---
 
-## Referências
+## Sub-plans
+
+| # | Delivery | Status |
+|---|----------|--------|
+| [04a](./04a-google-link-my-account.md) | Link in My account | done |
+| [04b](./04b-google-unlink.md) | Unlink Google | done |
+| [04c](./04c-google-link-login-flow.md) | Polish login flow | done |
+| [04d](./04d-google-link-onboarding-copy.md) | Sign-up/login copy | done |
+
+---
+
+## Definition of done (epic)
+
+- [x] Sub-plans 04a–04d done
+- [x] Request + service specs green
+- [x] Status **done** in this file and in the [README](../README.md)
+
+---
+
+## References
 
 - [ADR 0011](../../adr/0011-google-oauth-sign-in.md)
 - `app/services/users/google_oauth_link_account.rb`

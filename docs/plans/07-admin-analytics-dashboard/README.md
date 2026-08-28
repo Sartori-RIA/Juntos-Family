@@ -1,70 +1,70 @@
-# Plano 07 — Painel Admin e Analytics _(épico)_
+# Plan 07 — Admin dashboard and analytics _(epic)_
 
-**Nº:** 07  
-**Arquivo:** `07-admin-analytics-dashboard/README.md`  
-**Status:** completo  
-**Prioridade:** P0  
-**Depende de:** [01 — MVP](../01-mvp-product.md), deploy validação  
+**#:** 07  
+**File:** `07-admin-analytics-dashboard/README.md`  
+**Status:** done  
+**Priority:** P0  
+**Depends on:** [01 — MVP](../01-mvp-product.md), validation deploy  
 **Branch:** `feature/admin-analytics`  
 **Backlog:** [BL-013](../99-backlog.md)–[BL-014](../99-backlog.md)
 
-Dashboard interno: usuários, ativos, uso, geografia, tráfego. **Não** é painel do organizador de evento.
+Internal dashboard: users, actives, usage, geography, traffic. **Not** the event-organizer dashboard.
 
 > **ADR:** [0013](../../adr/0013-admin-analytics-policy.md)
 
 ---
 
-## Objetivo
+## Goal
 
-Responder: quantos cadastros, quem volta (DAU/WAU/MAU), funil convite→RSVP→sorteio, países, rotas.
-
----
-
-## Princípios
-
-1. Monolith Rails ([ADR 0005](../../adr/0005-rails-monolith-architecture.md))
-2. Eventos first-party antes de PostHog/Plausible
-3. Agregados diários na UI — não full scan
-4. LGPD: minimizar PII; admin **só via console**
+Answer: how many sign-ups, who comes back (DAU/WAU/MAU), invite→RSVP→draw funnel, countries, routes.
 
 ---
 
-## Sub-planos
+## Principles
 
-| Nº | Entrega | Esforço | Status |
-|----|---------|---------|--------|
-| [07a](./07a-admin-foundation.md) | Admin + overview SQL | P | completo |
-| [07b](./07b-platform-events-aggregates.md) | Event log + gráficos | M | completo |
-| [07c](./07c-admin-geography.md) | Países e locale | M | completo |
-| [07d](./07d-admin-traffic.md) | Ahoy + tráfego | M–G | completo |
-| [07e](./07e-admin-ops-exports.md) | CSV + alertas | G | completo |
-
-**Ordem:** 07a → 07b → 07c → 07d → 07e
+1. Rails monolith ([ADR 0005](../../adr/0005-rails-monolith-architecture.md))
+2. First-party events before PostHog/Plausible
+3. Daily aggregates in the UI — not a full scan
+4. LGPD (Brazilian data-protection law): minimize PII; admin **only via console**
 
 ---
 
-## Métricas (referência)
+## Sub-plans
 
-| Área | Exemplos |
+| # | Delivery | Effort | Status |
+|---|----------|--------|--------|
+| [07a](./07a-admin-foundation.md) | Admin + SQL overview | S | done |
+| [07b](./07b-platform-events-aggregates.md) | Event log + charts | M | done |
+| [07c](./07c-admin-geography.md) | Countries and locale | M | done |
+| [07d](./07d-admin-traffic.md) | Ahoy + traffic | M–L | done |
+| [07e](./07e-admin-ops-exports.md) | CSV + alerts | L | done |
+
+**Order:** 07a → 07b → 07c → 07d → 07e
+
+---
+
+## Metrics (reference)
+
+| Area | Examples |
 |------|----------|
-| Usuários | total, novos, ativação 7d |
-| Ativos | DAU/WAU/MAU organizadores; convidados via token |
-| Produto | eventos, convites, sorteios, wishlists |
+| Users | total, new, 7d activation |
+| Actives | DAU/WAU/MAU organizers; guests via token |
+| Product | events, invites, draws, wishlists |
 | Geo | `country_code`, locale pt-BR/en/es |
 
-Instrumentação: `PlatformAnalytics.track` — ver [07b](./07b-platform-events-aggregates.md).
+Instrumentation: `PlatformAnalytics.track` — see [07b](./07b-platform-events-aggregates.md).
 
 ---
 
-## Definição de pronto (épico)
+## Definition of done (epic)
 
-- [x] 07a–07e entregues
-- [ ] Política de privacidade atualizada antes de tracking em prod _(operacional)_
-- [x] Blazer opcional descartado — CSV + painel cobrem validação
+- [x] 07a–07e delivered
+- [ ] Privacy policy updated before tracking in prod _(operational)_
+- [x] Optional Blazer discarded — CSV + dashboard cover validation
 
 ---
 
-## Referências
+## References
 
-- [Métricas de produto](../../context/juntos-project-overview.md)
+- [Product metrics](../../context/juntos-project-overview.md)
 - [02 — CanCanCan](../02-cancancan-authorization/README.md)

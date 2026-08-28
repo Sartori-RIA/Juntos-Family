@@ -1,20 +1,20 @@
-# Sub-plano 04a — Vincular Google em Minha conta
+# Sub-plan 04a — Link Google in My account
 
-**Nº:** 04a  
-**Épico:** [04 — Vinculação Google](./README.md)  
-**Status:** completo  
-**Prioridade:** P2  
-**Depende de:** [03 — Landing + Google](../03-landing-google-meet.md)  
+**#:** 04a  
+**Epic:** [04 — Google linking](./README.md)  
+**Status:** done  
+**Priority:** P2  
+**Depends on:** [03 — Landing + Google](../03-landing-google-meet.md)  
 **Branch:** `feature/google-account-linking`
 
 ---
 
-## Tarefas
+## Tasks
 
 - [x] `Users::GoogleOauthLinkAccount` — result (`:success`, `:email_mismatch`, `:already_linked`, `:uid_taken`, `:failure`)
-- [x] `OmniauthCallbacksController`: se `user_signed_in?` → link mode
-- [x] Seção **Contas conectadas** em `devise/registrations/edit`
+- [x] `OmniauthCallbacksController`: if `user_signed_in?` → link mode
+- [x] **Connected accounts** section on `devise/registrations/edit`
 - [x] i18n pt-BR, en, es
-- [x] Specs: callback logado, mismatch, já vinculado
+- [x] Specs: signed-in callback, mismatch, already linked
 
-**Aceite:** `maria@example.com` + senha vincula Google do mesmo e-mail; login por senha ou Google continua funcionando.
+**Acceptance:** `maria@example.com` + password links Google of the same email; login by password or Google still works.

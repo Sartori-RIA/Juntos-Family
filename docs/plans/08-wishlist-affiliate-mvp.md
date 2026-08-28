@@ -1,46 +1,46 @@
-# Plano 08 — Wishlist com afiliados (pós-validação)
+# Plan 08 — Wishlist with affiliates (post-validation)
 
-**Nº:** 08  
-**Arquivo:** `08-wishlist-affiliate-mvp.md`  
-**Status:** aguardando  
-**Prioridade:** P3  
-**Depende de:** [01 — MVP Produto](./01-mvp-product.md), validação de produto, contas de afiliado  
+**#:** 08  
+**File:** `08-wishlist-affiliate-mvp.md`  
+**Status:** waiting  
+**Priority:** P3  
+**Depends on:** [01 — Product MVP](./01-mvp-product.md), product validation, affiliate accounts  
 **Branch:** `feature/wishlist-affiliates`
 
-Plano técnico para transformação de URLs em links de afiliado. **Não faz parte do MVP inicial** — implementar após validação do produto.
+Technical plan to transform URLs into affiliate links. **Not part of the initial MVP** — implement after product validation.
 
-Ver: [ADR 0007](../adr/0007-free-during-validation.md), [MVP Produto](01-mvp-product.md) (Fase 5 — wishlist com URLs validadas).
+See: [ADR 0007](../adr/0007-free-during-validation.md), [Product MVP](01-mvp-product.md) (Phase 5 — wishlist with validated URLs).
 
-## Objetivo
+## Goal
 
-Monetizar wishlists convertendo URLs de marketplaces com programa de afiliado (ML, Shopee, Amazon BR). Demais lojas continuam com URL original — ver [ADR 0008](../adr/0008-wishlist-open-url-policy.md).
+Monetize wishlists by converting URLs from marketplaces with an affiliate program (ML, Shopee, Amazon BR). Other stores keep the original URL — see [ADR 0008](../adr/0008-wishlist-open-url-policy.md).
 
-## Pré-requisito
+## Prerequisite
 
-Fase 5 do MVP concluída: wishlist + `UrlSafetyValidator` + testes.
+MVP Phase 5 complete: wishlist + `UrlSafetyValidator` + tests.
 
-## Fases
+## Phases
 
-### Fase 0 — Pré-requisitos
+### Phase 0 — Prerequisites
 
-- [x] Contexto de produto documentado
-- [x] ADRs e guidelines publicados
-- [x] Política de URLs abertas ([ADR 0008](../adr/0008-wishlist-open-url-policy.md))
-- [ ] Contas e IDs de afiliado: Mercado Livre, Shopee, Amazon BR
-- [ ] Documentar parâmetros de afiliado por marketplace (tabela abaixo)
+- [x] Product context documented
+- [x] ADRs and guidelines published
+- [x] Open URL policy ([ADR 0008](../adr/0008-wishlist-open-url-policy.md))
+- [ ] Affiliate accounts and IDs: Mercado Livre, Shopee, Amazon BR
+- [ ] Document affiliate parameters per marketplace (table below)
 
-### Fase 1 — Campos de afiliado
+### Phase 1 — Affiliate fields
 
-Estender `WishlistItem`:
+Extend `WishlistItem`:
 
-| Campo | Tipo | Notas |
+| Field | Type | Notes |
 |-------|------|-------|
-| `affiliate_url` | string | null se marketplace sem programa |
+| `affiliate_url` | string | null if marketplace has no program |
 | `marketplace` | string | `mercado_livre`, `shopee`, `amazon_br`, `other` |
 
-URL sempre passa por `UrlSafetyValidator` **antes** de qualquer transformação.
+The URL always goes through `UrlSafetyValidator` **before** any transformation.
 
-### Fase 2 — Serviço de afiliados
+### Phase 2 — Affiliate service
 
 ```
 app/services/affiliate/
@@ -52,7 +52,7 @@ app/services/affiliate/
   amazon_br_link_builder.rb
 ```
 
-**Fluxo:**
+**Flow:**
 
 ```
 URL input → UrlSafetyValidator → MarketplaceDetector
@@ -60,44 +60,44 @@ URL input → UrlSafetyValidator → MarketplaceDetector
            → (if other) store normalized original only
 ```
 
-### Fase 3 — Controllers
+### Phase 3 — Controllers
 
-- Processar afiliado no **create/update**, não on read
-- Revalidar URL em update
+- Process affiliate on **create/update**, not on read
+- Revalidate URL on update
 
-### Fase 4 — UI
+### Phase 4 — UI
 
-- Aviso de transparência ([guideline](../guidelines/affiliate-transparency.md))
-- Sem mudança visual agressiva; link continua discreto
+- Transparency notice ([guideline](../guidelines/affiliate-transparency.md))
+- No aggressive visual change; the link stays discreet
 
-### Fase 5 — Observabilidade
+### Phase 5 — Observability
 
-- Log: conversão afiliado ok/falha, marketplace `other`
-- Métricas por marketplace
+- Log: affiliate conversion ok/fail, marketplace `other`
+- Metrics per marketplace
 
-## Parâmetros de afiliado (placeholder)
+## Affiliate parameters (placeholder)
 
-> Não commitar secrets.
+> Do not commit secrets.
 
-| Marketplace | Parâmetro(s) | Credencial env |
+| Marketplace | Parameter(s) | Env credential |
 |-------------|--------------|----------------|
 | Mercado Livre | TBD | `AFFILIATE_ML_ID` |
 | Shopee | TBD | `AFFILIATE_SHOPEE_ID` |
 | Amazon BR | `tag` | `AFFILIATE_AMAZON_TAG` |
 
-## Critérios de aceite
+## Acceptance criteria
 
-1. URL Magalu (sem afiliado) continua funcionando como no MVP
-2. URL ML/Shopee/Amazon BR gera `affiliate_url` distinta
-3. URL maliciosa rejeitada igual ao MVP
-4. Testes: validator + detector + builders
-5. Aviso de transparência visível
+1. Magalu URL (no affiliate) still works as in the MVP
+2. ML/Shopee/Amazon BR URL generates a distinct `affiliate_url`
+3. Malicious URL rejected the same as the MVP
+4. Tests: validator + detector + builders
+5. Transparency notice visible
 
-## Entrega
+## Delivery
 
-Plano **completo** em um ciclo — validator já existe do MVP; este plano adiciona camada afiliado sem quebrar lojas genéricas.
+Plan **done** in one cycle — validator already exists from the MVP; this plan adds the affiliate layer without breaking generic stores.
 
-## Referências
+## References
 
 - [ADR 0004](../adr/0004-brazil-marketplace-priority.md)
 - [ADR 0008](../adr/0008-wishlist-open-url-policy.md)

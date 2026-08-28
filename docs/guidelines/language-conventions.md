@@ -1,58 +1,58 @@
-# Convenções de idioma
+# Language conventions
 
-Regra do projeto: **documentação para IA em português; código em inglês.**
+Project rule: **documentation in English; executable code in English.** Product UI strings stay in I18n YAML (pt-BR, en, es).
 
-## Documentação (português)
+## Documentation (English)
 
-Escrever em **português brasileiro**:
+Write in **US English**:
 
-| Tipo | Exemplos |
+| Type | Examples |
 |------|----------|
 | ADRs | `docs/adr/*.md` |
 | Guidelines | `docs/guidelines/*.md` |
-| Planos | `docs/plans/NN-slug/` (épico) · `NN-slug/NNx-*.md` (sub) · `NN-slug.md` (plano único) — ver [plans/README.md](../plans/README.md) |
-| Índices | `docs/README.md`, `docs/adr/README.md` |
-| Instruções para agentes | `AGENTS.md` |
+| Plans | `docs/plans/NN-slug/` (epic) · `NN-slug/NNx-*.md` (sub) · `NN-slug.md` (single plan) — see [plans/README.md](../plans/README.md) |
+| Indexes | `docs/README.md`, `docs/adr/README.md` |
+| Agent instructions | `AGENTS.md` |
 
-### Contexto do stakeholder
+### Stakeholder context
 
-Arquivos em `docs/context/` podem permanecer no idioma original (ex.: inglês) quando forem transcrição literal de input externo. **Novos** documentos de contexto produzidos pela equipe ou por IA devem ser em português, com resumo em PT quando a fonte for outro idioma.
+Files in `docs/context/` should be English. If you quote an external source in another language, add a short English summary.
 
-### Exceções
+### Exceptions
 
-- Termos técnicos consagrados em inglês (ADR, MVP, commit, pull request) — ok manter
-- Nomes de classes, métodos, gems e flags — sempre inglês, mesmo dentro de docs
+- Established English technical terms (ADR, MVP, commit, pull request) stay as-is
+- Class, method, gem, and flag names are always English, including inside docs
 
-## Código (inglês)
+## Code (English)
 
-Todo código executável e identificadores em **inglês**:
+All executable code and identifiers in **English**:
 
-| Elemento | Exemplo |
+| Element | Example |
 |----------|---------|
-| Classes e módulos | `WishlistItem`, `UrlSafetyValidator` |
-| Métodos e variáveis | `assign_participant`, `affiliate_url` |
-| Arquivos e pastas | `app/services/wishlist/url_safety_validator.rb` |
+| Classes and modules | `WishlistItem`, `UrlSafetyValidator` |
+| Methods and variables | `assign_participant`, `affiliate_url` |
+| Files and folders | `app/services/wishlist/url_safety_validator.rb` |
 | Migrations | `create_wishlist_items` |
-| Rotas | `/events/:id/participants` |
-| I18n keys | `wishlist.url_invalid` (valores traduzidos em `config/locales/`) |
-| Comentários no código | inglês, breves, só quando necessário |
-| Mensagens de commit | inglês, curtas — ver [git-workflow.md](git-workflow.md) |
-| Testes | RSpec em `spec/` — descrições em inglês |
-| Estilo Ruby | RuboCop Rails Omakase — ver [ruby-rails-standards.md](ruby-rails-standards.md) |
+| Routes | `/events/:id/participants` |
+| I18n keys | `wishlist.url_invalid` (translated values in `config/locales/`) |
+| Code comments | English, brief, only when needed |
+| Commit messages | English, short — see [git-workflow.md](git-workflow.md) |
+| Tests | RSpec in `spec/` — descriptions in English |
+| Ruby style | RuboCop Rails Omakase — see [ruby-rails-standards.md](ruby-rails-standards.md) |
 
-## Interface do usuário
+## User interface
 
-Copy visível ao usuário final: **português** (locale primário `pt-BR`). Chaves i18n em inglês; strings em arquivos YAML.
+End-user copy: **pt-BR** (primary), plus **en** and **es**. I18n keys in English; strings in YAML files.
 
-## Checklist para agentes de IA
+## Checklist for AI agents
 
-- [ ] ADR/guideline/plano novo → português
-- [ ] Model, service, spec novo → nomes e comentários em inglês
-- [ ] Mensagem ao usuário na UI → `pt-BR` via I18n
-- [ ] Commit message → inglês, imperativo, curto
-- [ ] `bundle exec rspec` / `bin/ci` limpos antes de PR
+- [ ] New ADR / guideline / plan → English
+- [ ] New model, service, spec → English names and comments
+- [ ] User-facing UI string → I18n (`pt-BR` / `en` / `es`)
+- [ ] Commit message → English, imperative, short
+- [ ] `bundle exec rspec` / `bin/ci` clean before a PR
 
-## Referências
+## References
 
 - [Git workflow](git-workflow.md)
 - [AGENTS.md](../../AGENTS.md)

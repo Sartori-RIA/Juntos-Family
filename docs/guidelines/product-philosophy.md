@@ -1,53 +1,53 @@
-# Filosofia de produto — Juntos
+# Product philosophy — Juntos
 
-Princípios que governam o que o Juntos **é** e o que **não deve se tornar**.
+Principles that govern what Juntos **is** and what it **must not become**.
 
-## Identidade central
+## Core identity
 
-O Juntos começou como amigo secreto e evoluiu para uma plataforma **social e emocional** — organiza eventos privados, sorteios e wishlists para famílias e grupos à distância. Não é "mais um gerador de Secret Santa."
+Juntos started as Secret Santa and evolved into a **social and emotional** platform — it organizes private events, draws, and wishlists for families and groups at a distance. It is not "yet another Secret Santa generator."
 
-Posicionamento: *"Together, even when apart."* / *"Celebrate with the people who matter."*
+Positioning: *"Together, even when apart."* / *"Celebrate with the people who matter."*
 
-A experiência deve priorizar:
+The experience should prioritize:
 
-- Conexão entre participantes
-- Facilidade de organização
-- Momentos significativos (não transações)
+- Connection among participants
+- Ease of organizing
+- Meaningful moments (not transactions)
 
-## O que NÃO somos
+## What we are NOT
 
-| Anti-padrão | Por quê |
-|-------------|---------|
-| App de ecommerce | Desloca foco de pessoas para catálogo e checkout |
-| Marketplace / vitrine de produtos | Transforma wishlist em loja |
-| Experiência ad-heavy | Erosiona confiança e identidade emocional |
+| Anti-pattern | Why |
+|--------------|-----|
+| Ecommerce app | Shifts focus from people to catalog and checkout |
+| Marketplace / product showcase | Turns the wishlist into a store |
+| Ad-heavy experience | Erodes trust and emotional identity |
 
-Monetização existe para **sustentar** a experiência social, não para substituí-la.
+Monetization exists to **sustain** the social experience, not to replace it.
 
-## Monetização alinhada ao produto
+## Product-aligned monetization
 
-Quando receita entra via afiliados ou premium:
+When revenue comes via affiliates or premium:
 
-- Deve sentir **natural** no fluxo existente (ex.: link que o usuário já colaria)
-- Deve ser **contextual** (presente para alguém, não promoção genérica)
-- Deve ser **útil** (facilita compra, não empurra produto)
-- Deve ser **sutil** — sem interrupções, pop-ups ou pressão
+- It should feel **natural** in the existing flow (e.g. a link the user would already paste)
+- It should be **contextual** (a gift for someone, not a generic promo)
+- It should be **useful** (makes buying easier, does not push a product)
+- It should be **subtle** — no interruptions, pop-ups, or pressure
 
-## Teste de decisão de produto
+## Product decision test
 
-Antes de adicionar qualquer feature com impacto comercial, perguntar:
+Before adding any feature with commercial impact, ask:
 
-1. Isso fortalece a experiência social/emocional?
-2. Um usuário descreveria isso como "anúncio" ou "loja"?
-3. Funciona sem monetização? (se não, repensar o encaixe)
+1. Does this strengthen the social/emotional experience?
+2. Would a user describe this as an "ad" or a "store"?
+3. Does it work without monetization? (if not, rethink the fit)
 
-Se falhar no teste 2, a feature precisa ser redesenhada ou rejeitada.
+If it fails test 2, the feature needs to be redesigned or rejected.
 
-## Referências
+## References
 
 - [Context — Project Overview](../context/juntos-project-overview.md)
-- [Princípios de UX](ux-principles.md)
+- [UX principles](ux-principles.md)
 - [Context — Affiliate Wishlist](../context/affiliate-wishlist-monetization.md)
-- [UX de monetização](monetization-ux.md)
-- [ADR 0006 — Escopo MVP](../adr/0006-mvp-product-scope.md)
-- [ADR 0007 — Gratuito na validação](../adr/0007-free-during-validation.md)
+- [Monetization UX](monetization-ux.md)
+- [ADR 0006 — MVP scope](../adr/0006-mvp-product-scope.md)
+- [ADR 0007 — Free during validation](../adr/0007-free-during-validation.md)

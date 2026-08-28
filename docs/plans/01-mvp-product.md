@@ -1,158 +1,158 @@
-# Plano 01 — MVP Produto (Juntos)
+# Plan 01 — Product MVP (Juntos)
 
-**Nº:** 01  
-**Arquivo:** `01-mvp-product.md`  
-**Status:** completo  
-**Prioridade:** P0  
-**Depende de:** —  
-**Branch:** _(encerrado — entregue em `main`)_
+**#:** 01  
+**File:** `01-mvp-product.md`  
+**Status:** done  
+**Priority:** P0  
+**Depends on:** —  
+**Branch:** _(closed — delivered on `main`)_
 
-Plano de implementação do MVP completo conforme [context/juntos-project-overview.md](../context/juntos-project-overview.md) e [ADR 0006](../adr/0006-mvp-product-scope.md).
+Implementation plan for the full MVP per [context/juntos-project-overview.md](../context/juntos-project-overview.md) and [ADR 0006](../adr/0006-mvp-product-scope.md).
 
-> **Monetização:** MVP gratuito — [ADR 0007](../adr/0007-free-during-validation.md).  
-> **Entregas:** cada fase deve ser concluída por inteiro antes da próxima — [git-workflow.md](../guidelines/git-workflow.md).
+> **Monetization:** free MVP — [ADR 0007](../adr/0007-free-during-validation.md).  
+> **Deliveries:** each phase must be finished entirely before the next — [git-workflow.md](../guidelines/git-workflow.md).
 
-## Objetivo
+## Goal
 
-Lançar versão funcional rapidamente para validar demanda, compartilhamento, UX e crescimento orgânico.
+Launch a working version quickly to validate demand, sharing, UX, and organic growth.
 
-## Métricas de sucesso
+## Success metrics
 
-| Prioridade | Métrica |
-|------------|---------|
-| Primária | Convites enviados por evento |
-| Primária | Crescimento orgânico de usuários |
-| Secundária | Eventos criados |
-| Secundária | Sorteios concluídos |
-| Secundária | Retenção sazonal / usuários retornando |
-
----
-
-## Fase 1 — Fundação
-
-### Infra & app base
-
-- [x] Rails 8 app inicializado
-- [x] TailwindCSS configurado
-- [x] Layout base mobile-first (header, flash, navegação mínima)
-- [x] Autenticação leve (email + senha, sessão)
-- [x] Active Storage para capa de evento
-- [x] Mailer configurado (SMTP via ENV ou file em dev); Solid Queue em produção
-
-### Modelos core
-
-- [x] `User`, `Event`, `Participant` — migrations, models, associações, fixtures, testes
+| Priority | Metric |
+|----------|--------|
+| Primary | Invites sent per event |
+| Primary | Organic user growth |
+| Secondary | Events created |
+| Secondary | Draws completed |
+| Secondary | Seasonal retention / returning users |
 
 ---
 
-## Fase 2 — Eventos
+## Phase 1 — Foundation
 
-- [x] CRUD evento (organizador)
-- [x] Formulário enxuto: título, descrição, data, capa
-- [x] Dashboard "meus eventos"
-- [x] Políticas de autorização (só organizador edita)
+### Infra & base app
 
----
+- [x] Rails 8 app initialized
+- [x] TailwindCSS configured
+- [x] Mobile-first base layout (header, flash, minimal navigation)
+- [x] Light authentication (email + password, session)
+- [x] Active Storage for event cover
+- [x] Mailer configured (SMTP via ENV or file in dev); Solid Queue in production
 
-## Fase 3 — Participantes & convites
+### Core models
 
-- [x] Adicionar participante (nome, email)
-- [x] Link compartilhável de convite (token único)
-- [x] Email de convite (mailer + job)
-- [x] Fluxo RSVP (confirmar / recusar / talvez)
-- [x] Lista de participantes com status
-
-**Growth loop:** cada convite = potencial novo usuário.
+- [x] `User`, `Event`, `Participant` — migrations, models, associations, fixtures, tests
 
 ---
 
-## Fase 4 — Sorteio (Amigo Secreto)
+## Phase 2 — Events
 
-### Serviço de sorteio
+- [x] Event CRUD (organizer)
+- [x] Lean form: title, description, date, cover
+- [x] "My events" dashboard
+- [x] Authorization policies (only the organizer edits)
+
+---
+
+## Phase 3 — Participants & invites
+
+- [x] Add participant (name, email)
+- [x] Shareable invite link (unique token)
+- [x] Invite email (mailer + job)
+- [x] RSVP flow (confirm / decline / maybe)
+- [x] Participant list with status
+
+**Growth loop:** each invite = a potential new user.
+
+---
+
+## Phase 4 — Draw (Secret Santa)
+
+### Draw service
 
 ```
 app/services/draw/
-  assignment_generator.rb   # gera permutação válida
+  assignment_generator.rb   # generates a valid permutation
   exclusion_rules.rb        # self, couples, custom
 ```
 
-- [x] Model `Draw` + `DrawAssignment` (giver → receiver, encrypted ou access-controlled)
-- [x] Regras: não sortear a si mesmo
-- [x] Regras: casais (par de participant_ids excluídos mutuamente)
-- [x] Exclusões customizadas por participante
-- [x] UI: organizador dispara sorteio quando RSVPs ok
-- [x] UI: participante vê apenas seu sorteado (anonimato)
-- [x] Email notify pós-sorteio
+- [x] Model `Draw` + `DrawAssignment` (giver → receiver, encrypted or access-controlled)
+- [x] Rules: cannot draw yourself
+- [x] Rules: couples (mutually excluded pair of participant_ids)
+- [x] Custom exclusions per participant
+- [x] UI: organizer fires the draw when RSVPs are OK
+- [x] UI: participant sees only their draw (anonymity)
+- [x] Email notify after the draw
 
-**Edge cases:** número ímpar de participantes OK; impossibilidade de sorteio válido → erro claro.
+**Edge cases:** odd number of participants OK; impossible valid draw → clear error.
 
 ---
 
-## Fase 5 — Wishlists
+## Phase 5 — Wishlists
 
 - [x] `Wishlist` belongs_to `Participant`
 - [x] `WishlistItem`: url, price_min, price_max, notes
-- [x] `Wishlists::UrlSafetyValidator` — qualquer loja HTTPS segura ([guideline](../guidelines/wishlist-url-security.md), [ADR 0008](../adr/0008-wishlist-open-url-policy.md))
-- [x] UI: participante edita sua lista
-- [x] UI: quem sorteou X vê wishlist de X (após sorteio, dentro do evento)
-- [x] Links com `rel="noopener noreferrer nofollow"`; sem redirect proxy
+- [x] `Wishlists::UrlSafetyValidator` — any safe HTTPS store ([guideline](../guidelines/wishlist-url-security.md), [ADR 0008](../adr/0008-wishlist-open-url-policy.md))
+- [x] UI: participant edits their list
+- [x] UI: whoever drew X sees X's wishlist (after the draw, within the event)
+- [x] Links with `rel="noopener noreferrer nofollow"`; no redirect proxy
 
-**Retrabalho planejado ([09 — Wishlist flexível](09-wishlist-flexibility/README.md)):** URL opcional (loja física) + teto por presente no evento.
+**Planned rework ([09 — Flexible wishlist](09-wishlist-flexibility/README.md)):** optional URL (physical store) + per-gift cap on the event.
 
-**Nota:** URLs armazenadas como originais — sem afiliados nesta fase. Afiliado só em ML/Shopee/Amazon BR depois.
+**Note:** URLs stored as originals — no affiliates in this phase. Affiliate only on ML/Shopee/Amazon BR later.
 
-Plano de afiliados (fase posterior): [08-wishlist-affiliate-mvp.md](08-wishlist-affiliate-mvp.md)
-
----
-
-## Fase 6 — Comunicação
-
-- [x] Mailers: convite, RSVP reminder, sorteio realizado, lembrete de evento
-- [x] Jobs agendados (Solid Queue / recurring.yml)
-- [x] Notificações in-app básicas (flash ou badge simples)
+Affiliate plan (later phase): [08-wishlist-affiliate-mvp.md](08-wishlist-affiliate-mvp.md)
 
 ---
 
-## Fase 7 — Polish & launch
+## Phase 6 — Communication
 
-- [x] Revisão UX mobile em fluxos críticos
-- [x] Empty states e error states humanos
-- [x] SEO mínimo / meta tags
-- [x] Deploy Kamal + Postgres produção
-- [x] Monitoramento básico (health check, error reporting)
+- [x] Mailers: invite, RSVP reminder, draw completed, event reminder
+- [x] Scheduled jobs (Solid Queue / recurring.yml)
+- [x] Basic in-app notifications (flash or simple badge)
 
 ---
 
-## Fora de escopo (MVP)
+## Phase 7 — Polish & launch
 
-Ver [ADR 0006](../adr/0006-mvp-product-scope.md) e [99-future-enhancements.md](99-future-enhancements.md).
-
----
-
-## Riscos
-
-| Risco | Mitigação |
-|-------|-----------|
-| Sazonalidade (Nov/Dez) | Roadmap pós-MVP: aniversários, eventos recorrentes |
-| Sorteio impossível | Algoritmo com retry + mensagem ao organizador |
-| Spam de convites | Rate limit email; opt-out |
+- [x] Mobile UX review on critical flows
+- [x] Human empty states and error states
+- [x] Minimum SEO / meta tags
+- [x] Kamal deploy + production Postgres
+- [x] Basic monitoring (health check, error reporting)
 
 ---
 
-## Sequência sugerida de desenvolvimento
+## Out of scope (MVP)
+
+See [ADR 0006](../adr/0006-mvp-product-scope.md) and [99-future-enhancements.md](99-future-enhancements.md).
+
+---
+
+## Risks
+
+| Risk | Mitigation |
+|------|------------|
+| Seasonality (Nov/Dec) | Post-MVP roadmap: birthdays, recurring events |
+| Impossible draw | Algorithm with retry + message to the organizer |
+| Invite spam | Email rate limit; opt-out |
+
+---
+
+## Suggested development sequence
 
 ```
-Fase 1 → 2 → 3 → 5 (wishlist paralela à 4) → 4 → 6 → 7
+Phase 1 → 2 → 3 → 5 (wishlist parallel to 4) → 4 → 6 → 7
 ```
 
-Wishlist pode ser desenvolvida em paralelo ao sorteio — dependências fracas até integração "ver wishlist do sorteado".
+Wishlist can be developed in parallel with the draw — weak dependencies until the "see the drawn person's wishlist" integration.
 
 ---
 
-## Referências
+## References
 
 - [Context — Overview](../context/juntos-project-overview.md)
 - [ADR 0005 — Monolith](../adr/0005-rails-monolith-architecture.md)
-- [ADR 0006 — Escopo](../adr/0006-mvp-product-scope.md)
-- [ADR 0007 — Gratuito](../adr/0007-free-during-validation.md)
+- [ADR 0006 — Scope](../adr/0006-mvp-product-scope.md)
+- [ADR 0007 — Free](../adr/0007-free-during-validation.md)
 - [UX Principles](../guidelines/ux-principles.md)

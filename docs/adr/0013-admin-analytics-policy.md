@@ -1,72 +1,72 @@
-# ADR 0013 — Painel admin e analytics first-party
+# ADR 0013 — Admin dashboard and first-party analytics
 
-**Status:** Aceito  
-**Data:** 2026-06-09  
-**Autores:** Produto / Engenharia
+**Status:** accepted  
+**Date:** 2026-06-09  
+**Authors:** Product / Engineering
 
-## Contexto
+## Context
 
-Durante a validação do MVP precisamos saber se há usuários reais usando o produto (cadastros, eventos, convites, sorteios) sem depender de ferramentas externas pagas. Ao mesmo tempo, devemos respeitar LGPD: minimizar PII, agregar dados na UI admin e restringir acesso.
+During MVP validation we need to know whether real users are using the product (sign-ups, events, invites, draws) without depending on paid external tools. At the same time we must respect LGPD (Brazilian data-protection law): minimize PII, aggregate data in the admin UI, and restrict access.
 
-## Decisão
+## Decision
 
-### Acesso admin
+### Admin access
 
-- Flag `users.admin` promovida **somente via console/SQL** — nunca em strong params de cadastro
-- Autorização CanCanCan: `can :manage, :admin_dashboard` se `user.admin?`
-- Namespace `/admin` separado do painel do organizador de evento
+- Flag `users.admin` promoted **only via console/SQL** — never in sign-up strong params
+- CanCanCan authorization: `can :manage, :admin_dashboard` if `user.admin?`
+- `/admin` namespace separate from the event-organizer dashboard
 
-### Coleta first-party (`platform_events`)
+### First-party collection (`platform_events`)
 
-- Serviço `PlatformAnalytics.track(name, user:, request:, **properties)`
-- No-op em testes por padrão (`config.x.platform_analytics_enabled_in_test`)
-- Propriedades: IDs de domínio (event_id, participant_id) — **sem** tokens de convite, e-mails ou URLs de wishlist
-- `country_code` via header `CF-IPCountry` ou perfil do usuário; `locale` via `I18n.locale`
+- Service `PlatformAnalytics.track(name, user:, request:, **properties)`
+- No-op in tests by default (`config.x.platform_analytics_enabled_in_test`)
+- Properties: domain IDs (event_id, participant_id) — **no** invite tokens, emails, or wishlist URLs
+- `country_code` via `CF-IPCountry` header or user profile; `locale` via `I18n.locale`
 
-### Agregados diários (`daily_metrics`)
+### Daily aggregates (`daily_metrics`)
 
-- Job `Admin::AggregateDailyMetricsJob` (00:05 UTC) idempotente por dia
-- UI de tendências lê agregados — evita full scan em tempo real
+- Job `Admin::AggregateDailyMetricsJob` (00:05 UTC) idempotent per day
+- Trends UI reads aggregates — avoids a full real-time scan
 
-### Tráfego (Ahoy)
+### Traffic (Ahoy)
 
-- Gem `ahoy_matey` server-side; **IP não persistido** na visita
-- País agregado quando disponível via CDN
-- Página `/admin/traffic` — top paths e distribuição horária
+- Gem `ahoy_matey` server-side; **IP not persisted** on the visit
+- Country aggregated when available via CDN
+- Page `/admin/traffic` — top paths and hourly distribution
 
-### Export e alertas
+### Export and alerts
 
-- CSV de métricas agregadas + totais resumidos — sem tokens
-- Alerta opcional `ADMIN_ALERT_EMAIL` se DAU cair abaixo de `ADMIN_DAU_DROP_THRESHOLD`
+- CSV of aggregated metrics + summarized totals — no tokens
+- Optional alert `ADMIN_ALERT_EMAIL` if DAU falls below `ADMIN_DAU_DROP_THRESHOLD`
 
-### Retenção
+### Retention
 
-- Eventos raw: revisar trimestralmente (backlog ops); agregados diários mantidos para histórico de validação
+- Raw events: review quarterly (ops backlog); daily aggregates kept for validation history
 
-## Consequências
+## Consequences
 
-### Positivas
+### Positive
 
-- Visibilidade operacional imediata pós-deploy
-- Monolith Rails alinhado ao [ADR 0005](0005-rails-monolith-architecture.md)
-- Base para funil convite → RSVP → sorteio
+- Immediate operational visibility after deploy
+- Rails monolith aligned with [ADR 0005](0005-rails-monolith-architecture.md)
+- Base for invite → RSVP → draw funnel
 
-### Negativas
+### Negative
 
-- Mais tabelas e jobs para operar
-- Ahoy exige menção na política de privacidade antes de produção
-- DAU via eventos first-party complementa (não substitui) `last_seen_at`
+- More tables and jobs to operate
+- Ahoy requires a privacy-policy mention before production
+- DAU via first-party events complements (does not replace) `last_seen_at`
 
-## Critérios de aceite
+## Acceptance criteria
 
-- [x] Admin promovido via console acessa `/admin`
-- [x] Não-admin recebe 403
-- [x] Instrumentação dos fluxos MVP registrada
-- [x] Agregador diário idempotente
-- [x] Export CSV sem tokens
-- [ ] Política de privacidade atualizada antes de tracking em prod (operacional)
+- [x] Admin promoted via console can access `/admin`
+- [x] Non-admin receives 403
+- [x] MVP flow instrumentation recorded
+- [x] Daily aggregator idempotent
+- [x] CSV export without tokens
+- [ ] Privacy policy updated before tracking in prod (operational)
 
-## Referências
+## References
 
-- [Plano 07](../plans/07-admin-analytics-dashboard/README.md)
+- [Plan 07](../plans/07-admin-analytics-dashboard/README.md)
 - [ADR 0005 — Monolith](0005-rails-monolith-architecture.md)

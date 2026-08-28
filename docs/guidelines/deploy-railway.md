@@ -1,175 +1,175 @@
-# Deploy no Railway
+# Deploy on Railway
 
-Guia para subir o Juntos Family no [Railway](https://railway.com) com Dockerfile + Postgres.
+Guide to run Juntos Family on [Railway](https://railway.com) with Dockerfile + Postgres.
 
-Alternativa VPS: [Deploy Kamal](../../AGENTS.md#deploy-kamal--postgres) em `AGENTS.md`.
+VPS alternative: [Kamal deploy](../../AGENTS.md#deploy-kamal--postgres) in `AGENTS.md`.
 
-## Pré-requisitos
+## Prerequisites
 
-- Conta Railway
-- Repositório conectado ao GitHub
-- `config/master.key` local (para `RAILS_MASTER_KEY`)
+- Railway account
+- Repository connected to GitHub
+- Local `config/master.key` (for `RAILS_MASTER_KEY`)
 
-## 1. Serviços
+## 1. Services
 
-1. **Web** — deploy a partir do repo (Railway detecta `railway.toml` + `Dockerfile`)
-2. **Postgres** — plugin Railway; vincule ao serviço web (Railway injeta `DATABASE_URL`)
+1. **Web** — deploy from the repo (Railway detects `railway.toml` + `Dockerfile`)
+2. **Postgres** — Railway plugin; bind it to the web service (Railway injects `DATABASE_URL`)
 
-## 2. Armazenamento de arquivos
+## 2. File storage
 
-### Opção A — S3 (recomendado para capas de evento)
+### Option A — S3 (recommended for event covers)
 
-Com S3, as capas **não** dependem do volume local. Solid Cache, Solid Queue e Solid Cable continuam em `storage/` — o volume abaixo ainda é necessário para jobs/cache.
+With S3, covers **do not** depend on the local volume. Solid Cache, Solid Queue, and Solid Cable still use `storage/` — the volume below is still required for jobs/cache.
 
-| Variável | Descrição |
-|----------|-----------|
+| Variable | Description |
+|----------|-------------|
 | `ACTIVE_STORAGE_SERVICE` | `amazon` |
 | `AWS_ACCESS_KEY_ID` | IAM access key |
 | `AWS_SECRET_ACCESS_KEY` | IAM secret |
-| `AWS_REGION` | Ex.: `sa-east-1` (default) |
-| `AWS_BUCKET` | Nome do bucket |
-| `AWS_ENDPOINT` | Opcional — S3-compatible (R2, MinIO) |
-| `AWS_S3_FORCE_PATH_STYLE` | `true` se o provider exigir path-style |
+| `AWS_REGION` | e.g. `sa-east-1` (default) |
+| `AWS_BUCKET` | Bucket name |
+| `AWS_ENDPOINT` | Optional — S3-compatible (R2, MinIO) |
+| `AWS_S3_FORCE_PATH_STYLE` | `true` if the provider requires path-style |
 
-**IAM mínimo:** `s3:PutObject`, `s3:GetObject`, `s3:DeleteObject` no bucket (capas + variants).
+**Minimum IAM:** `s3:PutObject`, `s3:GetObject`, `s3:DeleteObject` on the bucket (covers + variants).
 
-**CORS no bucket** (se servir URLs diretas no browser): permitir GET do domínio do app.
+**Bucket CORS** (if serving direct URLs in the browser): allow GET from the app domain.
 
-### Opção B — Disco local (volume)
+### Option B — Local disk (volume)
 
-Solid Cache, Solid Queue, Solid Cable e Active Storage (sem S3) usam arquivos em `storage/`.
+Solid Cache, Solid Queue, Solid Cable, and Active Storage (without S3) use files under `storage/`.
 
-No dashboard Railway (não há suporte em Config as Code):
+In the Railway dashboard (not supported in Config as Code):
 
-1. Serviço web → **Volumes** → Add Volume
+1. Web service → **Volumes** → Add Volume
 2. Mount path: **`/rails/storage`**
 
-Sem volume, jobs enfileirados se perdem a cada redeploy. Com `ACTIVE_STORAGE_SERVICE=amazon`, capas ficam no S3 mesmo sem depender do volume.
+Without a volume, queued jobs are lost on every redeploy. With `ACTIVE_STORAGE_SERVICE=amazon`, covers stay on S3 even without depending on the volume.
 
-## 3. Variáveis de ambiente
+## 3. Environment variables
 
-### Obrigatórias
+### Required
 
-| Variável | Descrição |
-|----------|-----------|
-| `RAILS_MASTER_KEY` | Conteúdo exato de `config/master.key` (32 caracteres hex) |
-| `SECRET_KEY_BASE` | Opcional se `RAILS_MASTER_KEY` estiver correto; senão use `bin/rails secret` |
-| `DATABASE_URL` | Injetada ao vincular Postgres (ou use `DB_*` como no Kamal) |
+| Variable | Description |
+|----------|-------------|
+| `RAILS_MASTER_KEY` | Exact contents of `config/master.key` (32 hex characters) |
+| `SECRET_KEY_BASE` | Optional if `RAILS_MASTER_KEY` is correct; otherwise use `bin/rails secret` |
+| `DATABASE_URL` | Injected when binding Postgres (or use `DB_*` as in Kamal) |
 | `ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY` | `bin/rails db:encryption:init` |
-| `ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY` | Idem |
-| `ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT` | Idem |
+| `ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY` | Same |
+| `ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT` | Same |
 | `SOLID_QUEUE_IN_PUMA` | `true` |
 
-### URL pública
+### Public URL
 
-| Variável | Descrição |
-|----------|-----------|
-| `APP_HOST` | Domínio customizado — ex.: `juntos-family.com` |
-| `RAILWAY_PUBLIC_DOMAIN` | Preenchida automaticamente pelo Railway |
+| Variable | Description |
+|----------|-------------|
+| `APP_HOST` | Custom domain — e.g. `juntos-family.com` |
+| `RAILWAY_PUBLIC_DOMAIN` | Filled automatically by Railway |
 
-Links de convite e e-mail usam `APP_HOST` ou `RAILWAY_PUBLIC_DOMAIN`.
+Invite and email links use `APP_HOST` or `RAILWAY_PUBLIC_DOMAIN`.
 
-### `RAILS_MASTER_KEY` e `SECRET_KEY_BASE`
+### `RAILS_MASTER_KEY` and `SECRET_KEY_BASE`
 
-A imagem Docker **não inclui** `config/master.key` (gitignored). Sem a chave correta, o Rails não decripta `credentials.yml.enc` e o Devise falha com *"key must be 16 bytes"*.
+The Docker image **does not include** `config/master.key` (gitignored). Without the correct key, Rails cannot decrypt `credentials.yml.enc` and Devise fails with *"key must be 16 bytes"*.
 
-**Opção A — `RAILS_MASTER_KEY` (recomendado)**
+**Option A — `RAILS_MASTER_KEY` (recommended)**
 
 ```bash
-# No seu Mac, copie o valor exato (32 hex, sem aspas, sem newline):
+# On your Mac, copy the exact value (32 hex, no quotes, no newline):
 cat config/master.key | tr -d '\n'
 ```
 
-Cole no Railway → Variables → `RAILS_MASTER_KEY`. Erros comuns: aspas extras, espaço, quebra de linha, ou chave de outro ambiente/repositório.
+Paste it in Railway → Variables → `RAILS_MASTER_KEY`. Common mistakes: extra quotes, spaces, a trailing newline, or a key from another environment/repository.
 
-**Opção B — `SECRET_KEY_BASE` (alternativa)**
+**Option B — `SECRET_KEY_BASE` (alternative)**
 
 ```bash
 bin/rails secret
 ```
 
-Defina o output como `SECRET_KEY_BASE` no Railway. O app usa essa env antes de ler `secret_key_base` das credentials.
+Set the output as `SECRET_KEY_BASE` on Railway. The app uses that env before reading `secret_key_base` from credentials.
 
-Use **uma** das duas opções com valor válido. Se ambas estiverem erradas ou ausentes, o boot falha.
+Use **one** of the two options with a valid value. If both are wrong or missing, boot fails.
 
-### E-mail transacional (Resend)
+### Transactional email (Resend)
 
-Convites e notificações usam [Resend](https://resend.com) via **API HTTPS** (não SMTP — Railway bloqueia porta 587 em planos Free/Hobby).
+Invites and notifications use [Resend](https://resend.com) via **HTTPS API** (not SMTP — Railway blocks port 587 on Free/Hobby plans).
 
-**1. Resend — domínio e API key**
+**1. Resend — domain and API key**
 
-1. Crie conta no Resend
-2. **Domains** → adicione seu domínio → configure os registros DNS (SPF, DKIM)
-3. **API Keys** → crie uma key (`re_...`)
+1. Create a Resend account
+2. **Domains** → add your domain → configure DNS records (SPF, DKIM)
+3. **API Keys** → create a key (`re_...`)
 
-**2. Variáveis no Railway**
+**2. Variables on Railway**
 
-| Variável | Descrição |
-|----------|-----------|
-| `RESEND_API_KEY` | API key do Resend (`re_...`) |
-| `MAIL_FROM` | Remetente — ex.: `Juntos <marketing@juntos-family.com>` |
+| Variable | Description |
+|----------|-------------|
+| `RESEND_API_KEY` | Resend API key (`re_...`) |
+| `MAIL_FROM` | Sender — e.g. `Juntos <marketing@juntos-family.com>` |
 
-O app usa `MAIL_FROM` ou o default i18n (`marketing@juntos-family.com`). Com `RESEND_API_KEY`, o delivery method `:resend` é configurado automaticamente (`lib/juntos/mail_delivery.rb`). No **Resend**, adicione o domínio `juntos-family.com` em *Domains* (SPF/DKIM) para enviar com `marketing@juntos-family.com`. A caixa Zoho é para receber/responder; o envio transacional em produção passa pela API Resend.
+The app uses `MAIL_FROM` or the i18n default (`marketing@juntos-family.com`). With `RESEND_API_KEY`, the `:resend` delivery method is configured automatically (`lib/juntos/mail_delivery.rb`). On **Resend**, add the `juntos-family.com` domain under *Domains* (SPF/DKIM) to send as `marketing@juntos-family.com`. The Zoho mailbox is for receiving/replying; production transactional send goes through the Resend API.
 
-**Alternativa:** SMTP genérico via `SMTP_ADDRESS`, `SMTP_USERNAME`, `SMTP_PASSWORD` (tem prioridade sobre Resend).
+**Alternative:** generic SMTP via `SMTP_ADDRESS`, `SMTP_USERNAME`, `SMTP_PASSWORD` (takes priority over Resend).
 
-### Opcionais
+### Optional
 
-| Variável | Uso |
+| Variable | Use |
 |----------|-----|
-| `GOOGLE_OAUTH_CLIENT_ID` / `GOOGLE_OAUTH_CLIENT_SECRET` | Login Google + Meet |
-| `SENTRY_DSN` | Monitoramento de erros |
-| `ADMIN_ALERT_EMAIL` | Alerta de queda de DAU |
-| `ARGON2_SECRET_KEY` | Pepper extra para senhas |
+| `GOOGLE_OAUTH_CLIENT_ID` / `GOOGLE_OAUTH_CLIENT_SECRET` | Google Sign-In + Meet |
+| `SENTRY_DSN` | Error monitoring |
+| `ADMIN_ALERT_EMAIL` | DAU-drop alert |
+| `ARGON2_SECRET_KEY` | Extra pepper for passwords |
 
-**Limite de eventos:** produção aplica máx. **3 eventos ativos** por organizador (anti-abuso; ver [12a](../plans/12-stripe-billing/12a-freemium-entitlements.md)). Não defina `EVENT_LIMIT_DISABLED` no Railway.
+**Event limit:** production applies a max of **3 active events** per organizer (anti-abuse; see [12a](../plans/12-stripe-billing/12a-freemium-entitlements.md)). Do not set `EVENT_LIMIT_DISABLED` on Railway.
 
-Referência completa: [`.env.example`](../../.env.example).
+Full reference: [`.env.example`](../../.env.example).
 
-## 4. Google OAuth (produção)
+## 4. Google OAuth (production)
 
-No Google Cloud Console, cadastre:
+In Google Cloud Console, register:
 
 - `https://juntos-family.com/users/auth/google_oauth2/callback`
 - `https://juntos-family.com/users/auth/google_calendar/callback`
 
 JavaScript origins: `https://juntos-family.com`
 
-Ver [ADR 0011](../adr/0011-google-oauth-sign-in.md).
+See [ADR 0011](../adr/0011-google-oauth-sign-in.md).
 
 ## 5. Deploy
 
-1. Push na branch conectada ao Railway
-2. `railway.toml` `startCommand` usa `/bin/bash -ec '...'` (Railway executa em exec form, sem shell — `&&` precisa de wrapper) para rodar `./bin/prepare-production-databases` e depois `./bin/rails server` **sem Thruster** — Puma escuta em `$PORT` (injetado pelo Railway); Thruster fixa porta 80 e quebra o health check
-3. Não defina `PORT=3000` no Railway — o proxy do Railway encaminha tráfego público (HTTPS) para a porta dinâmica `$PORT` do container; externamente você acessa pela URL do serviço, não `:3000`
-4. Health check: `GET /up` (configurado em `railway.toml`)
+1. Push to the branch connected to Railway
+2. `railway.toml` `startCommand` uses `/bin/bash -ec '...'` (Railway runs in exec form, with no shell — `&&` needs a wrapper) to run `./bin/prepare-production-databases` and then `./bin/rails server` **without Thruster** — Puma listens on `$PORT` (injected by Railway); Thruster pins port 80 and breaks the health check
+3. Do not set `PORT=3000` on Railway — the Railway proxy forwards public traffic (HTTPS) to the container's dynamic `$PORT`; externally you access the service URL, not `:3000`
+4. Health check: `GET /up` (configured in `railway.toml`)
 
-## 6. Pós-deploy
+## 6. Post-deploy
 
-**Admin:** no console Rails:
+**Admin:** in the Rails console:
 
 ```ruby
-User.find_by!(email: "seu@email.com").update!(admin: true)
+User.find_by!(email: "you@email.com").update!(admin: true)
 ```
 
-Acesse `/admin`.
+Open `/admin`.
 
 ## Troubleshooting
 
-| Sintoma | Causa provável |
-|---------|----------------|
-| Boot falha com encryption | Faltam `ACTIVE_RECORD_ENCRYPTION_*` |
-| `key must be 16 bytes` / health check falha | `RAILS_MASTER_KEY` incorreto ou ausente — ver seção acima; ou defina `SECRET_KEY_BASE` |
-| `Blocked host` | Defina `APP_HOST` ou use domínio `*.up.railway.app` |
-| E-mails não saem | `RESEND_API_KEY` + `MAIL_FROM` verificado no Resend; Railway Hobby bloqueia SMTP — use API (`:resend`), não `smtp.resend.com` |
-| Jobs perdidos após redeploy | Volume em `/rails/storage` ausente |
-| `Could not find table 'solid_queue_recurring_tasks'` | SQLite de fila incompleto ou ausente no volume — confirme volume em `/rails/storage` e que `startCommand` inclui `prepare-production-databases`; se persistir, apague `storage/production_queue.sqlite3` e redeploy |
-| App sobe nos logs mas `/up` timeout | Thruster escuta :80, não `$PORT` — use `./bin/rails server` no `startCommand`; não force `PORT=3000` |
-| OAuth redirect mismatch | URIs no Google Console não batem com `APP_HOST` |
+| Symptom | Likely cause |
+|---------|--------------|
+| Boot fails with encryption | Missing `ACTIVE_RECORD_ENCRYPTION_*` |
+| `key must be 16 bytes` / health check fails | Incorrect or missing `RAILS_MASTER_KEY` — see section above; or set `SECRET_KEY_BASE` |
+| `Blocked host` | Set `APP_HOST` or use a `*.up.railway.app` domain |
+| Emails do not send | `RESEND_API_KEY` + `MAIL_FROM` verified in Resend; Railway Hobby blocks SMTP — use the API (`:resend`), not `smtp.resend.com` |
+| Jobs lost after redeploy | Volume at `/rails/storage` missing |
+| `Could not find table 'solid_queue_recurring_tasks'` | Incomplete or missing queue SQLite on the volume — confirm the volume at `/rails/storage` and that `startCommand` includes `prepare-production-databases`; if it persists, delete `storage/production_queue.sqlite3` and redeploy |
+| App starts in logs but `/up` times out | Thruster listens on :80, not `$PORT` — use `./bin/rails server` in `startCommand`; do not force `PORT=3000` |
+| OAuth redirect mismatch | URIs in Google Console do not match `APP_HOST` |
 
-## Arquivos relacionados
+## Related files
 
 - [`railway.toml`](../../railway.toml) — build, health check, start command
-- [`Dockerfile`](../../Dockerfile) — imagem de produção
-- [`config/database.yml`](../../config/database.yml) — `DATABASE_URL` ou `DB_*`
+- [`Dockerfile`](../../Dockerfile) — production image
+- [`config/database.yml`](../../config/database.yml) — `DATABASE_URL` or `DB_*`
 - [`config/initializers/mail_delivery.rb`](../../config/initializers/mail_delivery.rb) — Resend / SMTP

@@ -1,62 +1,62 @@
-# Plano 99 — Roadmap temático (visão de longo prazo)
+# Plan 99 — Thematic roadmap (long-term vision)
 
-**Nº:** 99  
-**Arquivo:** `99-future-enhancements.md`  
-**Status:** aguardando  
-**Tipo:** visão por temas — **não** substitui o [backlog acionável](./99-backlog.md)  
-**Depende de:** [01 — MVP Produto](./01-mvp-product.md), validação em produção
+**#:** 99  
+**File:** `99-future-enhancements.md`  
+**Status:** waiting  
+**Type:** vision by theme — **does not** replace the [actionable backlog](./99-backlog.md)  
+**Depends on:** [01 — Product MVP](./01-mvp-product.md), production validation
 
-Temas além do MVP. Ordem **não comprometida**. Itens acionáveis com ID `BL-###` vivem em [99-backlog.md](./99-backlog.md).
+Themes beyond the MVP. Order is **not committed**. Actionable items with ID `BL-###` live in [99-backlog.md](./99-backlog.md).
 
 > Base: [context/juntos-project-overview.md](../context/juntos-project-overview.md)
 
 ---
 
-## Épicos com sub-planos (já fatiados)
+## Epics with sub-plans (already sliced)
 
-| Épico | Sub-planos |
-|-------|------------|
-| [04 — Vinculação Google](./04-google-account-linking/README.md) | 04a–04d |
+| Epic | Sub-plans |
+|------|-----------|
+| [04 — Google linking](./04-google-account-linking/README.md) | 04a–04d |
 | [05 — Meet Calendar API](./05-google-meet-calendar-api/README.md) | 05a–05d |
-| [06 — Pós-sorteio](./06-post-draw-rsvp-wishlist-notifications/README.md) | 06a–06c |
+| [06 — Post-draw](./06-post-draw-rsvp-wishlist-notifications/README.md) | 06a–06c |
 | [07 — Admin analytics](./07-admin-analytics-dashboard/README.md) | 07a–07e |
 | [02 — CanCanCan](./02-cancancan-authorization/README.md) | [02e](./02-cancancan-authorization/02e-authorization-hardening.md) |
 
 ---
 
-## Fase 2 — Enriquecimento de wishlist
+## Phase 2 — Wishlist enrichment
 
 → Backlog: [BL-020](./99-backlog.md), [BL-021](./99-backlog.md)  
-→ Entregas imediatas: [06a](./06-post-draw-rsvp-wishlist-notifications/06a-wishlist-update-email.md)
+→ Immediate deliveries: [06a](./06-post-draw-rsvp-wishlist-notifications/06a-wishlist-update-email.md)
 
 - Product preview cards (OG/oEmbed)
-- Categorias, prioridade, drag-and-drop
+- Categories, priority, drag-and-drop
 
 ---
 
-## Fase 3 — Organização inteligente
+## Phase 3 — Smart organization
 
 → [BL-021](./99-backlog.md)
 
 ---
 
-## Fase 4 — Gift suggestions
+## Phase 4 — Gift suggestions
 
-→ [BL-022](./99-backlog.md) — ADR + experimento; risco ad-driven
-
----
-
-## Fase 5 — Expansão geográfica
-
-→ [BL-023](./99-backlog.md) — marketplaces além do BR
-
-> Aquisição: [03 — Landing + Google](./03-landing-google-meet.md)
+→ [BL-022](./99-backlog.md) — ADR + experiment; ad-driven risk
 
 ---
 
-## Fase 6 — Analytics de receita
+## Phase 5 — Geographic expansion
 
-→ [BL-050](./99-backlog.md) — afiliados, distinto de [07 — Admin](./07-admin-analytics-dashboard/README.md)
+→ [BL-023](./99-backlog.md) — marketplaces beyond BR
+
+> Acquisition: [03 — Landing + Google](./03-landing-google-meet.md)
+
+---
+
+## Phase 6 — Revenue analytics
+
+→ [BL-050](./99-backlog.md) — affiliates, distinct from [07 — Admin](./07-admin-analytics-dashboard/README.md)
 
 ---
 
@@ -66,15 +66,15 @@ Temas além do MVP. Ordem **não comprometida**. Itens acionáveis com ID `BL-##
 
 ---
 
-## Como promover tema → entrega
+## How to promote a theme → delivery
 
-1. Abrir item no [backlog](./99-backlog.md)
-2. ADR se necessário
-3. Criar épico `NN-` ou sub-plano `NNx-`
-4. Atualizar [README.md](./README.md)
+1. Open an item in the [backlog](./99-backlog.md)
+2. ADR if needed
+3. Create epic `NN-` or sub-plan `NNx-`
+4. Update [README.md](./README.md)
 
-## Referências
+## References
 
-- [Backlog acionável](./99-backlog.md)
-- [08 — Wishlist afiliados](./08-wishlist-affiliate-mvp.md)
-- [Context afiliados](../context/affiliate-wishlist-monetization.md)
+- [Actionable backlog](./99-backlog.md)
+- [08 — Wishlist affiliates](./08-wishlist-affiliate-mvp.md)
+- [Affiliate context](../context/affiliate-wishlist-monetization.md)

@@ -1,53 +1,53 @@
-# ADR 0004 — Prioridade de afiliados Brasil (não whitelist de URLs)
+# ADR 0004 — Brazil affiliate priority (not a URL whitelist)
 
-**Status:** Aceito  
-**Data:** 2026-06-08  
-**Autores:** Produto
+**Status:** accepted  
+**Date:** 2026-06-08  
+**Authors:** Product
 
-> **Escopo:** Este ADR define onde **transformar** links em afiliados. **Aceitação** de URLs na wishlist é qualquer loja segura — ver [ADR 0008](0008-wishlist-open-url-policy.md).
+> **Scope:** This ADR defines where to **transform** links into affiliates. URL **acceptance** on the wishlist is any safe store — see [ADR 0008](0008-wishlist-open-url-policy.md).
 
-## Contexto
+## Context
 
-O Juntos tem foco inicial no público brasileiro. Programas de afiliados, volume de compras de presentes e familiaridade do usuário variam por marketplace. Concentrar esforço de **integração comercial** reduz complexidade e maximiza chance de receita.
+Juntos initially focuses on a Brazilian audience. Affiliate programs, gift-purchase volume, and user familiarity vary by marketplace. Concentrating **commercial integration** effort reduces complexity and maximizes revenue chance.
 
-## Decisão
+## Decision
 
-Para **transformação automática em link de afiliado** (fase pós-validação), priorizar:
+For **automatic transformation into an affiliate link** (post-validation phase), prioritize:
 
-| Marketplace | Domínios esperados (referência) |
-|-------------|--------------------------------|
+| Marketplace | Expected domains (reference) |
+|-------------|------------------------------|
 | Mercado Livre | `mercadolivre.com.br`, `produto.mercadolivre.com.br`, … |
 | Shopee | `shopee.com.br`, … |
 | Amazon Brasil | `amazon.com.br`, … |
 
-Outros domínios **permanecem permitidos na wishlist** ([ADR 0008](0008-wishlist-open-url-policy.md)) — armazenados sem transformação de afiliado.
+Other domains **remain allowed on the wishlist** ([ADR 0008](0008-wishlist-open-url-policy.md)) — stored without affiliate transformation.
 
-### Critérios de priorização (registrados)
+### Prioritization criteria (recorded)
 
-- Base de usuários brasileira
-- Programas de afiliados acessíveis ao Juntos
-- Alta frequência de compra de presentes
+- Brazilian user base
+- Affiliate programs accessible to Juntos
+- High gift-purchase frequency
 
-## Consequências
+## Consequences
 
-### Positivas
+### Positive
 
-- Três adaptadores de URL bem testados vs dezenas frágeis
-- Alinhamento com LGPD e operação local
-- Foco em temporada de presentes (Natal, aniversários)
+- Three well-tested URL adapters vs dozens of fragile ones
+- Alignment with LGPD (Brazilian data-protection law) and local operations
+- Focus on gift season (Christmas, birthdays)
 
-### Negativas
+### Negative
 
-- Usuários com links internacionais não monetizam no MVP
-- Manutenção quando marketplaces alteram formatos de URL/parâmetros de afiliado
+- Users with international links do not monetize in the MVP
+- Maintenance when marketplaces change URL formats/affiliate parameters
 
-## Próximos passos (pré-implementação)
+## Next steps (pre-implementation)
 
-- [ ] Cadastro / credenciais nos programas de afiliado de cada marketplace
-- [ ] Documentar formato de parâmetro de afiliado por plataforma (ver plano MVP)
-- [x] URLs sem afiliado: original validada ([ADR 0008](0008-wishlist-open-url-policy.md))
+- [ ] Sign-up / credentials in each marketplace's affiliate program
+- [ ] Document the affiliate-parameter format per platform (see MVP plan)
+- [x] URLs without affiliate: original validated ([ADR 0008](0008-wishlist-open-url-policy.md))
 
-## Referências
+## References
 
-- [Plano — MVP](../plans/08-wishlist-affiliate-mvp.md)
-- [ADR 0008 — URLs abertas](0008-wishlist-open-url-policy.md)
+- [Plan — MVP](../plans/08-wishlist-affiliate-mvp.md)
+- [ADR 0008 — Open URLs](0008-wishlist-open-url-policy.md)
