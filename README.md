@@ -4,7 +4,7 @@ A Rails 8 app for private events and Secret Santa — mobile-first, built for fa
 
 > *Together, even when apart.*
 
-[![CI](https://github.com/Sartori-RIA/juntos-family/actions/workflows/ci.yml/badge.svg)](https://github.com/Sartori-RIA/juntos-family/actions/workflows/ci.yml)
+[![CI](https://github.com/Sartori-RIA/Juntos-Family/actions/workflows/ci.yml/badge.svg)](https://github.com/Sartori-RIA/Juntos-Family/actions/workflows/ci.yml)
 [![Ruby](https://img.shields.io/badge/Ruby-4.0.1-red?logo=ruby&logoColor=white)](https://www.ruby-lang.org/)
 [![Rails](https://img.shields.io/badge/Rails-8.1-red?logo=rubyonrails&logoColor=white)](https://rubyonrails.org/)
 [![RSpec](https://img.shields.io/badge/RSpec-217%20examples-brightgreen)](spec/)
@@ -90,7 +90,7 @@ From a local demo (`bin/rails demo:seed`), English UI.
 ## Local development
 
 ```bash
-git clone git@github.com:Sartori-RIA/juntos-family.git
+git clone git@github.com:Sartori-RIA/Juntos-Family.git
 cd juntos-family
 bundle install
 cp .env.example .env
