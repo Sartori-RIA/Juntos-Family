@@ -31,6 +31,24 @@ Full docs: [`docs/README.md`](docs/README.md) · Product overview: [`docs/contex
 
 ---
 
+## Screenshots
+
+From a local demo (`bin/rails demo:seed`), English UI.
+
+<p align="center">
+  <img src="docs/screenshots/01-landing.png" alt="Juntos landing page" width="800">
+</p>
+
+| Organizer event | Guest invite |
+|-----------------|--------------|
+| ![Organizer event with participants and RSVP status](docs/screenshots/02-event.png) | ![Guest invite with RSVP and wishlist](docs/screenshots/03-invite.png) |
+
+<p align="center">
+  <img src="docs/screenshots/04-draw.png" alt="Secret Santa match and receiver wishlist" width="560">
+</p>
+
+---
+
 ## Stack
 
 | Area | Technology |

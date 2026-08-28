@@ -4,20 +4,27 @@ module Demo
   class Seed
     PASSWORD = "password123"
 
-    EVENT_NATAL_2026 = "Natal 2026"
-    EVENT_FAMILIA = "Natal da Família Sartori"
+    EVENT_CHRISTMAS_2026 = "Christmas 2026"
+    EVENT_FAMILY = "Sartori Family Christmas"
+    LEGACY_EVENT_TITLES = [
+      EVENT_CHRISTMAS_2026,
+      EVENT_FAMILY,
+      "Natal 2026",
+      "Natal da Família Sartori",
+      "Amigo Secreto de Natal"
+    ].freeze
 
     ACCOUNTS = {
       organizer: { email: "lucas@example.com", name: "Lucas Sartori" },
       ana: { email: "ana@example.com", name: "Ana Silva" },
-      joao: { email: "joao@example.com", name: "João Santos" },
+      joao: { email: "joao@example.com", name: "John Santos" },
       maria: { email: "maria@example.com", name: "Maria Oliveira" }
     }.freeze
 
     WISHLIST_ITEMS = [
-      "Senhor dos Anéis edição especial",
-      "Controle Xbox",
-      "Cafeteira italiana"
+      "The Lord of the Rings special edition",
+      "Xbox controller",
+      "Italian moka pot"
     ].freeze
 
     def self.call
@@ -34,8 +41,8 @@ module Demo
       ActiveRecord::Base.transaction do
         users = create_users!
         reset_demo_events!(users[:organizer])
-        natal_2026 = create_natal_2026_event!(users)
-        familia = create_familia_event!(users)
+        natal_2026 = create_christmas_2026_event!(users)
+        familia = create_family_event!(users)
       end
 
       seed_wishlist!(familia.participants.find_by!(email: users[:organizer].email))
@@ -48,6 +55,7 @@ module Demo
       ACCOUNTS.transform_values do |attrs|
         User.find_or_initialize_by(email: attrs[:email]).tap do |user|
           user.name = attrs[:name]
+          user.preferred_locale = "en"
           user.password = PASSWORD
           user.password_confirmation = PASSWORD
           user.save!
@@ -56,25 +64,25 @@ module Demo
     end
 
     def reset_demo_events!(organizer)
-      organizer.events.where(title: [ EVENT_NATAL_2026, EVENT_FAMILIA ]).destroy_all
+      organizer.events.where(title: LEGACY_EVENT_TITLES).destroy_all
     end
 
-    def create_natal_2026_event!(users)
+    def create_christmas_2026_event!(users)
       event = users[:organizer].events.create!(
-        title: EVENT_NATAL_2026,
-        description: "Celebração de fim de ano da família. Sorteio em 15 de dezembro.",
+        title: EVENT_CHRISTMAS_2026,
+        description: "Family year-end celebration. Secret Santa draw on December 15.",
         event_on: Date.new(2026, 12, 24),
         gift_budget_max: 150
       )
 
       roster = [
         { name: "Ana Silva", email: users[:ana].email, rsvp_status: :confirmed, user: users[:ana] },
-        { name: "João Santos", email: users[:joao].email, rsvp_status: :confirmed, user: users[:joao] },
+        { name: "John Santos", email: users[:joao].email, rsvp_status: :confirmed, user: users[:joao] },
         { name: "Maria Oliveira", email: users[:maria].email, rsvp_status: :pending, user: users[:maria] },
         { name: "Carlos Mendes", email: "carlos@demo.juntos", rsvp_status: :confirmed },
         { name: "Fernanda Lima", email: "fernanda@demo.juntos", rsvp_status: :confirmed },
         { name: "Ricardo Alves", email: "ricardo@demo.juntos", rsvp_status: :maybe },
-        { name: "Patrícia Rocha", email: "patricia@demo.juntos", rsvp_status: :confirmed },
+        { name: "Patricia Rocha", email: "patricia@demo.juntos", rsvp_status: :confirmed },
         { name: "Beatriz Nunes", email: "beatriz@demo.juntos", rsvp_status: :pending },
         { name: "Diego Costa", email: "diego@demo.juntos", rsvp_status: :confirmed },
         { name: "Camila Souza", email: "camila@demo.juntos", rsvp_status: :confirmed },
@@ -86,10 +94,10 @@ module Demo
       event
     end
 
-    def create_familia_event!(users)
+    def create_family_event!(users)
       event = users[:organizer].events.create!(
-        title: EVENT_FAMILIA,
-        description: "Amigo secreto da família Sartori — encontro presencial na véspera de Natal.",
+        title: EVENT_FAMILY,
+        description: "Sartori family Secret Santa — in-person gathering on Christmas Eve.",
         event_on: Date.new(2026, 12, 24),
         gift_budget_max: 200
       )
@@ -97,13 +105,13 @@ module Demo
       roster = [
         { name: "Lucas Sartori", email: users[:organizer].email, rsvp_status: :confirmed, user: users[:organizer] },
         { name: "Ana Silva", email: users[:ana].email, rsvp_status: :confirmed, user: users[:ana] },
-        { name: "João Santos", email: users[:joao].email, rsvp_status: :confirmed, user: users[:joao] },
+        { name: "John Santos", email: users[:joao].email, rsvp_status: :confirmed, user: users[:joao] },
         { name: "Maria Oliveira", email: users[:maria].email, rsvp_status: :confirmed, user: users[:maria] },
         { name: "Pedro Mendes", email: "pedro@demo.juntos", rsvp_status: :pending },
         { name: "Carlos Mendes", email: "carlos.familia@demo.juntos", rsvp_status: :confirmed },
         { name: "Fernanda Lima", email: "fernanda.familia@demo.juntos", rsvp_status: :confirmed },
         { name: "Ricardo Alves", email: "ricardo.familia@demo.juntos", rsvp_status: :confirmed },
-        { name: "Patrícia Rocha", email: "patricia.familia@demo.juntos", rsvp_status: :confirmed },
+        { name: "Patricia Rocha", email: "patricia.familia@demo.juntos", rsvp_status: :confirmed },
         { name: "Beatriz Nunes", email: "beatriz.familia@demo.juntos", rsvp_status: :confirmed },
         { name: "Diego Costa", email: "diego.familia@demo.juntos", rsvp_status: :confirmed },
         { name: "Camila Souza", email: "camila.familia@demo.juntos", rsvp_status: :confirmed },
@@ -173,44 +181,44 @@ module Demo
       lucas = familia.participants.find_by!(email: users[:organizer].email)
 
       puts "\n#{'=' * 72}"
-      puts "JUNTOS — dados de demonstração carregados"
+      puts "JUNTOS — demo data loaded"
       puts "=" * 72
-      puts "\nSenha de todas as contas: #{PASSWORD}\n"
+      puts "\nPassword for every account: #{PASSWORD}\n"
 
       ACCOUNTS.each_value do |account|
         puts "  • #{account[:name].ljust(18)} #{account[:email]}"
       end
 
       puts "\n#{'-' * 72}"
-      puts "1) Painel do organizador — evento com 12 participantes (pré-sorteio)"
+      puts "1) Organizer dashboard — 12 participants (before the draw)"
       puts "-" * 72
       puts "  Login: #{users[:organizer].email}"
       puts "  URL:   #{base}/events/#{natal_2026.id}"
-      puts "  Tela:  #{natal_2026.title} · #{natal_2026.participants.count} participantes"
-      puts "         Ana e João confirmados · Maria pendente"
+      puts "  Screen: #{natal_2026.title} · #{natal_2026.participants.count} participants"
+      puts "          Ana and John confirmed · Maria pending"
 
       puts "\n#{'-' * 72}"
-      puts "2) Convite público — 15 participantes, ainda sem RSVP"
+      puts "2) Public invite — 15 participants, no RSVP yet"
       puts "-" * 72
-      puts "  Convidado: Pedro Mendes (sem login)"
-      puts "  URL:       #{base}/invites/#{pedro.invite_token}"
+      puts "  Guest: Pedro Mendes (no login)"
+      puts "  URL:   #{base}/invites/#{pedro.invite_token}"
 
       puts "\n#{'-' * 72}"
-      puts "3) Wishlist do Lucas"
+      puts "3) Lucas's wishlist"
       puts "-" * 72
-      puts "  Login: #{users[:organizer].email}  →  Meus convites  →  #{familia.title}"
+      puts "  Login: #{users[:organizer].email}  →  My invites  →  #{familia.title}"
       puts "  URL:   #{base}/invites/#{lucas.invite_token}"
-      puts "  Itens: #{WISHLIST_ITEMS.join(' · ')}"
+      puts "  Items: #{WISHLIST_ITEMS.join(' · ')}"
 
       puts "\n#{'-' * 72}"
-      puts "4) Resultado do sorteio — Maria tirou Lucas"
+      puts "4) Draw result — Maria drew Lucas"
       puts "-" * 72
       puts "  Login: #{users[:maria].email}"
       puts "  URL:   #{base}/invites/#{maria.invite_token}"
-      puts "  Meus convites: #{base}/my/invites"
+      puts "  My invites: #{base}/my/invites"
 
       puts "\n#{'-' * 72}"
-      puts "Reexecutar: bin/rails demo:seed"
+      puts "Re-run: bin/rails demo:seed"
       puts "#{'=' * 72}\n"
     end
   end
