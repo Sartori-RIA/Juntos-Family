@@ -66,7 +66,7 @@ gem "ahoy_matey", "~> 5.5"
 
 gem "csv", "~> 3.3"
 
-gem "google-apis-calendar_v3", "~> 0.54.0"
+gem "google-apis-calendar_v3", "~> 0.57.0"
 
 gem "webmock", "~> 3.26", group: :test
 
